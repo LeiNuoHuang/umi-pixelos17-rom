@@ -1,4 +1,4 @@
-# PixelOS 17.0 for Xiaomi Mi 10 (umi)
+# Unofficial PixelOS 17.0 for Xiaomi Mi 10 (umi)
 
 [繁體中文（台灣）](README.md) · English
 
@@ -17,6 +17,10 @@ Unofficial `userdebug` ROM for the Xiaomi Mi 10 (`umi`). One `umi` booted this b
 | Features | Google apps included. The device uses its upstream camera cutout and status bar layout. MIUI Camera and Circle to Search add-on modules are distributed separately. |
 
 ## Download and verify
+
+**Full ROM ZIP on SourceForge** · Download link pending. The file is `PixelOS_umi-17.0-20261211-2207.zip` (2,913,888,400 bytes).
+
+**Split ROM download on GitHub** · The release currently provides both ROM parts, checksums, and installation images. [GitHub Release 17.0-20261211-2207](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261211-2207)
 
 Download both `.part01` and `.part02` assets and the original ZIP’s `.sha256` file into the same directory. Each part is 1,456,944,200 bytes. Join them in order before using recovery. The reconstructed ZIP is 2,913,888,400 bytes.
 
@@ -42,6 +46,8 @@ Use an unlocked `umi` with compatible Android 13 stock firmware and a recovery t
 
 ## Source and build notes
 
-Based on PixelOS `seventeen` at manifest commit `f6569165434bab2e0e5b342d043aa873f66515c4`, with the LineageOS 24.0 Xiaomi device trees and SM8250 kernel. The repository includes the pinned source manifest, local device manifest, and the two local build patches. Upstream components retain their respective licenses. [PixelOS manifest](https://github.com/PixelOS-AOSP/android_manifest/tree/seventeen) · [umi device tree](https://github.com/LineageOS/android_device_xiaomi_umi/tree/8e115b1ed63caa3ee5c3d52df0a7bce7c27512cd) · [SM8250 kernel source](https://github.com/LineageOS/android_kernel_xiaomi_sm8250/tree/6b34d24765327d746074c8e53b5ad0d24a51acc7) · [Pinned sources and patches](https://github.com/LeiNuoHuang/umi-pixelos17-rom/tree/main/source)
+This build uses kernel commit `6b34d24765327d746074c8e53b5ad0d24a51acc7`. [Corresponding SM8250 kernel source](https://github.com/LineageOS/android_kernel_xiaomi_sm8250/tree/6b34d24765327d746074c8e53b5ad0d24a51acc7)
+
+Based on PixelOS `seventeen` at manifest commit `f6569165434bab2e0e5b342d043aa873f66515c4`, with the LineageOS 24.0 Xiaomi device trees and SM8250 kernel. The repository includes the pinned source manifest, local device manifest, and the two local build patches. Upstream components retain their respective licenses. [PixelOS manifest](https://github.com/PixelOS-AOSP/android_manifest/tree/seventeen) · [umi device tree](https://github.com/LineageOS/android_device_xiaomi_umi/tree/8e115b1ed63caa3ee5c3d52df0a7bce7c27512cd) · [Pinned sources and patches](https://github.com/LeiNuoHuang/umi-pixelos17-rom/tree/main/source)
 
 Vendor blobs were extracted from the official LineageOS `lineage-24.0-20261206-nightly-umi-signed.zip` (SHA-256 `6ef0e62dc81192b23a1ffd5f7a2aa29d62db162913d2e751aa9b4d9df364a102`). The extraction tool reported a SHA-1 mismatch for `WfdService.apk`. This build uses the copy from that verified OTA. Wireless display behavior remains unverified. The OTA fingerprint uses the Xiaomi Android 13 vendor fingerprint. The installed OS reports Android 17.

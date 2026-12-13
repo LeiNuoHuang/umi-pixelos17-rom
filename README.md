@@ -1,4 +1,4 @@
-# 小米 10（umi）PixelOS 17.0
+# 小米 10（umi）PixelOS 17.0 非官方版
 
 繁體中文（台灣） · [English](README.en.md)
 
@@ -17,6 +17,10 @@
 | 功能 | 內建 Google 應用程式。相機開孔和狀態列沿用上游裝置設定。MIUI 相機和畫圈搜尋模組另行發布。 |
 
 ## 下載與校驗
+
+**SourceForge 完整 ROM ZIP** · 下載連結待發布。檔名為 `PixelOS_umi-17.0-20261211-2207.zip`，大小為 2,913,888,400 bytes。
+
+**GitHub 分段下載** · 目前可從本版 Release 取得 ROM 的兩個分段、校驗檔與安裝映像。 [GitHub Release 17.0-20261211-2207](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261211-2207)
 
 把 `.part01`、`.part02` 及原始 ZIP 的 `.sha256` 檔案下載到同一資料夾。每段為 1,456,944,200 bytes。依順序合併後再交由 Recovery 安裝，合併後的 ZIP 為 2,913,888,400 bytes。
 
@@ -42,6 +46,8 @@ certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
 
 ## 原始碼與建置紀錄
 
-以 PixelOS `seventeen` 的 manifest 提交 `f6569165434bab2e0e5b342d043aa873f66515c4` 為基底，搭配 LineageOS 24.0 的 Xiaomi 裝置樹和 SM8250 核心。儲存庫提供固定版本的原始碼 manifest、裝置 local manifest 與兩個本機建置補丁。各上游元件沿用各自的授權。 [PixelOS manifest](https://github.com/PixelOS-AOSP/android_manifest/tree/seventeen) · [umi 裝置樹](https://github.com/LineageOS/android_device_xiaomi_umi/tree/8e115b1ed63caa3ee5c3d52df0a7bce7c27512cd) · [SM8250 核心原始碼](https://github.com/LineageOS/android_kernel_xiaomi_sm8250/tree/6b34d24765327d746074c8e53b5ad0d24a51acc7) · [原始碼版本與補丁](https://github.com/LeiNuoHuang/umi-pixelos17-rom/tree/main/source)
+本版核心使用提交 `6b34d24765327d746074c8e53b5ad0d24a51acc7`。 [對應的 SM8250 核心原始碼](https://github.com/LineageOS/android_kernel_xiaomi_sm8250/tree/6b34d24765327d746074c8e53b5ad0d24a51acc7)
+
+以 PixelOS `seventeen` 的 manifest 提交 `f6569165434bab2e0e5b342d043aa873f66515c4` 為基底，搭配 LineageOS 24.0 的 Xiaomi 裝置樹和 SM8250 核心。儲存庫提供固定版本的原始碼 manifest、裝置 local manifest 與兩個本機建置補丁。各上游元件沿用各自的授權。 [PixelOS manifest](https://github.com/PixelOS-AOSP/android_manifest/tree/seventeen) · [umi 裝置樹](https://github.com/LineageOS/android_device_xiaomi_umi/tree/8e115b1ed63caa3ee5c3d52df0a7bce7c27512cd) · [原始碼版本與補丁](https://github.com/LeiNuoHuang/umi-pixelos17-rom/tree/main/source)
 
 Vendor 檔案取自官方 LineageOS `lineage-24.0-20261206-nightly-umi-signed.zip`，SHA-256 為 `6ef0e62dc81192b23a1ffd5f7a2aa29d62db162913d2e751aa9b4d9df364a102`。提取工具回報 `WfdService.apk` 的 SHA-1 與裝置樹記錄不同，本版採用已校驗 OTA 內的檔案。無線顯示功能仍待驗證。OTA fingerprint 沿用 Xiaomi Android 13 的供應商識別字串，實機系統回報 Android 17。
