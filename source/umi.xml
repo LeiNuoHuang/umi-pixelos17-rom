@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <project name="LineageOS/android_device_xiaomi_umi" path="device/xiaomi/umi" remote="lineageos"
+           revision="8e115b1ed63caa3ee5c3d52df0a7bce7c27512cd" upstream="refs/heads/lineage-24.0" />
+  <project name="LineageOS/android_device_xiaomi_sm8250-common" path="device/xiaomi/sm8250-common" remote="lineageos"
+           revision="ae56501ed9cedbd1a66047e0d3aea9f41a830aec" upstream="refs/heads/lineage-24.0" />
+  <project name="LineageOS/android_hardware_xiaomi" path="hardware/xiaomi" remote="lineageos"
+           revision="b520cc285748b0205ec8202f503fc9d6128b3496" upstream="refs/heads/lineage-24.0" />
+  <project name="LineageOS/android_kernel_xiaomi_sm8250" path="kernel/xiaomi/sm8250" remote="lineageos"
+           revision="6b34d24765327d746074c8e53b5ad0d24a51acc7" upstream="refs/heads/lineage-24.0" />
+  <extend-project name="LineageOS/android_tools_extract-utils" path="tools/extract-utils"
+                  revision="cb1891793d55bc15f1b5b0ee9a2490c819f60d0f" upstream="refs/heads/lineage-24.0" />
+</manifest>
