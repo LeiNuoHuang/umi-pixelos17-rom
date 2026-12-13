@@ -14,7 +14,7 @@
 | 安全性更新 | 2026-12-01 |
 | 核心 | `4.19.325-cip136-st20-perf-g6b34d2476532` |
 | OTA | 完整非 A/B 區塊式 OTA，以 Android 公開開發金鑰 `testkey` 簽署 |
-| 功能 | 內建 Google 應用程式。相機開孔和狀態列沿用上游裝置設定。MIUI 相機和畫圈搜尋模組另行發布。 |
+| 功能 | 內建 Google 應用程式。相機開孔和狀態列沿用上游裝置設定。 |
 
 ## 📥 下載與校驗
 
@@ -39,6 +39,15 @@ certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
 GitHub Release 提供 `boot.img`、`recovery.img`、`dtbo.img`、OTA 中繼資料與校驗檔。 [GitHub Release 17.0-20261211-2207](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261211-2207)
 
 請使用已解鎖 Bootloader、具備相容 Android 13 原廠底層韌體和支援此 OTA 的 Recovery 的 `umi`。從其他 ROM 遷移前請先備份資料。LineageOS 的裝置指南列出韌體及 Recovery 需求。乾淨安裝可能清除使用者資料。 [小米 10 安裝指南](https://lineageos.github.io/lineage_wiki/devices/umi/install/)
+
+## 🧩 推薦模組
+
+本版 ROM 可透過以下選用模組加入 MIUI 相機和畫圈搜尋。兩個模組皆適用於小米 10（`umi`）的 `PixelOS_umi-17.0-20261211-2207`（建置編號 `1797026855`），目前的實機測試使用 Magisk。KernelSU、KernelSU Next、APatch 的相容性仍待驗證。
+
+- **小米 10 MIUI 相機，LeiNuoHuang × GPT-6.2 Sol**。提供 108MP 拍照與前後鏡頭錄影等功能。Root 管理器須支援掛載模組的 `system` 和 `vendor` 檔案。各拍攝模式的支援範圍請見原專案。 [原專案與安裝說明](https://github.com/LeiNuoHuang/umi-pixelos17-miui-camera) · [v1.0 下載](https://github.com/LeiNuoHuang/umi-pixelos17-miui-camera/releases/tag/v1.0)
+- **小米 10 畫圈搜尋，LeiNuoHuang × GPT-6.2 Sol**。安裝後重新啟動並解鎖手機，再長按導覽列或主畫面按鈕。螢幕翻譯依賴 Google 應用程式及其版本，專案測試使用 `17.82.15.sa.arm64`。 [原專案與安裝說明](https://github.com/LeiNuoHuang/umi-pixelos17-circle-to-search) · [v1.0 下載](https://github.com/LeiNuoHuang/umi-pixelos17-circle-to-search/releases/tag/v1.0)
+
+請從 Root 管理器的「模組」頁面安裝 ZIP，完成後重新啟動。分享或再散布原版或修改版時，請標明原專案出處。第三方元件依各自授權使用。 [MIUI 相機授權](https://github.com/LeiNuoHuang/umi-pixelos17-miui-camera/blob/main/LICENSE.md) · [畫圈搜尋授權](https://github.com/LeiNuoHuang/umi-pixelos17-circle-to-search/blob/main/LICENSE.md)
 
 ## 🛠️ 原始碼與建置紀錄
 

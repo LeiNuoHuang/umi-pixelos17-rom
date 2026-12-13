@@ -14,7 +14,7 @@ Unofficial `userdebug` ROM for the Xiaomi Mi 10 (`umi`). One `umi` booted this b
 | Security patch | 2026-12-01 |
 | Kernel | `4.19.325-cip136-st20-perf-g6b34d2476532` |
 | OTA | Full non-A/B block OTA, signed with the Android public development `testkey` |
-| Features | Google apps included. The device uses its upstream camera cutout and status bar layout. MIUI Camera and Circle to Search add-on modules are distributed separately. |
+| Features | Google apps included. The device uses its upstream camera cutout and status bar layout. |
 
 ## 📥 Download and verify
 
@@ -39,6 +39,15 @@ certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
 GitHub Releases provides `boot.img`, `recovery.img`, `dtbo.img`, OTA metadata, and checksum files. [GitHub Release 17.0-20261211-2207](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261211-2207)
 
 Use an unlocked `umi` with compatible Android 13 stock firmware and a recovery that supports this OTA. Back up your data before migration. The published LineageOS guide documents device-specific firmware and recovery requirements. A clean install can erase user data. [Xiaomi Mi 10 installation guide](https://lineageos.github.io/lineage_wiki/devices/umi/install/)
+
+## 🧩 Recommended add-ons
+
+These optional modules add MIUI Camera and Circle to Search to `PixelOS_umi-17.0-20261211-2207` (build `1797026855`) on the Xiaomi Mi 10 (`umi`). Both were tested on-device with Magisk. Compatibility with KernelSU, KernelSU Next, and APatch remains unverified.
+
+- **MIUI Camera for Xiaomi Mi 10 by LeiNuoHuang × GPT-6.2 Sol.** Adds features including 108 MP photos and front and rear video recording. The root manager must support mounting the module's `system` and `vendor` files. See the project for the supported camera modes. [Project and installation instructions](https://github.com/LeiNuoHuang/umi-pixelos17-miui-camera/blob/main/README.en.md) · [v1.0 download](https://github.com/LeiNuoHuang/umi-pixelos17-miui-camera/releases/tag/v1.0)
+- **Circle to Search for Xiaomi Mi 10 by LeiNuoHuang × GPT-6.2 Sol.** After installation, reboot and unlock the phone, then long-press the navigation handle or Home button. Screen translation depends on the Google app and its version. The project tested with `17.82.15.sa.arm64`. [Project and installation instructions](https://github.com/LeiNuoHuang/umi-pixelos17-circle-to-search/blob/main/README.en.md) · [v1.0 download](https://github.com/LeiNuoHuang/umi-pixelos17-circle-to-search/releases/tag/v1.0)
+
+Install the ZIP from the Modules page in your root manager, then reboot. Credit the original project when sharing or redistributing the original or a modified version. Third-party components follow their respective licenses. [MIUI Camera license](https://github.com/LeiNuoHuang/umi-pixelos17-miui-camera/blob/main/LICENSE.md) · [Circle to Search license](https://github.com/LeiNuoHuang/umi-pixelos17-circle-to-search/blob/main/LICENSE.md)
 
 ## 🛠️ Source and build notes
 
