@@ -18,29 +18,25 @@ Unofficial `userdebug` ROM for the Xiaomi Mi 10 (`umi`). One `umi` booted this b
 
 ## 📥 Download and verify
 
-**Full ROM ZIP on SourceForge** · Download link pending. The file is `PixelOS_umi-17.0-20261211-2207.zip` (2,913,888,400 bytes).
-
-**Split ROM download on GitHub** · The release currently provides both ROM parts, checksums, and installation images. [GitHub Release 17.0-20261211-2207](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261211-2207)
-
-Download both `.part01` and `.part02` assets and the original ZIP’s `.sha256` file into the same directory. Each part is 1,456,944,200 bytes. Join them in order before using recovery. The reconstructed ZIP is 2,913,888,400 bytes.
-
-```sh
-cat PixelOS_umi-17.0-20261211-2207.zip.part01 PixelOS_umi-17.0-20261211-2207.zip.part02 > PixelOS_umi-17.0-20261211-2207.zip
-sha256sum -c PixelOS_umi-17.0-20261211-2207.zip.sha256
-```
-
-On Windows, run the following in **Command Prompt** and compare the reported hash.
-
-```bat
-copy /b PixelOS_umi-17.0-20261211-2207.zip.part01+PixelOS_umi-17.0-20261211-2207.zip.part02 PixelOS_umi-17.0-20261211-2207.zip
-certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
-```
+Download the complete ROM `PixelOS_umi-17.0-20261211-2207.zip` (2,913,888,400 bytes) from SourceForge. [Download ZIP](https://sourceforge.net/projects/umi-pixelos17-rom/files/umi/PixelOS-17-20261211/PixelOS_umi-17.0-20261211-2207.zip/download) · [Browse umi files on SourceForge](https://sourceforge.net/projects/umi-pixelos17-rom/files/umi/)
 
 🔐 Original ZIP SHA-256
 
 `f0c2d74613af7f9f612efae75101c294ff459145e1c2864773ae8e5a8cfdf021`
 
-Assets also include the `boot.img`, `recovery.img`, and `dtbo.img` extracted from this signed OTA ZIP, OTA metadata, and `SHA256SUMS` for the parts and accompanying files.
+Download the ZIP and its `.sha256` file, then run the following command in the same directory.
+
+```sh
+sha256sum -c PixelOS_umi-17.0-20261211-2207.zip.sha256
+```
+
+On Windows, run the following command in Command Prompt and compare the result with the SHA-256 above.
+
+```bat
+certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
+```
+
+GitHub Releases provides `boot.img`, `recovery.img`, `dtbo.img`, OTA metadata, and checksum files. [GitHub Release 17.0-20261211-2207](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261211-2207)
 
 Use an unlocked `umi` with compatible Android 13 stock firmware and a recovery that supports this OTA. Back up your data before migration. The published LineageOS guide documents device-specific firmware and recovery requirements. A clean install can erase user data. [Xiaomi Mi 10 installation guide](https://lineageos.github.io/lineage_wiki/devices/umi/install/)
 

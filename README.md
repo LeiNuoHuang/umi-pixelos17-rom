@@ -18,29 +18,25 @@
 
 ## 📥 下載與校驗
 
-**SourceForge 完整 ROM ZIP** · 下載連結待發布。檔名為 `PixelOS_umi-17.0-20261211-2207.zip`，大小為 2,913,888,400 bytes。
-
-**GitHub 分段下載** · 目前可從本版 Release 取得 ROM 的兩個分段、校驗檔與安裝映像。 [GitHub Release 17.0-20261211-2207](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261211-2207)
-
-把 `.part01`、`.part02` 及原始 ZIP 的 `.sha256` 檔案下載到同一資料夾。每段為 1,456,944,200 bytes。依順序合併後再交由 Recovery 安裝，合併後的 ZIP 為 2,913,888,400 bytes。
-
-```sh
-cat PixelOS_umi-17.0-20261211-2207.zip.part01 PixelOS_umi-17.0-20261211-2207.zip.part02 > PixelOS_umi-17.0-20261211-2207.zip
-sha256sum -c PixelOS_umi-17.0-20261211-2207.zip.sha256
-```
-
-Windows 請在 **命令提示字元** 執行下列指令，再核對雜湊值。
-
-```bat
-copy /b PixelOS_umi-17.0-20261211-2207.zip.part01+PixelOS_umi-17.0-20261211-2207.zip.part02 PixelOS_umi-17.0-20261211-2207.zip
-certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
-```
+從 SourceForge 下載完整 ROM `PixelOS_umi-17.0-20261211-2207.zip`（2,913,888,400 bytes）。 [下載 ZIP](https://sourceforge.net/projects/umi-pixelos17-rom/files/umi/PixelOS-17-20261211/PixelOS_umi-17.0-20261211-2207.zip/download) · [瀏覽 SourceForge 的 umi 檔案](https://sourceforge.net/projects/umi-pixelos17-rom/files/umi/)
 
 🔐 原始 ZIP 的 SHA-256
 
 `f0c2d74613af7f9f612efae75101c294ff459145e1c2864773ae8e5a8cfdf021`
 
-發布附件也提供從本版已簽署 OTA ZIP 提取的 `boot.img`、`recovery.img`、`dtbo.img`、OTA 中繼資料，以及可校驗分段與附件的 `SHA256SUMS`。
+下載 ZIP 和對應的 `.sha256` 檔案後，在同一資料夾執行下列指令。
+
+```sh
+sha256sum -c PixelOS_umi-17.0-20261211-2207.zip.sha256
+```
+
+Windows 可在命令提示字元執行下列指令，再比對上面的 SHA-256。
+
+```bat
+certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
+```
+
+GitHub Release 提供 `boot.img`、`recovery.img`、`dtbo.img`、OTA 中繼資料與校驗檔。 [GitHub Release 17.0-20261211-2207](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261211-2207)
 
 請使用已解鎖 Bootloader、具備相容 Android 13 原廠底層韌體和支援此 OTA 的 Recovery 的 `umi`。從其他 ROM 遷移前請先備份資料。LineageOS 的裝置指南列出韌體及 Recovery 需求。乾淨安裝可能清除使用者資料。 [小米 10 安裝指南](https://lineageos.github.io/lineage_wiki/devices/umi/install/)
 
