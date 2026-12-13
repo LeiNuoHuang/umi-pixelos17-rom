@@ -1,4 +1,4 @@
-# Unofficial PixelOS 17.0 for Xiaomi Mi 10 (umi)
+# 📱 Unofficial PixelOS 17.0 for Xiaomi Mi 10 (umi)
 
 [繁體中文（台灣）](README.md) · English
 
@@ -16,7 +16,7 @@ Unofficial `userdebug` ROM for the Xiaomi Mi 10 (`umi`). One `umi` booted this b
 | OTA | Full non-A/B block OTA, signed with the Android public development `testkey` |
 | Features | Google apps included. The device uses its upstream camera cutout and status bar layout. MIUI Camera and Circle to Search add-on modules are distributed separately. |
 
-## Download and verify
+## 📥 Download and verify
 
 **Full ROM ZIP on SourceForge** · Download link pending. The file is `PixelOS_umi-17.0-20261211-2207.zip` (2,913,888,400 bytes).
 
@@ -36,7 +36,7 @@ copy /b PixelOS_umi-17.0-20261211-2207.zip.part01+PixelOS_umi-17.0-20261211-2207
 certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
 ```
 
-Original ZIP SHA-256
+🔐 Original ZIP SHA-256
 
 `f0c2d74613af7f9f612efae75101c294ff459145e1c2864773ae8e5a8cfdf021`
 
@@ -44,7 +44,7 @@ Assets also include the `boot.img`, `recovery.img`, and `dtbo.img` extracted fro
 
 Use an unlocked `umi` with compatible Android 13 stock firmware and a recovery that supports this OTA. Back up your data before migration. The published LineageOS guide documents device-specific firmware and recovery requirements. A clean install can erase user data. [Xiaomi Mi 10 installation guide](https://lineageos.github.io/lineage_wiki/devices/umi/install/)
 
-## Source and build notes
+## 🛠️ Source and build notes
 
 This build uses kernel commit `6b34d24765327d746074c8e53b5ad0d24a51acc7`. [Corresponding SM8250 kernel source](https://github.com/LineageOS/android_kernel_xiaomi_sm8250/tree/6b34d24765327d746074c8e53b5ad0d24a51acc7)
 

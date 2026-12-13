@@ -1,4 +1,4 @@
-# 小米 10（umi）PixelOS 17.0 非官方版
+# 📱 小米 10（umi）PixelOS 17.0 非官方版
 
 繁體中文（台灣） · [English](README.en.md)
 
@@ -16,7 +16,7 @@
 | OTA | 完整非 A/B 區塊式 OTA，以 Android 公開開發金鑰 `testkey` 簽署 |
 | 功能 | 內建 Google 應用程式。相機開孔和狀態列沿用上游裝置設定。MIUI 相機和畫圈搜尋模組另行發布。 |
 
-## 下載與校驗
+## 📥 下載與校驗
 
 **SourceForge 完整 ROM ZIP** · 下載連結待發布。檔名為 `PixelOS_umi-17.0-20261211-2207.zip`，大小為 2,913,888,400 bytes。
 
@@ -36,7 +36,7 @@ copy /b PixelOS_umi-17.0-20261211-2207.zip.part01+PixelOS_umi-17.0-20261211-2207
 certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
 ```
 
-原始 ZIP 的 SHA-256
+🔐 原始 ZIP 的 SHA-256
 
 `f0c2d74613af7f9f612efae75101c294ff459145e1c2864773ae8e5a8cfdf021`
 
@@ -44,7 +44,7 @@ certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
 
 請使用已解鎖 Bootloader、具備相容 Android 13 原廠底層韌體和支援此 OTA 的 Recovery 的 `umi`。從其他 ROM 遷移前請先備份資料。LineageOS 的裝置指南列出韌體及 Recovery 需求。乾淨安裝可能清除使用者資料。 [小米 10 安裝指南](https://lineageos.github.io/lineage_wiki/devices/umi/install/)
 
-## 原始碼與建置紀錄
+## 🛠️ 原始碼與建置紀錄
 
 本版核心使用提交 `6b34d24765327d746074c8e53b5ad0d24a51acc7`。 [對應的 SM8250 核心原始碼](https://github.com/LineageOS/android_kernel_xiaomi_sm8250/tree/6b34d24765327d746074c8e53b5ad0d24a51acc7)
 
