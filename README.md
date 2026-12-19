@@ -10,7 +10,7 @@
 | --- | --- |
 | 建置版本 | `PixelOS_UNOFFICIAL_umi-17.0-20261218-1654` · `custom_umi-cp2a-userdebug` |
 | 建置時間 | 2026-12-19 00:54 台灣時間 / 2026-12-18 16:54 UTC |
-| Android | 17 · API 37 · 建置 ID `CP2A.260605.016` · 增量版本 `1797026855` |
+| Android | 17 · API 37 · 建置 ID `CP2A.260605.016` · 增量版本 `1797612856` |
 | 安全性更新 | 2026-12-01 |
 | 核心 | `4.19.325-cip136-st20-perf-g6b34d2476532` |
 | OTA | 完整非 A/B 區塊式 OTA，以 Android 公開開發金鑰 `testkey` 簽署，含 Recovery boot 選單 |
@@ -18,7 +18,7 @@
 
 ## 📥 下載與校驗
 
-完整 ROM 檔名為 `PixelOS_UNOFFICIAL_umi-17.0-20261218-1654.zip`，請從 SourceForge 的 `umi` 目錄下載。
+完整 ROM 檔名為 `PixelOS_UNOFFICIAL_umi-17.0-20261218-1654.zip`（2,991,517,861 bytes）。[SourceForge 下載目錄](https://sourceforge.net/projects/umi-pixelos17-rom/files/umi/)
 
 🔐 原始 ZIP 的 SHA-256
 
@@ -36,9 +36,13 @@ Windows 可在命令提示字元執行下列指令，再比對上面的 SHA-256�
 certutil -hashfile PixelOS_UNOFFICIAL_umi-17.0-20261218-1654.zip SHA256
 ```
 
-GitHub Release 提供 Recovery 映像、OTA 中繼資料與校驗檔。完整 OTA 由使用者上傳至 SourceForge。
+本版搭配專用 Recovery 安裝。 [GitHub Release 17.0-20261218-1654](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261218-1654)
 
 Recovery boot 選單提供標準 boot、KernelSU v3.3.2、KernelSU Next v3.4.2、BakaSU v4.2.0-rc3 及取消安裝。三個 Root boot 均為無 SUSFS 版本。
+
+安裝時先使用發行頁提供的 Recovery，再透過 ADB sideload 安裝全量包。選擇 Root 後請自行安裝相對應的官方管理器。全量包內的 vendor Recovery 還原內容仍為原版，後續安裝如需選單，請再次使用專用 Recovery。
+
+Recovery 選單的[原始碼補丁](source/umi-recovery-selector.patch)與[OTA 封裝腳本](build-recovery-selector-ota.py)已提供。封裝腳本以同版標準 OTA 及三個已校驗的 Root boot 為輸入。
 
 請使用已解鎖 Bootloader、具備相容 Android 13 原廠底層韌體和支援此 OTA 的 Recovery 的 `umi`。從其他 ROM 遷移前請先備份資料。LineageOS 的裝置指南列出韌體及 Recovery 需求。乾淨安裝可能清除使用者資料。 [小米 10 安裝指南](https://lineageos.github.io/lineage_wiki/devices/umi/install/)
 

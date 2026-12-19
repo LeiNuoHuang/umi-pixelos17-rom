@@ -10,7 +10,7 @@ Unofficial `userdebug` ROM for the Xiaomi Mi 10 (`umi`). One `umi` booted this b
 | --- | --- |
 | Build | `PixelOS_UNOFFICIAL_umi-17.0-20261218-1654` · `custom_umi-cp2a-userdebug` |
 | Build time | 2026-12-18 16:54 UTC / 2026-12-19 00:54 Taiwan time |
-| Android | 17 · API 37 · build ID `CP2A.260605.016` · incremental `1797026855` |
+| Android | 17 · API 37 · build ID `CP2A.260605.016` · incremental `1797612856` |
 | Security patch | 2026-12-01 |
 | Kernel | `4.19.325-cip136-st20-perf-g6b34d2476532` |
 | OTA | Full non-A/B block OTA with a Recovery boot selector, signed with the Android public development `testkey` |
@@ -18,7 +18,7 @@ Unofficial `userdebug` ROM for the Xiaomi Mi 10 (`umi`). One `umi` booted this b
 
 ## 📥 Download and verify
 
-The complete ROM filename is `PixelOS_UNOFFICIAL_umi-17.0-20261218-1654.zip`. Upload it to the `umi` directory on SourceForge before publishing the download link.
+The complete ROM filename is `PixelOS_UNOFFICIAL_umi-17.0-20261218-1654.zip` (2,991,517,861 bytes). [SourceForge download directory](https://sourceforge.net/projects/umi-pixelos17-rom/files/umi/)
 
 🔐 Original ZIP SHA-256
 
@@ -36,9 +36,13 @@ On Windows, run the following command in Command Prompt and compare the result w
 certutil -hashfile PixelOS_UNOFFICIAL_umi-17.0-20261218-1654.zip SHA256
 ```
 
-GitHub Releases provides the Recovery image, OTA metadata, and checksum files. The full OTA is intended for SourceForge because of its size.
+This build requires the matching Recovery for installation. [GitHub Release 17.0-20261218-1654](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261218-1654)
 
 The Recovery boot selector offers standard boot, KernelSU v3.3.2, KernelSU Next v3.4.2, BakaSU v4.2.0-rc3, and cancel. All three Root boots are built without SUSFS.
+
+Use the matching Recovery from the release page, then install the full OTA via ADB sideload. After choosing a Root option, manually install the matching official manager. The vendor recovery restoration contents in this OTA are still from the original build, so use the matching Recovery again for subsequent installations that require the selector.
+
+The [Recovery source patch](source/umi-recovery-selector.patch) and [OTA packaging script](build-recovery-selector-ota.py) are available. The script takes the standard OTA of the same version and three verified Root boot images as inputs.
 
 Use an unlocked `umi` with compatible Android 13 stock firmware and a recovery that supports this OTA. Back up your data before migration. The published LineageOS guide documents device-specific firmware and recovery requirements. A clean install can erase user data. [Xiaomi Mi 10 installation guide](https://lineageos.github.io/lineage_wiki/devices/umi/install/)
 

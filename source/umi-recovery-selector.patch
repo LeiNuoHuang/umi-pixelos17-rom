@@ -1,0 +1,215 @@
+diff --git a/install/adb_install.cpp b/install/adb_install.cpp
+index 24b937b..3daa234 100644
+--- a/install/adb_install.cpp
++++ b/install/adb_install.cpp
+@@ -30,6 +30,7 @@
+ 
+ #include <atomic>
+ #include <functional>
++#include <future>
+ #include <map>
+ #include <utility>
+ #include <vector>
+@@ -90,7 +91,8 @@ static bool WriteStatusToFd(MinadbdCommandStatus status, int fd) {
+ 
+ // Installs the package from FUSE. Returns the installation result and whether it should continue
+ // waiting for new commands.
+-static auto AdbInstallPackageHandler(Device* device, InstallResult* result) {
++static auto AdbInstallPackageHandler(Device* device, InstallResult* result,
++                                     const std::shared_future<bool>& sideload_menu_closed) {
+   // How long (in seconds) we wait for the package path to be ready. It doesn't need to be too long
+   // because the minadbd service has already issued an install command. FUSE_SIDELOAD_HOST_PATHNAME
+   // will start to exist once the host connects and starts serving a package. Poll for its
+@@ -111,7 +113,13 @@ static auto AdbInstallPackageHandler(Device* device, InstallResult* result) {
+         break;
+       }
+     }
+-    ui->CancelWaitKey();
++    // Keep the interrupt pending even if the sideload menu has not started yet.
++    ui->InterruptKey();
++    if (!sideload_menu_closed.get()) {
++      *result = INSTALL_NONE;
++      break;
++    }
++    ui->ResetKeyInterruptStatus();
+ 
+     auto package =
+         Package::CreateFilePackage(FUSE_SIDELOAD_HOST_PATHNAME,
+@@ -279,7 +287,7 @@ static void ListenAndExecuteMinadbdCommands(
+ //
+ static void CreateMinadbdServiceAndExecuteCommands(
+     Device* device, const std::map<MinadbdCommand, CommandFunction>& command_map,
+-    bool rescue_mode) {
++    bool rescue_mode, std::promise<bool>& sideload_menu_closed) {
+   signal(SIGPIPE, SIG_IGN);
+ 
+   android::base::unique_fd recovery_socket;
+@@ -322,6 +330,7 @@ static void CreateMinadbdServiceAndExecuteCommands(
+   std::thread listener_thread(ListenAndExecuteMinadbdCommands, ui, child,
+                               std::move(recovery_socket), std::ref(command_map));
+ 
++  bool proceed = true;
+   if (ui->IsTextVisible()) {
+     std::vector<std::string> headers{ rescue_mode ? "Rescue mode" : "ADB Sideload" };
+     std::vector<std::string> entries{ "Cancel" };
+@@ -329,11 +338,13 @@ static void CreateMinadbdServiceAndExecuteCommands(
+         headers, entries, 0, true,
+         std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
+ 
+-    if (chosen_item != Device::kDoSideload) {
++    proceed = chosen_item == static_cast<size_t>(RecoveryUI::KeyError::INTERRUPTED);
++    if (!proceed) {
+       // Kill minadbd if 'cancel' was selected, to abort sideload.
+       kill(child, SIGKILL);
+     }
+   }
++  sideload_menu_closed.set_value(proceed);
+ 
+   if (listener_thread.joinable()) {
+     listener_thread.join();
+@@ -364,8 +375,11 @@ InstallResult ApplyFromAdb(Device* device, bool rescue_mode, Device::BuiltinActi
+   RecoveryUI* ui = device->GetUI();
+ 
+   InstallResult install_result = INSTALL_NONE;
++  std::promise<bool> sideload_menu_closed;
++  auto sideload_menu_ready = sideload_menu_closed.get_future().share();
+   std::map<MinadbdCommand, CommandFunction> command_map{
+-    { MinadbdCommand::kInstall, std::bind(&AdbInstallPackageHandler, device, &install_result) },
++    { MinadbdCommand::kInstall,
++      std::bind(&AdbInstallPackageHandler, device, &install_result, sideload_menu_ready) },
+     { MinadbdCommand::kRebootAndroid, std::bind(&AdbRebootHandler, MinadbdCommand::kRebootAndroid,
+                                                 &install_result, reboot_action) },
+     { MinadbdCommand::kRebootBootloader,
+@@ -393,7 +407,7 @@ InstallResult ApplyFromAdb(Device* device, bool rescue_mode, Device::BuiltinActi
+     ui->Print("\n\nWaiting for rescue commands...\n");
+   }
+ 
+-  CreateMinadbdServiceAndExecuteCommands(device, command_map, rescue_mode);
++  CreateMinadbdServiceAndExecuteCommands(device, command_map, rescue_mode, sideload_menu_closed);
+ 
+   // Clean up before switching to the older state, for example setting the state
+   // to none sets sys/class/android_usb/android0/enable to 0.
+diff --git a/install/install.cpp b/install/install.cpp
+index 2e8b765..ec10ea7 100644
+--- a/install/install.cpp
++++ b/install/install.cpp
+@@ -83,6 +83,8 @@ static constexpr float VERIFICATION_PROGRESS_FRACTION = 0.25;
+ static constexpr auto&& RELEASE_KEYS_TAG = "release-keys";
+ // If brick packages are smaller than |MEMORY_PACKAGE_LIMIT|, read the entire package into memory
+ static constexpr size_t MEMORY_PACKAGE_LIMIT = 1024 * 1024;
++static constexpr char kUmiBootSelector[] = "META-INF/com/android/umi-boot-selector-v1";
++static constexpr char kUmiBootChoice[] = "/tmp/umi-boot-choice";
+ 
+ static std::condition_variable finish_log_temperature;
+ static bool isInStringList(const std::string& target_token, const std::string& str_list,
+@@ -652,6 +654,50 @@ static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
+   return INSTALL_SUCCESS;
+ }
+ 
++static InstallResult SelectUmiBoot(ZipArchiveHandle zip, Device* device) {
++  std::map<std::string, std::string> metadata;
++  if (!ReadMetadataFromPackage(zip, &metadata) || get_value(metadata, "pre-device") != "umi" ||
++      get_value(metadata, "ota-type") != "BLOCK" ||
++      android::base::GetProperty("ro.product.device", "") != "umi") {
++    LOG(ERROR) << "Boot selection requires a full umi BLOCK package on umi";
++    return INSTALL_CORRUPT;
++  }
++
++  const std::vector<std::string> images = {
++    "boot.img", "umi-boots/kernelsu.img", "umi-boots/kernelsu-next.img", "umi-boots/bakasu.img",
++  };
++  for (const auto& image : images) {
++    ZipEntry64 entry;
++    if (FindEntry(zip, image, &entry) != 0 || entry.uncompressed_length != 128 * 1024 * 1024) {
++      LOG(ERROR) << "Missing or invalid umi boot image: " << image;
++      return INSTALL_CORRUPT;
++    }
++  }
++
++  auto ui = device->GetUI();
++  if (ui->IsSideloadAutoReboot()) {
++    ui->Print("Boot selection requires interactive recovery.\n");
++    return INSTALL_SKIPPED;
++  }
++  ui->ShowText(true);
++  const size_t selected = ui->ShowMenu(
++      { "Choose boot image" },
++      { "Standard boot (default)", "KernelSU", "KernelSU Next", "BakaSU", "Cancel installation" },
++      0, true, std::bind(&Device::HandleMenuKey, device, std::placeholders::_1,
++                         std::placeholders::_2));
++  if (selected >= images.size()) {
++    ui->Print("Installation canceled before partition writes.\n");
++    return INSTALL_SKIPPED;
++  }
++  if (!android::base::WriteStringToFile("image=" + images[selected] + "\n", kUmiBootChoice,
++                                       0600, getuid(), getgid())) {
++    PLOG(ERROR) << "Cannot record selected boot image";
++    return INSTALL_ERROR;
++  }
++  LOG(INFO) << "Selected umi boot image: " << images[selected];
++  return INSTALL_SUCCESS;
++}
++
+ static InstallResult VerifyAndInstallPackage(Package* package, bool* wipe_cache,
+                                              std::vector<std::string>* log_buffer, int retry_count,
+                                              int* max_temperature, Device* device) {
+@@ -662,13 +708,35 @@ static InstallResult VerifyAndInstallPackage(Package* package, bool* wipe_cache,
+   ui->ShowProgress(VERIFICATION_PROGRESS_FRACTION, VERIFICATION_PROGRESS_TIME);
+ 
+   // Verify package.
+-  if (!verify_package(package, ui)) {
++  const bool verified = verify_package(package, ui);
++  if (!verified) {
+     log_buffer->push_back(android::base::StringPrintf("error: %d", kZipVerificationFailure));
+     if (!ui->IsTextVisible() || !ask_to_continue_unverified(ui->GetDevice())) {
+         return INSTALL_CORRUPT;
+     }
+   }
+ 
++  auto zip = package->GetZipArchiveHandle();
++  if (!zip) {
++    return INSTALL_CORRUPT;
++  }
++  ZipEntry64 selector_entry;
++  const bool has_selector = FindEntry(zip, kUmiBootSelector, &selector_entry) == 0;
++  if (has_selector) {
++    if (!verified) {
++      ui->Print("Boot selection requires a verified package.\n");
++      return INSTALL_CORRUPT;
++    }
++    if (unlink(kUmiBootChoice) != 0 && errno != ENOENT) {
++      PLOG(ERROR) << "Cannot clear previous boot selection";
++      return INSTALL_ERROR;
++    }
++    const auto selection = SelectUmiBoot(zip, device);
++    if (selection != INSTALL_SUCCESS) {
++      return selection;
++    }
++  }
++
+   // Verify and install the contents of the package.
+   ui->Print("Installing update...\n");
+   if (retry_count > 0) {
+@@ -677,6 +745,9 @@ static InstallResult VerifyAndInstallPackage(Package* package, bool* wipe_cache,
+   ui->SetEnableReboot(false);
+   auto result =
+       TryUpdateBinary(package, wipe_cache, log_buffer, retry_count, max_temperature, device);
++  if (has_selector && unlink(kUmiBootChoice) != 0) {
++    PLOG(WARNING) << "Cannot clear boot selection";
++  }
+   ui->SetEnableReboot(true);
+   ui->Print("\n");
+ 
+diff --git a/recovery_ui/screen_ui.cpp b/recovery_ui/screen_ui.cpp
+index 194865e..90af4f0 100644
+--- a/recovery_ui/screen_ui.cpp
++++ b/recovery_ui/screen_ui.cpp
+@@ -1578,6 +1578,8 @@ size_t ScreenRecoveryUI::ShowMenu(std::unique_ptr<Menu>&& menu, bool menu_only,
+     if (evt.type() == EventType::EXTRA) {
+       if (evt.key() == static_cast<int>(KeyError::INTERRUPTED)) {
+         // WaitKey() was interrupted.
++        menu_.reset();
++        Redraw();
+         return static_cast<size_t>(KeyError::INTERRUPTED);
+       }
+       if (evt.key() == static_cast<int>(KeyError::TIMED_OUT)) {  // WaitKey() timed out.
