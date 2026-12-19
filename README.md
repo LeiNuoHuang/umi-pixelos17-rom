@@ -8,35 +8,37 @@
 
 | 項目 | 資訊 |
 | --- | --- |
-| 建置版本 | `PixelOS_umi-17.0-20261211-2207` · `custom_umi-cp2a-userdebug` |
-| 建置時間 | 2026-12-12 06:07 台灣時間 / 2026-12-11 22:07 UTC |
+| 建置版本 | `PixelOS_UNOFFICIAL_umi-17.0-20261218-1654` · `custom_umi-cp2a-userdebug` |
+| 建置時間 | 2026-12-19 00:54 台灣時間 / 2026-12-18 16:54 UTC |
 | Android | 17 · API 37 · 建置 ID `CP2A.260605.016` · 增量版本 `1797026855` |
 | 安全性更新 | 2026-12-01 |
 | 核心 | `4.19.325-cip136-st20-perf-g6b34d2476532` |
-| OTA | 完整非 A/B 區塊式 OTA，以 Android 公開開發金鑰 `testkey` 簽署 |
+| OTA | 完整非 A/B 區塊式 OTA，以 Android 公開開發金鑰 `testkey` 簽署，含 Recovery boot 選單 |
 | 功能 | 內建 Google 應用程式。相機開孔和狀態列沿用上游裝置設定。 |
 
 ## 📥 下載與校驗
 
-從 SourceForge 下載完整 ROM `PixelOS_umi-17.0-20261211-2207.zip`（2,913,888,400 bytes）。 [下載 ZIP](https://sourceforge.net/projects/umi-pixelos17-rom/files/umi/PixelOS-17-20261211/PixelOS_umi-17.0-20261211-2207.zip/download) · [瀏覽 SourceForge 的 umi 檔案](https://sourceforge.net/projects/umi-pixelos17-rom/files/umi/)
+完整 ROM 檔名為 `PixelOS_UNOFFICIAL_umi-17.0-20261218-1654.zip`，請從 SourceForge 的 `umi` 目錄下載。
 
 🔐 原始 ZIP 的 SHA-256
 
-`f0c2d74613af7f9f612efae75101c294ff459145e1c2864773ae8e5a8cfdf021`
+`b7e1e9b4b0c8a0d19a4256e53ff98944dc3948053fbb392734478fe022ffd65d`
 
 下載 ZIP 和對應的 `.sha256` 檔案後，在同一資料夾執行下列指令。
 
 ```sh
-sha256sum -c PixelOS_umi-17.0-20261211-2207.zip.sha256
+sha256sum -c PixelOS_UNOFFICIAL_umi-17.0-20261218-1654.zip.sha256
 ```
 
 Windows 可在命令提示字元執行下列指令，再比對上面的 SHA-256。
 
 ```bat
-certutil -hashfile PixelOS_umi-17.0-20261211-2207.zip SHA256
+certutil -hashfile PixelOS_UNOFFICIAL_umi-17.0-20261218-1654.zip SHA256
 ```
 
-GitHub Release 提供 `boot.img`、`recovery.img`、`dtbo.img`、OTA 中繼資料與校驗檔。 [GitHub Release 17.0-20261211-2207](https://github.com/LeiNuoHuang/umi-pixelos17-rom/releases/tag/17.0-20261211-2207)
+GitHub Release 提供 Recovery 映像、OTA 中繼資料與校驗檔。完整 OTA 由使用者上傳至 SourceForge。
+
+Recovery boot 選單提供標準 boot、KernelSU v3.3.2、KernelSU Next v3.4.2、BakaSU v4.2.0-rc3 及取消安裝。三個 Root boot 均為無 SUSFS 版本。
 
 請使用已解鎖 Bootloader、具備相容 Android 13 原廠底層韌體和支援此 OTA 的 Recovery 的 `umi`。從其他 ROM 遷移前請先備份資料。LineageOS 的裝置指南列出韌體及 Recovery 需求。乾淨安裝可能清除使用者資料。 [小米 10 安裝指南](https://lineageos.github.io/lineage_wiki/devices/umi/install/)
 
