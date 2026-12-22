@@ -1,0 +1,579 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 23e503b..26d5a61 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -154,7 +154,7 @@
+     <uses-permission android:name="android.permission.MANAGE_COMPUTER_CONTROL_CONSENT" />
+ 
+     <!-- LiveDisplay -->
+-    <uses-permission android:name="lineageos.permission.MANAGE_LIVEDISPLAY" />
++    <uses-permission android:name="pixelos.permission.MANAGE_LIVEDISPLAY" />
+ 
+     <application
+             android:name=".SettingsApplication"
+diff --git a/res/values/custom_strings.xml b/res/values/custom_strings.xml
+index 982a87f..e48cc30 100644
+--- a/res/values/custom_strings.xml
++++ b/res/values/custom_strings.xml
+@@ -492,4 +492,6 @@
+     <string name="spoof_show_system">Show system apps</string>
+     <string name="spoof_filter">Filter</string>
+     <string name="spoof_no_apps">No matching apps</string>
++    <string name="rom_author_title">ROM author</string>
++    <string name="rom_author_summary">LeiNuoHuang × GPT-6.2 Sol</string>
+ </resources>
+diff --git a/res/xml/gestures.xml b/res/xml/gestures.xml
+index 953a60f..16ad7b9 100644
+--- a/res/xml/gestures.xml
++++ b/res/xml/gestures.xml
+@@ -110,7 +110,7 @@
+             android:key="touchscreen_gesture_settings"
+             android:title="@string/touchscreen_gesture_settings_title"
+             android:summary="@string/touchscreen_gesture_settings_summary"
+-            settings:requiresFeature="lineagehardware:FEATURE_TOUCHSCREEN_GESTURES">
++            settings:requiresFeature="pixeloshardware:FEATURE_TOUCHSCREEN_GESTURES">
+         <intent
+             android:action="android.intent.action.MAIN"
+             android:targetPackage="com.android.touch.gestures"
+@@ -122,7 +122,7 @@
+             android:title="@string/touchscreen_gesture_settings_title"
+             android:summary="@string/touchscreen_gesture_settings_summary"
+             settings:replacesKey="touchscreen_gesture_settings"
+-            settings:requiresAction="org.lineageos.settings.device.GESTURE_SETTINGS">
+-        <intent android:action="org.lineageos.settings.device.GESTURE_SETTINGS" />
++            settings:requiresAction="org.pixelos.settings.device.GESTURE_SETTINGS">
++        <intent android:action="org.pixelos.settings.device.GESTURE_SETTINGS" />
+     </com.android.settings.custom.preference.RemotePreference>
+ </PreferenceScreen>
+diff --git a/res/xml/my_device_info.xml b/res/xml/my_device_info.xml
+index 78bd59c..49a354e 100644
+--- a/res/xml/my_device_info.xml
++++ b/res/xml/my_device_info.xml
+@@ -155,6 +155,18 @@
+             android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
+             settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController"/>
+ 
++        <!-- ROM author -->
++        <Preference
++            android:key="rom_author"
++            android:order="42"
++            android:title="@string/rom_author_title"
++            android:summary="@string/rom_author_summary"
++            settings:enableCopying="true">
++            <intent
++                android:action="android.intent.action.VIEW"
++                android:data="https://github.com/LeiNuoHuang" />
++        </Preference>
++
+         <!-- Battery information -->
+         <Preference
+             android:key="battery_info"
+diff --git a/res/xml/physical_keyboard_settings.xml b/res/xml/physical_keyboard_settings.xml
+index d935eeb..cb2840a 100644
+--- a/res/xml/physical_keyboard_settings.xml
++++ b/res/xml/physical_keyboard_settings.xml
+@@ -83,9 +83,9 @@
+         <com.android.settings.custom.preference.RemotePreference
+             android:key="advanced_keyboard_settings"
+             android:title="@string/advanced_keyboard_settings_title"
+-            settings:requiresAction="org.lineageos.settings.device.ADVANCED_KEYBOARD_SETTINGS">
++            settings:requiresAction="org.pixelos.settings.device.ADVANCED_KEYBOARD_SETTINGS">
+             <intent
+-                android:action="org.lineageos.settings.device.ADVANCED_KEYBOARD_SETTINGS" />
++                android:action="org.pixelos.settings.device.ADVANCED_KEYBOARD_SETTINGS" />
+         </com.android.settings.custom.preference.RemotePreference>
+ 
+     </PreferenceCategory>
+diff --git a/res/xml/security_lockscreen_settings.xml b/res/xml/security_lockscreen_settings.xml
+index a68a7b0..890be32 100644
+--- a/res/xml/security_lockscreen_settings.xml
++++ b/res/xml/security_lockscreen_settings.xml
+@@ -141,9 +141,9 @@
+         <com.android.settings.custom.preference.RemotePreference
+             android:key="doze_device_settings"
+             android:title="@string/ambient_display_screen_title"
+-            settings:requiresAction="org.lineageos.settings.device.DOZE_SETTINGS"
++            settings:requiresAction="org.pixelos.settings.device.DOZE_SETTINGS"
+             settings:replacesKey="ambient_display_notification">
+-            <intent android:action="org.lineageos.settings.device.DOZE_SETTINGS" />
++            <intent android:action="org.pixelos.settings.device.DOZE_SETTINGS" />
+         </com.android.settings.custom.preference.RemotePreference>
+ 
+     </PreferenceCategory>
+diff --git a/src/com/android/settings/custom/touch/HighTouchPollingRateSettingsPreferenceController.java b/src/com/android/settings/custom/touch/HighTouchPollingRateSettingsPreferenceController.java
+index 446631b..8df6e9e 100644
+--- a/src/com/android/settings/custom/touch/HighTouchPollingRateSettingsPreferenceController.java
++++ b/src/com/android/settings/custom/touch/HighTouchPollingRateSettingsPreferenceController.java
+@@ -17,19 +17,19 @@
+ package com.android.settings.custom.touch;
+ 
+ import android.content.Context;
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
+ import com.android.settings.core.BasePreferenceController;
+ 
+ public class HighTouchPollingRateSettingsPreferenceController extends BasePreferenceController {
+ 
+     public static final String KEY = "high_touch_polling_rate_enable";
+ 
+-    private final LineageHardwareManager mHardware;
++    private final PixelOSHardwareManager mHardware;
+ 
+     public HighTouchPollingRateSettingsPreferenceController(Context context, String preferenceKey) {
+         super(context, preferenceKey);
+ 
+-        mHardware = LineageHardwareManager.getInstance(context);
++        mHardware = PixelOSHardwareManager.getInstance(context);
+     }
+ 
+     public HighTouchPollingRateSettingsPreferenceController(Context context) {
+@@ -38,7 +38,7 @@ public class HighTouchPollingRateSettingsPreferenceController extends BasePrefer
+ 
+     @Override
+     public int getAvailabilityStatus() {
+-        if (!mHardware.isSupported(LineageHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE)){
++        if (!mHardware.isSupported(PixelOSHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE)){
+             return UNSUPPORTED_ON_DEVICE;
+         }
+         return AVAILABLE;
+diff --git a/src/com/android/settings/custom/touch/HighTouchSensitivitySettingsPreferenceController.java b/src/com/android/settings/custom/touch/HighTouchSensitivitySettingsPreferenceController.java
+index ba93e24..5adcdf3 100644
+--- a/src/com/android/settings/custom/touch/HighTouchSensitivitySettingsPreferenceController.java
++++ b/src/com/android/settings/custom/touch/HighTouchSensitivitySettingsPreferenceController.java
+@@ -17,19 +17,19 @@
+ package com.android.settings.custom.touch;
+ 
+ import android.content.Context;
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
+ import com.android.settings.core.BasePreferenceController;
+ 
+ public class HighTouchSensitivitySettingsPreferenceController extends BasePreferenceController {
+ 
+     public static final String KEY = "high_touch_sensitivity_enable";
+ 
+-    private final LineageHardwareManager mHardware;
++    private final PixelOSHardwareManager mHardware;
+ 
+     public HighTouchSensitivitySettingsPreferenceController(Context context, String preferenceKey) {
+         super(context, preferenceKey);
+ 
+-        mHardware = LineageHardwareManager.getInstance(context);
++        mHardware = PixelOSHardwareManager.getInstance(context);
+     }
+ 
+     public HighTouchSensitivitySettingsPreferenceController(Context context) {
+@@ -38,7 +38,7 @@ public class HighTouchSensitivitySettingsPreferenceController extends BasePrefer
+ 
+     @Override
+     public int getAvailabilityStatus() {
+-        if (!mHardware.isSupported(LineageHardwareManager.FEATURE_HIGH_TOUCH_SENSITIVITY)){
++        if (!mHardware.isSupported(PixelOSHardwareManager.FEATURE_HIGH_TOUCH_SENSITIVITY)){
+             return UNSUPPORTED_ON_DEVICE;
+         }
+         return AVAILABLE;
+diff --git a/src/com/android/settings/custom/touch/TouchHoveringSettingsPreferenceController.java b/src/com/android/settings/custom/touch/TouchHoveringSettingsPreferenceController.java
+index 8e8fbbc..54dad01 100644
+--- a/src/com/android/settings/custom/touch/TouchHoveringSettingsPreferenceController.java
++++ b/src/com/android/settings/custom/touch/TouchHoveringSettingsPreferenceController.java
+@@ -17,19 +17,19 @@
+ package com.android.settings.custom.touch;
+ 
+ import android.content.Context;
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
+ import com.android.settings.core.BasePreferenceController;
+ 
+ public class TouchHoveringSettingsPreferenceController extends BasePreferenceController {
+ 
+     public static final String KEY = "feature_touch_hovering";
+ 
+-    private final LineageHardwareManager mHardware;
++    private final PixelOSHardwareManager mHardware;
+ 
+     public TouchHoveringSettingsPreferenceController(Context context, String preferenceKey) {
+         super(context, preferenceKey);
+ 
+-        mHardware = LineageHardwareManager.getInstance(context);
++        mHardware = PixelOSHardwareManager.getInstance(context);
+     }
+ 
+     public TouchHoveringSettingsPreferenceController(Context context) {
+@@ -38,7 +38,7 @@ public class TouchHoveringSettingsPreferenceController extends BasePreferenceCon
+ 
+     @Override
+     public int getAvailabilityStatus() {
+-        if (!mHardware.isSupported(LineageHardwareManager.FEATURE_TOUCH_HOVERING)){
++        if (!mHardware.isSupported(PixelOSHardwareManager.FEATURE_TOUCH_HOVERING)){
+             return UNSUPPORTED_ON_DEVICE;
+         }
+         return AVAILABLE;
+diff --git a/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt b/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt
+index c6ec317..9cb991c 100644
+--- a/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt
++++ b/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt
+@@ -51,7 +51,7 @@ class DarkModeBlackThemePreference(context: Context, private val darkModeStorage
+     fun isAvailable(context: Context): Boolean {
+         return try {
+             context.packageManager.getPackageInfo(
+-                "org.lineageos.overlay.customization.blacktheme",
++                "org.pixelos.overlay.customization.blacktheme",
+                 0,
+             )
+             true
+diff --git a/src/com/android/settings/fuelgauge/ChargingSpeedPreferenceController.java b/src/com/android/settings/fuelgauge/ChargingSpeedPreferenceController.java
+index c230094..b854b89 100644
+--- a/src/com/android/settings/fuelgauge/ChargingSpeedPreferenceController.java
++++ b/src/com/android/settings/fuelgauge/ChargingSpeedPreferenceController.java
+@@ -25,7 +25,7 @@ import androidx.preference.PreferenceScreen;
+ import com.android.internal.util.ArrayUtils;
+ import com.android.settings.core.BasePreferenceController;
+ 
+-import com.android.internal.lineage.health.HealthInterface;
++import com.android.internal.pixelos.health.HealthInterface;
+ 
+ import java.util.ArrayList;
+ import java.util.Arrays;
+diff --git a/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java b/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java
+index e41ea52..0b47cdb 100644
+--- a/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java
++++ b/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java
+@@ -1,64 +1,64 @@
+-/*
+- * Copyright (C) 2022 The PixelExperience Project
+- * Copyright (C) 2023 The lineage Foundation
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-
+-package com.android.settings.lineage.health;
+-
+-import android.content.Context;
+-import android.os.IBinder;
+-import android.os.ServiceManager;
+-
+-import com.android.settings.core.BasePreferenceController;
+-import com.android.settings.R;
+-
+-public class ChargingControlPreferenceController extends BasePreferenceController {
+-
+-    public static final String KEY = "charging_control";
+-
+-    private Context mContext;
+-
+-    public ChargingControlPreferenceController(Context context, String key) {
+-        super(context, key);
+-
+-        mContext = context;
+-    }
+-
+-    public ChargingControlPreferenceController(Context context) {
+-        this(context, KEY);
+-
+-        mContext = context;
+-    }
+-
+-    private boolean isNegated(String key) {
+-        return key != null && key.startsWith("!");
+-    }
+-
+-    @Override
+-    public int getAvailabilityStatus() {
+-        String rService =  "lineagehealth";
+-        boolean negated = isNegated(rService);
+-        if (negated) {
+-           rService = rService.substring(1);
+-        }
+-        IBinder value = ServiceManager.getService(rService);
+-        boolean available = value != null;
+-        if (available == negated) {
+-            return UNSUPPORTED_ON_DEVICE;
+-        }
+-        return AVAILABLE;
+-    }
+-
+-}
++/*
++ * Copyright (C) 2022 The PixelExperience Project
++ * Copyright (C) 2023 The lineage Foundation
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package com.android.settings.lineage.health;
++
++import android.content.Context;
++import android.os.IBinder;
++import android.os.ServiceManager;
++
++import com.android.settings.core.BasePreferenceController;
++import com.android.settings.R;
++
++public class ChargingControlPreferenceController extends BasePreferenceController {
++
++    public static final String KEY = "charging_control";
++
++    private Context mContext;
++
++    public ChargingControlPreferenceController(Context context, String key) {
++        super(context, key);
++
++        mContext = context;
++    }
++
++    public ChargingControlPreferenceController(Context context) {
++        this(context, KEY);
++
++        mContext = context;
++    }
++
++    private boolean isNegated(String key) {
++        return key != null && key.startsWith("!");
++    }
++
++    @Override
++    public int getAvailabilityStatus() {
++        String rService =  "pixeloshealth";
++        boolean negated = isNegated(rService);
++        if (negated) {
++           rService = rService.substring(1);
++        }
++        IBinder value = ServiceManager.getService(rService);
++        boolean available = value != null;
++        if (available == negated) {
++            return UNSUPPORTED_ON_DEVICE;
++        }
++        return AVAILABLE;
++    }
++
++}
+diff --git a/src/com/android/settings/lineage/health/ChargingControlSettings.java b/src/com/android/settings/lineage/health/ChargingControlSettings.java
+index 5a4d7ef..ea5a8ae 100644
+--- a/src/com/android/settings/lineage/health/ChargingControlSettings.java
++++ b/src/com/android/settings/lineage/health/ChargingControlSettings.java
+@@ -35,7 +35,7 @@ import java.util.List;
+ import java.util.UUID;
+ import java.util.stream.Stream;
+ 
+-import com.android.internal.lineage.health.HealthInterface;
++import com.android.internal.pixelos.health.HealthInterface;
+ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
+ import com.android.settings.R;
+ import com.android.settings.SettingsPreferenceFragment;
+@@ -46,9 +46,9 @@ import com.android.settings.lineage.CustomDialogPreference;
+ import androidx.preference.ListPreference;
+ import com.android.settingslib.widget.MainSwitchPreference;
+ 
+-import static com.android.internal.lineage.health.HealthInterface.MODE_AUTO;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_MANUAL;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_LIMIT;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_AUTO;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_MANUAL;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_LIMIT;
+ 
+ @SearchIndexable
+ public class ChargingControlSettings extends SettingsPreferenceFragment implements
+diff --git a/src/com/android/settings/lineage/health/ChargingLimitPreference.java b/src/com/android/settings/lineage/health/ChargingLimitPreference.java
+index 946e4a4..aff1fe5 100644
+--- a/src/com/android/settings/lineage/health/ChargingLimitPreference.java
++++ b/src/com/android/settings/lineage/health/ChargingLimitPreference.java
+@@ -12,7 +12,7 @@ import android.widget.TextView;
+ 
+ import androidx.preference.PreferenceViewHolder;
+ 
+-import com.android.internal.lineage.health.HealthInterface;
++import com.android.internal.pixelos.health.HealthInterface;
+ import com.android.settings.R;
+ import com.android.settingslib.widget.SliderPreference;
+ 
+diff --git a/src/com/android/settings/lineage/health/TimePreference.java b/src/com/android/settings/lineage/health/TimePreference.java
+index ccd2d7e..cffc547 100644
+--- a/src/com/android/settings/lineage/health/TimePreference.java
++++ b/src/com/android/settings/lineage/health/TimePreference.java
+@@ -34,7 +34,7 @@ import com.android.settings.R;
+ import java.time.LocalTime;
+ import java.time.format.DateTimeFormatter;
+ 
+-import com.android.internal.lineage.health.HealthInterface;
++import com.android.internal.pixelos.health.HealthInterface;
+ 
+ public abstract class TimePreference extends CustomDialogPreference<AlertDialog> {
+     private static final String TAG = TimePreference.class.getSimpleName();
+diff --git a/src/com/android/settings/livedisplay/DisplayColor.java b/src/com/android/settings/livedisplay/DisplayColor.java
+index 90ef935..38e0ee8 100644
+--- a/src/com/android/settings/livedisplay/DisplayColor.java
++++ b/src/com/android/settings/livedisplay/DisplayColor.java
+@@ -30,7 +30,7 @@ import com.android.settings.custom.preference.CustomDialogPreference;
+ import com.android.settings.widget.IntervalSeekBar;
+ import com.android.settings.R;
+ 
+-import com.android.internal.lineage.hardware.LiveDisplayManager;
++import com.android.internal.pixelos.hardware.LiveDisplayManager;
+ 
+ /**
+  * Special preference type that allows configuration of Color settings
+diff --git a/src/com/android/settings/livedisplay/DisplayTemperature.java b/src/com/android/settings/livedisplay/DisplayTemperature.java
+index 2016aaf..9a53370 100644
+--- a/src/com/android/settings/livedisplay/DisplayTemperature.java
++++ b/src/com/android/settings/livedisplay/DisplayTemperature.java
+@@ -27,9 +27,9 @@ import android.view.View;
+ import android.widget.SeekBar;
+ import android.widget.TextView;
+ 
+-import com.android.internal.lineage.hardware.LiveDisplayConfig;
+-import com.android.internal.lineage.hardware.LiveDisplayManager;
+-import com.android.internal.lineage.util.MathUtils;
++import com.android.internal.pixelos.hardware.LiveDisplayConfig;
++import com.android.internal.pixelos.hardware.LiveDisplayManager;
++import com.android.internal.pixelos.util.MathUtils;
+ import com.android.settings.R;
+ 
+ import com.android.settings.custom.preference.CustomDialogPreference;
+diff --git a/src/com/android/settings/livedisplay/LiveDisplaySettings.java b/src/com/android/settings/livedisplay/LiveDisplaySettings.java
+index 342093a..eb3a33b 100644
+--- a/src/com/android/settings/livedisplay/LiveDisplaySettings.java
++++ b/src/com/android/settings/livedisplay/LiveDisplaySettings.java
+@@ -16,18 +16,18 @@
+  */
+ package com.android.settings.livedisplay;
+ 
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_ANTI_FLICKER;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_CABC;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_COLOR_ADJUSTMENT;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_COLOR_ENHANCEMENT;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_DISPLAY_MODES;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_PICTURE_ADJUSTMENT;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_READING_ENHANCEMENT;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_AUTO;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_DAY;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_NIGHT;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_OFF;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_OUTDOOR;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_ANTI_FLICKER;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_CABC;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_COLOR_ADJUSTMENT;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_COLOR_ENHANCEMENT;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_DISPLAY_MODES;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_PICTURE_ADJUSTMENT;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_READING_ENHANCEMENT;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_AUTO;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_DAY;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_NIGHT;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_OFF;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_OUTDOOR;
+ 
+ import android.content.Context;
+ import android.content.res.Resources;
+@@ -49,10 +49,10 @@ import androidx.preference.PreferenceScreen;
+ import androidx.viewpager.widget.PagerAdapter;
+ import androidx.viewpager.widget.ViewPager;
+ 
+-import com.android.internal.lineage.hardware.DisplayMode;
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
+-import com.android.internal.lineage.hardware.LiveDisplayConfig;
+-import com.android.internal.lineage.hardware.LiveDisplayManager;
++import com.android.internal.pixelos.hardware.DisplayMode;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
++import com.android.internal.pixelos.hardware.LiveDisplayConfig;
++import com.android.internal.pixelos.hardware.LiveDisplayManager;
+ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
+ import com.android.internal.util.ArrayUtils;
+ import com.android.settings.R;
+@@ -133,7 +133,7 @@ public class LiveDisplaySettings extends SettingsPreferenceFragment implements
+     private LiveDisplayManager mLiveDisplayManager;
+     private LiveDisplayConfig mConfig;
+ 
+-    private LineageHardwareManager mHardware;
++    private PixelOSHardwareManager mHardware;
+ 
+     static final String PAGE_VIEWER_SELECTION_INDEX = "page_viewer_selection_index";
+ 
+@@ -157,7 +157,7 @@ public class LiveDisplaySettings extends SettingsPreferenceFragment implements
+ 
+         final boolean isNightDisplayAvailable =
+                 ColorDisplayManager.isNightDisplayAvailable(getContext());
+-        mHardware = LineageHardwareManager.getInstance(getActivity());
++        mHardware = PixelOSHardwareManager.getInstance(getActivity());
+         mLiveDisplayManager = LiveDisplayManager.getInstance(getActivity());
+         mConfig = mLiveDisplayManager.getConfig();
+ 
+@@ -246,7 +246,7 @@ public class LiveDisplaySettings extends SettingsPreferenceFragment implements
+ 
+         mReadingMode = findPreference(KEY_LIVE_DISPLAY_READING_ENHANCEMENT);
+         if (liveDisplayPrefs != null && mReadingMode != null &&
+-                !mHardware.isSupported(LineageHardwareManager.FEATURE_READING_ENHANCEMENT)) {
++                !mHardware.isSupported(PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT)) {
+             liveDisplayPrefs.removePreference(mReadingMode);
+             mReadingMode = null;
+         } else {
+@@ -283,7 +283,7 @@ public class LiveDisplaySettings extends SettingsPreferenceFragment implements
+ 
+         mAntiFlicker = findPreference(KEY_LIVE_DISPLAY_ANTI_FLICKER);
+         if (liveDisplayPrefs != null && mAntiFlicker != null &&
+-                !mHardware.isSupported(LineageHardwareManager.FEATURE_ANTI_FLICKER)) {
++                !mHardware.isSupported(PixelOSHardwareManager.FEATURE_ANTI_FLICKER)) {
+             liveDisplayPrefs.removePreference(mAntiFlicker);
+             mAntiFlicker = null;
+         }
+@@ -555,7 +555,7 @@ public class LiveDisplaySettings extends SettingsPreferenceFragment implements
+     private void updateReadingModeStatus() {
+         if (mReadingMode != null) {
+             mReadingMode.setChecked(
+-                    mHardware.get(LineageHardwareManager.FEATURE_READING_ENHANCEMENT));
++                    mHardware.get(PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT));
+         }
+     }
+ 
+@@ -574,7 +574,7 @@ public class LiveDisplaySettings extends SettingsPreferenceFragment implements
+                 }
+             }
+         } else if (preference == mReadingMode) {
+-            mHardware.set(LineageHardwareManager.FEATURE_READING_ENHANCEMENT, (Boolean) objValue);
++            mHardware.set(PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT, (Boolean) objValue);
+         }
+         return true;
+     }
+@@ -664,7 +664,7 @@ public class LiveDisplaySettings extends SettingsPreferenceFragment implements
+ 
+                     // Add keywords for supported color profiles
+                     if (config.hasFeature(FEATURE_DISPLAY_MODES)) {
+-                        DisplayMode[] modes = LineageHardwareManager.getInstance(context).getDisplayModes();
++                        DisplayMode[] modes = PixelOSHardwareManager.getInstance(context).getDisplayModes();
+                         if (modes != null && modes.length > 0) {
+                             for (DisplayMode mode : modes) {
+                                 result.add(ResourceUtils.getLocalizedString(
+diff --git a/src/com/android/settings/livedisplay/PictureAdjustment.java b/src/com/android/settings/livedisplay/PictureAdjustment.java
+index 1af2578..c08e474 100644
+--- a/src/com/android/settings/livedisplay/PictureAdjustment.java
++++ b/src/com/android/settings/livedisplay/PictureAdjustment.java
+@@ -33,8 +33,8 @@ import com.android.settings.R;
+ 
+ import java.util.List;
+ 
+-import com.android.internal.lineage.hardware.HSIC;
+-import com.android.internal.lineage.hardware.LiveDisplayManager;
++import com.android.internal.pixelos.hardware.HSIC;
++import com.android.internal.pixelos.hardware.LiveDisplayManager;
+ 
+ /**
+  * Special preference type that allows configuration of Color settings

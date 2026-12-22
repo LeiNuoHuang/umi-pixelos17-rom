@@ -1,0 +1,129 @@
+diff --git a/lineage_health/device.mk b/lineage_health/device.mk
+index 28ca9d0..d74619f 100644
+--- a/lineage_health/device.mk
++++ b/lineage_health/device.mk
+@@ -1,5 +1,5 @@
+ # Lineage Health
+ PRODUCT_PACKAGES += \
+-    vendor.lineage.health-service.default
++    vendor.pixelos.health-service.default
+ 
+ BOARD_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/lineage_health
+diff --git a/powershare/device.mk b/powershare/device.mk
+index e4f8544..e6f49b9 100644
+--- a/powershare/device.mk
++++ b/powershare/device.mk
+@@ -2,6 +2,6 @@
+ $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/power_supply/wireless/device/rtx)
+ 
+ PRODUCT_PACKAGES += \
+-    vendor.lineage.powershare-service.default
++    vendor.pixelos.powershare-service.default
+ 
+ BOARD_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/powershare
+diff --git a/touch/Android.bp b/touch/Android.bp
+index c1980a0..2ee5a9a 100644
+--- a/touch/Android.bp
++++ b/touch/Android.bp
+@@ -4,9 +4,9 @@
+ //
+ 
+ cc_binary {
+-    name: "vendor.lineage.touch-service.pixel",
+-    init_rc: ["vendor.lineage.touch-service.pixel.rc"],
+-    vintf_fragments: ["vendor.lineage.touch-service.pixel.xml"],
++    name: "vendor.pixelos.touch-service.pixel",
++    init_rc: ["vendor.pixelos.touch-service.pixel.rc"],
++    vintf_fragments: ["vendor.pixelos.touch-service.pixel.xml"],
+     vendor: true,
+     relative_install_path: "hw",
+     srcs: [
+@@ -18,6 +18,6 @@ cc_binary {
+         "liblog",
+         "libbinder_ndk",
+         "libutils",
+-        "vendor.lineage.touch-V1-ndk",
++        "vendor.pixelos.touch-V1-ndk",
+     ],
+ }
+diff --git a/touch/GloveMode.h b/touch/GloveMode.h
+index 04c7fa0..3f88013 100644
+--- a/touch/GloveMode.h
++++ b/touch/GloveMode.h
+@@ -5,7 +5,7 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/touch/BnGloveMode.h>
++#include <aidl/vendor/pixelos/touch/BnGloveMode.h>
+ 
+ namespace aidl {
+ namespace vendor {
+diff --git a/touch/device.mk b/touch/device.mk
+index ac58858..9c82b4f 100644
+--- a/touch/device.mk
++++ b/touch/device.mk
+@@ -1,5 +1,5 @@
+ # Touch
+ PRODUCT_PACKAGES += \
+-    vendor.lineage.touch-service.pixel
++    vendor.pixelos.touch-service.pixel
+ 
+ BOARD_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/touch
+diff --git a/touch/service.cpp b/touch/service.cpp
+index 74cbc69..102cbf3 100644
+--- a/touch/service.cpp
++++ b/touch/service.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.touch-service.pixel"
++#define LOG_TAG "vendor.pixelos.touch-service.pixel"
+ 
+ #include "GloveMode.h"
+ 
+@@ -11,7 +11,7 @@
+ #include <android/binder_manager.h>
+ #include <android/binder_process.h>
+ 
+-using aidl::vendor::lineage::touch::GloveMode;
++using aidl::vendor::pixelos::touch::GloveMode;
+ 
+ int main() {
+     ABinderProcess_setThreadPoolMaxThreadCount(0);
+diff --git a/touch/vendor.lineage.touch-service.pixel.rc b/touch/vendor.lineage.touch-service.pixel.rc
+deleted file mode 100644
+index 9251b70..0000000
+--- a/touch/vendor.lineage.touch-service.pixel.rc
++++ /dev/null
+@@ -1,4 +0,0 @@
+-service vendor.touch-hal /vendor/bin/hw/vendor.lineage.touch-service.pixel
+-    class hal
+-    user system
+-    group system
+diff --git a/touch/vendor.pixelos.touch-service.pixel.rc b/touch/vendor.pixelos.touch-service.pixel.rc
+new file mode 100644
+index 0000000..d274ad2
+--- /dev/null
++++ b/touch/vendor.pixelos.touch-service.pixel.rc
+@@ -0,0 +1,4 @@
++service vendor.touch-hal /vendor/bin/hw/vendor.pixelos.touch-service.pixel
++    class hal
++    user system
++    group system
+diff --git a/touch/vendor.lineage.touch-service.pixel.xml b/touch/vendor.pixelos.touch-service.pixel.xml
+similarity index 79%
+rename from touch/vendor.lineage.touch-service.pixel.xml
+rename to touch/vendor.pixelos.touch-service.pixel.xml
+index 45c175f..f455176 100644
+--- a/touch/vendor.lineage.touch-service.pixel.xml
++++ b/touch/vendor.pixelos.touch-service.pixel.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.touch</name>
++        <name>vendor.pixelos.touch</name>
+         <version>1</version>
+         <fqname>IGloveMode/default</fqname>
+     </hal>

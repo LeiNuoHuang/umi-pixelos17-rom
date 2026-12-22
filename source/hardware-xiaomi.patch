@@ -1,0 +1,373 @@
+diff --git a/aidl/touch/Android.bp b/aidl/touch/Android.bp
+index 22110af..fdee188 100644
+--- a/aidl/touch/Android.bp
++++ b/aidl/touch/Android.bp
+@@ -4,16 +4,16 @@
+ //
+ 
+ cc_binary {
+-    name: "vendor.lineage.touch-service.xiaomi",
+-    init_rc: ["vendor.lineage.touch-service.xiaomi.rc"],
++    name: "vendor.pixelos.touch-service.xiaomi",
++    init_rc: ["vendor.pixelos.touch-service.xiaomi.rc"],
+     vintf_fragments: select(soong_config_variable("XIAOMI_TOUCH", "HIGH_TOUCH_POLLING_PATH"), {
+-        any: ["vendor.lineage.touch-service.xiaomi-htpr.xml"],
++        any: ["vendor.pixelos.touch-service.xiaomi-htpr.xml"],
+         default: [],
+     }) + select(soong_config_variable("XIAOMI_TOUCH", "KEY_DISABLER_CONTROL_PATH"), {
+-        any: ["vendor.lineage.touch-service.xiaomi-kd.xml"],
++        any: ["vendor.pixelos.touch-service.xiaomi-kd.xml"],
+         default: [],
+     }) + select(soong_config_variable("XIAOMI_TOUCH", "KEY_SWAPPER_CONTROL_PATH"), {
+-        any: ["vendor.lineage.touch-service.xiaomi-ks.xml"],
++        any: ["vendor.pixelos.touch-service.xiaomi-ks.xml"],
+         default: [],
+     }),
+     relative_install_path: "hw",
+@@ -43,6 +43,6 @@ cc_binary {
+         "libbinder_ndk",
+         "liblog",
+         "libutils",
+-        "vendor.lineage.touch-V1-ndk",
++        "vendor.pixelos.touch-V1-ndk",
+     ],
+ }
+diff --git a/aidl/touch/HighTouchPollingRate.cpp b/aidl/touch/HighTouchPollingRate.cpp
+index 2c0e0c5..cd5c53f 100644
+--- a/aidl/touch/HighTouchPollingRate.cpp
++++ b/aidl/touch/HighTouchPollingRate.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.touch-service.xiaomi"
++#define LOG_TAG "vendor.pixelos.touch-service.xiaomi"
+ 
+ #include "HighTouchPollingRate.h"
+ 
+@@ -17,7 +17,7 @@ using ::android::base::WriteStringToFile;
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace touch {
+ 
+ ndk::ScopedAStatus HighTouchPollingRate::getEnabled(bool* _aidl_return) {
+@@ -41,6 +41,6 @@ ndk::ScopedAStatus HighTouchPollingRate::setEnabled(bool enabled) {
+ }
+ 
+ }  // namespace touch
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/aidl/touch/HighTouchPollingRate.h b/aidl/touch/HighTouchPollingRate.h
+index 66efb6d..976caf1 100644
+--- a/aidl/touch/HighTouchPollingRate.h
++++ b/aidl/touch/HighTouchPollingRate.h
+@@ -5,11 +5,11 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/touch/BnHighTouchPollingRate.h>
++#include <aidl/vendor/pixelos/touch/BnHighTouchPollingRate.h>
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace touch {
+ 
+ class HighTouchPollingRate : public BnHighTouchPollingRate {
+@@ -19,6 +19,6 @@ class HighTouchPollingRate : public BnHighTouchPollingRate {
+ };
+ 
+ }  // namespace touch
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/aidl/touch/KeyDisabler.cpp b/aidl/touch/KeyDisabler.cpp
+index 4061904..073bba9 100644
+--- a/aidl/touch/KeyDisabler.cpp
++++ b/aidl/touch/KeyDisabler.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.touch-service.xiaomi"
++#define LOG_TAG "vendor.pixelos.touch-service.xiaomi"
+ 
+ #include "KeyDisabler.h"
+ 
+@@ -17,7 +17,7 @@ using ::android::base::WriteStringToFile;
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace touch {
+ 
+ ndk::ScopedAStatus KeyDisabler::getEnabled(bool* _aidl_return) {
+@@ -41,6 +41,6 @@ ndk::ScopedAStatus KeyDisabler::setEnabled(bool enabled) {
+ }
+ 
+ }  // namespace touch
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/aidl/touch/KeyDisabler.h b/aidl/touch/KeyDisabler.h
+index 13ccb67..92e724c 100644
+--- a/aidl/touch/KeyDisabler.h
++++ b/aidl/touch/KeyDisabler.h
+@@ -5,11 +5,11 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/touch/BnKeyDisabler.h>
++#include <aidl/vendor/pixelos/touch/BnKeyDisabler.h>
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace touch {
+ 
+ class KeyDisabler : public BnKeyDisabler {
+@@ -19,6 +19,6 @@ class KeyDisabler : public BnKeyDisabler {
+ };
+ 
+ }  // namespace touch
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/aidl/touch/KeySwapper.cpp b/aidl/touch/KeySwapper.cpp
+index 9d89d0f..7a19101 100644
+--- a/aidl/touch/KeySwapper.cpp
++++ b/aidl/touch/KeySwapper.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.touch-service.xiaomi"
++#define LOG_TAG "vendor.pixelos.touch-service.xiaomi"
+ 
+ #include "KeySwapper.h"
+ 
+@@ -17,7 +17,7 @@ using ::android::base::WriteStringToFile;
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace touch {
+ 
+ ndk::ScopedAStatus KeySwapper::getEnabled(bool* _aidl_return) {
+@@ -41,6 +41,6 @@ ndk::ScopedAStatus KeySwapper::setEnabled(bool enabled) {
+ }
+ 
+ }  // namespace touch
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/aidl/touch/KeySwapper.h b/aidl/touch/KeySwapper.h
+index fa8e649..2f1670d 100644
+--- a/aidl/touch/KeySwapper.h
++++ b/aidl/touch/KeySwapper.h
+@@ -5,11 +5,11 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/touch/BnKeySwapper.h>
++#include <aidl/vendor/pixelos/touch/BnKeySwapper.h>
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace touch {
+ 
+ class KeySwapper : public BnKeySwapper {
+@@ -19,6 +19,6 @@ class KeySwapper : public BnKeySwapper {
+ };
+ 
+ }  // namespace touch
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/aidl/touch/service.cpp b/aidl/touch/service.cpp
+index b025864..9df4859 100644
+--- a/aidl/touch/service.cpp
++++ b/aidl/touch/service.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.touch-service.xiaomi"
++#define LOG_TAG "vendor.pixelos.touch-service.xiaomi"
+ 
+ #include "HighTouchPollingRate.h"
+ #include "KeyDisabler.h"
+@@ -13,9 +13,9 @@
+ #include <android/binder_manager.h>
+ #include <android/binder_process.h>
+ 
+-using aidl::vendor::lineage::touch::HighTouchPollingRate;
+-using aidl::vendor::lineage::touch::KeyDisabler;
+-using aidl::vendor::lineage::touch::KeySwapper;
++using aidl::vendor::pixelos::touch::HighTouchPollingRate;
++using aidl::vendor::pixelos::touch::KeyDisabler;
++using aidl::vendor::pixelos::touch::KeySwapper;
+ 
+ int main() {
+     binder_status_t status = STATUS_OK;
+diff --git a/aidl/touch/vendor.lineage.touch-service.xiaomi.rc b/aidl/touch/vendor.lineage.touch-service.xiaomi.rc
+deleted file mode 100644
+index fcb4343..0000000
+--- a/aidl/touch/vendor.lineage.touch-service.xiaomi.rc
++++ /dev/null
+@@ -1,4 +0,0 @@
+-service vendor.touch-hal /vendor/bin/hw/vendor.lineage.touch-service.xiaomi
+-    class hal
+-    user system
+-    group system
+diff --git a/aidl/touch/vendor.lineage.touch-service.xiaomi-htpr.xml b/aidl/touch/vendor.pixelos.touch-service.xiaomi-htpr.xml
+similarity index 85%
+rename from aidl/touch/vendor.lineage.touch-service.xiaomi-htpr.xml
+rename to aidl/touch/vendor.pixelos.touch-service.xiaomi-htpr.xml
+index 3c2cd7c..ae44ae4 100644
+--- a/aidl/touch/vendor.lineage.touch-service.xiaomi-htpr.xml
++++ b/aidl/touch/vendor.pixelos.touch-service.xiaomi-htpr.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.touch</name>
++        <name>vendor.pixelos.touch</name>
+         <version>1</version>
+         <interface>
+             <name>IHighTouchPollingRate</name>
+diff --git a/aidl/touch/vendor.lineage.touch-service.xiaomi-kd.xml b/aidl/touch/vendor.pixelos.touch-service.xiaomi-kd.xml
+similarity index 84%
+rename from aidl/touch/vendor.lineage.touch-service.xiaomi-kd.xml
+rename to aidl/touch/vendor.pixelos.touch-service.xiaomi-kd.xml
+index 8237fb5..d584d6a 100644
+--- a/aidl/touch/vendor.lineage.touch-service.xiaomi-kd.xml
++++ b/aidl/touch/vendor.pixelos.touch-service.xiaomi-kd.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.touch</name>
++        <name>vendor.pixelos.touch</name>
+         <version>1</version>
+         <interface>
+             <name>IKeyDisabler</name>
+diff --git a/aidl/touch/vendor.lineage.touch-service.xiaomi-ks.xml b/aidl/touch/vendor.pixelos.touch-service.xiaomi-ks.xml
+similarity index 84%
+rename from aidl/touch/vendor.lineage.touch-service.xiaomi-ks.xml
+rename to aidl/touch/vendor.pixelos.touch-service.xiaomi-ks.xml
+index 60a0a8e..19e3dd7 100644
+--- a/aidl/touch/vendor.lineage.touch-service.xiaomi-ks.xml
++++ b/aidl/touch/vendor.pixelos.touch-service.xiaomi-ks.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.touch</name>
++        <name>vendor.pixelos.touch</name>
+         <version>1</version>
+         <interface>
+             <name>IKeySwapper</name>
+diff --git a/aidl/touch/vendor.pixelos.touch-service.xiaomi.rc b/aidl/touch/vendor.pixelos.touch-service.xiaomi.rc
+new file mode 100644
+index 0000000..a02c1b1
+--- /dev/null
++++ b/aidl/touch/vendor.pixelos.touch-service.xiaomi.rc
+@@ -0,0 +1,4 @@
++service vendor.touch-hal /vendor/bin/hw/vendor.pixelos.touch-service.xiaomi
++    class hal
++    user system
++    group system
+diff --git a/packages/EsimSwitcher/Android.bp b/packages/EsimSwitcher/Android.bp
+index fe0a572..dff8b4e 100644
+--- a/packages/EsimSwitcher/Android.bp
++++ b/packages/EsimSwitcher/Android.bp
+@@ -15,7 +15,7 @@ android_app {
+     static_libs: [
+         "androidx.core_core",
+         "androidx.preference_preference",
+-        "org.lineageos.settings.resources",
++        "org.pixelos.settings.resources",
+         "SettingsLib",
+     ],
+     optional_uses_libs: [
+diff --git a/packages/RemoteButtons/AndroidManifest.xml b/packages/RemoteButtons/AndroidManifest.xml
+index da2a590..4f35f14 100644
+--- a/packages/RemoteButtons/AndroidManifest.xml
++++ b/packages/RemoteButtons/AndroidManifest.xml
+@@ -49,7 +49,7 @@
+             </intent-filter>
+             <!-- LineageOS setup wizard's device specific step -->
+             <intent-filter>
+-                <action android:name="org.lineageos.settings.device.SUW_SETTINGS" />
++                <action android:name="org.pixelos.settings.device.SUW_SETTINGS" />
+                 <category android:name="android.intent.category.DEFAULT" />
+             </intent-filter>
+         </activity>
+diff --git a/sensors/v1/udfps_hal.cpp b/sensors/v1/udfps_hal.cpp
+index 9679172..64d7c43 100644
+--- a/sensors/v1/udfps_hal.cpp
++++ b/sensors/v1/udfps_hal.cpp
+@@ -34,7 +34,7 @@ static struct sensor_t udfps_sensor = {
+         .minDelay = -1,
+         .fifoReservedEventCount = 0,
+         .fifoMaxEventCount = 0,
+-        .stringType = "org.lineageos.sensor.udfps",
++        .stringType = "org.pixelos.sensor.udfps",
+         .requiredPermission = "",
+         .maxDelay = 0,
+         .flags = SENSOR_FLAG_ONE_SHOT_MODE | SENSOR_FLAG_WAKE_UP,
+diff --git a/sensors/v2/Sensor.h b/sensors/v2/Sensor.h
+index 25def1d..2d14fd9 100644
+--- a/sensors/v2/Sensor.h
++++ b/sensors/v2/Sensor.h
+@@ -129,7 +129,7 @@ class DoubleTapSensor : public SysfsPollingOneShotSensor {
+         : SysfsPollingOneShotSensor(
+                   sensorHandle, callback, "/sys/class/touch/touch_dev/gesture_double_tap_state",
+                   "/sys/class/touch/touch_dev/gesture_double_tap_enabled", "Double Tap Sensor",
+-                  "org.lineageos.sensor.double_tap",
++                  "org.pixelos.sensor.double_tap",
+                   static_cast<SensorType>(static_cast<int32_t>(SensorType::DEVICE_PRIVATE_BASE) +
+                                           1)) {}
+ };
+@@ -140,7 +140,7 @@ class SingleTapSensor : public SysfsPollingOneShotSensor {
+         : SysfsPollingOneShotSensor(
+                   sensorHandle, callback, "/sys/class/touch/touch_dev/gesture_single_tap_state",
+                   "/sys/class/touch/touch_dev/gesture_single_tap_enabled", "Single Tap Sensor",
+-                  "org.lineageos.sensor.single_tap",
++                  "org.pixelos.sensor.single_tap",
+                   static_cast<SensorType>(static_cast<int32_t>(SensorType::DEVICE_PRIVATE_BASE) +
+                                           2)) {}
+ };
+@@ -151,7 +151,7 @@ class UdfpsSensor : public SysfsPollingOneShotSensor {
+         : SysfsPollingOneShotSensor(
+                   sensorHandle, callback, "/sys/class/touch/touch_dev/fod_press_status",
+                   "/sys/class/touch/touch_dev/fod_longpress_gesture_enabled", "UDFPS Sensor",
+-                  "org.lineageos.sensor.udfps",
++                  "org.pixelos.sensor.udfps",
+                   static_cast<SensorType>(static_cast<int32_t>(SensorType::DEVICE_PRIVATE_BASE) +
+                                           3)) {}
+     virtual void fillEventData(Event& event);
+diff --git a/sepolicy/common/vendor/file_contexts b/sepolicy/common/vendor/file_contexts
+index b33248e..6931139 100644
+--- a/sepolicy/common/vendor/file_contexts
++++ b/sepolicy/common/vendor/file_contexts
+@@ -11,4 +11,4 @@
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.sensors-service\.xiaomi-multihal                   u:object_r:hal_sensors_default_exec:s0
+ 
+ # Touch
+-/(vendor|system/vendor)/bin/hw/vendor\.lineage\.touch-service\.xiaomi                                u:object_r:hal_lineage_touch_default_exec:s0
++/(vendor|system/vendor)/bin/hw/vendor\.pixelos\.touch-service\.xiaomi                                u:object_r:hal_pixelos_touch_default_exec:s0

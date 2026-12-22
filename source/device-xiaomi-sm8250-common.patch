@@ -1,0 +1,412 @@
+diff --git a/kona.mk b/kona.mk
+index e4ed6cb..b40a79d 100644
+--- a/kona.mk
++++ b/kona.mk
+@@ -147,7 +147,7 @@ PRODUCT_PACKAGES += \
+ # Consumer IR
+ ifneq ($(TARGET_IS_TABLET),true)
+ PRODUCT_PACKAGES += \
+-    android.hardware.ir-service.lineage
++    android.hardware.ir-service.pixelos
+ 
+ PRODUCT_COPY_FILES += \
+     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
+@@ -232,11 +232,11 @@ PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
+ 
+ # Lights
+ PRODUCT_PACKAGES += \
+-    android.hardware.light-service.lineage
++    android.hardware.light-service.pixelos
+ 
+ # Lineage Health
+ PRODUCT_PACKAGES += \
+-    vendor.lineage.health-service.default
++    vendor.pixelos.health-service.default
+ 
+ $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
+ 
+@@ -269,8 +269,7 @@ TARGET_SUPPORTS_OMX_SERVICE := false
+ PRODUCT_PACKAGES += \
+     CarrierConfigOverlayCommon \
+     FrameworkResOverlayCommon \
+-    LineageSDKOverlayCommon \
+-    LineageSettingsOverlayCommon \
++    PixelOSSettingsOverlayCommon \
+     SettingsOverlayCommon \
+     SettingsProviderOverlayCommon \
+     SystemUIOverlayCommon \
+@@ -289,7 +288,7 @@ PRODUCT_PACKAGES += \
+ 
+ # Power
+ PRODUCT_PACKAGES += \
+-    android.hardware.power-service.lineage-libperfmgr \
++    android.hardware.power-service.pixelos-libperfmgr \
+     libqti-perfd-client
+ 
+ PRODUCT_COPY_FILES += \
+diff --git a/parts/Android.bp b/parts/Android.bp
+index 0276019..db7cfbd 100644
+--- a/parts/Android.bp
++++ b/parts/Android.bp
+@@ -15,7 +15,7 @@ android_app {
+     privileged: true,
+ 
+     static_libs: [
+-        "org.lineageos.settings.resources",
++        "org.pixelos.settings.resources",
+         "vendor.xiaomi.hardware.motor-V1.0-java",
+     ],
+ 
+diff --git a/parts/AndroidManifest.xml b/parts/AndroidManifest.xml
+index 0d6ac64..bb05bdf 100644
+--- a/parts/AndroidManifest.xml
++++ b/parts/AndroidManifest.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    package="org.lineageos.settings"
++    package="org.pixelos.settings"
+     android:versionCode="1"
+     android:versionName="1.0"
+     android:sharedUserId="android.uid.system">
+diff --git a/parts/proguard.flags b/parts/proguard.flags
+index 33f63e9..3c31811 100644
+--- a/parts/proguard.flags
++++ b/parts/proguard.flags
+@@ -1,3 +1,3 @@
+--keep class org.lineageos.settings.popupcamera.* {
++-keep class org.pixelos.settings.popupcamera.* {
+   *;
+ }
+diff --git a/parts/src/org/lineageos/settings/BootCompletedReceiver.java b/parts/src/org/pixelos/settings/BootCompletedReceiver.java
+similarity index 89%
+rename from parts/src/org/lineageos/settings/BootCompletedReceiver.java
+rename to parts/src/org/pixelos/settings/BootCompletedReceiver.java
+index d3c81ea..ae6ecaf 100644
+--- a/parts/src/org/lineageos/settings/BootCompletedReceiver.java
++++ b/parts/src/org/pixelos/settings/BootCompletedReceiver.java
+@@ -15,15 +15,15 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings;
++package org.pixelos.settings;
+ 
+ import android.content.BroadcastReceiver;
+ import android.content.Context;
+ import android.content.Intent;
+ import android.util.Log;
+ 
+-import org.lineageos.settings.popupcamera.PopupCameraUtils;
+-import org.lineageos.settings.thermal.ThermalUtils;
++import org.pixelos.settings.popupcamera.PopupCameraUtils;
++import org.pixelos.settings.thermal.ThermalUtils;
+ 
+ public class BootCompletedReceiver extends BroadcastReceiver {
+ 
+diff --git a/parts/src/org/lineageos/settings/popupcamera/Constants.java b/parts/src/org/pixelos/settings/popupcamera/Constants.java
+similarity index 98%
+rename from parts/src/org/lineageos/settings/popupcamera/Constants.java
+rename to parts/src/org/pixelos/settings/popupcamera/Constants.java
+index 1c88c82..08d9d37 100644
+--- a/parts/src/org/lineageos/settings/popupcamera/Constants.java
++++ b/parts/src/org/pixelos/settings/popupcamera/Constants.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.popupcamera;
++package org.pixelos.settings.popupcamera;
+ 
+ public class Constants {
+     public static final int CAMERA_EVENT_DELAY_TIME = 100; // ms
+diff --git a/parts/src/org/lineageos/settings/popupcamera/PopupCameraPreferences.java b/parts/src/org/pixelos/settings/popupcamera/PopupCameraPreferences.java
+similarity index 97%
+rename from parts/src/org/lineageos/settings/popupcamera/PopupCameraPreferences.java
+rename to parts/src/org/pixelos/settings/popupcamera/PopupCameraPreferences.java
+index fe5ae33..9723610 100644
+--- a/parts/src/org/lineageos/settings/popupcamera/PopupCameraPreferences.java
++++ b/parts/src/org/pixelos/settings/popupcamera/PopupCameraPreferences.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.popupcamera;
++package org.pixelos.settings.popupcamera;
+ 
+ import android.content.Context;
+ import android.content.SharedPreferences;
+diff --git a/parts/src/org/lineageos/settings/popupcamera/PopupCameraService.java b/parts/src/org/pixelos/settings/popupcamera/PopupCameraService.java
+similarity index 98%
+rename from parts/src/org/lineageos/settings/popupcamera/PopupCameraService.java
+rename to parts/src/org/pixelos/settings/popupcamera/PopupCameraService.java
+index 8c6d9c2..31c43f3 100644
+--- a/parts/src/org/lineageos/settings/popupcamera/PopupCameraService.java
++++ b/parts/src/org/pixelos/settings/popupcamera/PopupCameraService.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.popupcamera;
++package org.pixelos.settings.popupcamera;
+ 
+ import android.annotation.NonNull;
+ import android.app.AlertDialog;
+@@ -39,10 +39,10 @@ import android.util.Log;
+ import android.view.WindowManager;
+ import android.widget.Toast;
+ 
+-import org.lineageos.settings.R;
+-import org.lineageos.settings.sensors.ProximitySensor;
+-import org.lineageos.settings.sensors.SensorsUtils;
+-import org.lineageos.settings.utils.FileUtils;
++import org.pixelos.settings.R;
++import org.pixelos.settings.sensors.ProximitySensor;
++import org.pixelos.settings.sensors.SensorsUtils;
++import org.pixelos.settings.utils.FileUtils;
+ 
+ import vendor.xiaomi.hardware.motor.V1_0.IMotor;
+ import vendor.xiaomi.hardware.motor.V1_0.IMotorCallback;
+diff --git a/parts/src/org/lineageos/settings/popupcamera/PopupCameraSettingsActivity.java b/parts/src/org/pixelos/settings/popupcamera/PopupCameraSettingsActivity.java
+similarity index 96%
+rename from parts/src/org/lineageos/settings/popupcamera/PopupCameraSettingsActivity.java
+rename to parts/src/org/pixelos/settings/popupcamera/PopupCameraSettingsActivity.java
+index 8a8b9ba..34f2699 100644
+--- a/parts/src/org/lineageos/settings/popupcamera/PopupCameraSettingsActivity.java
++++ b/parts/src/org/pixelos/settings/popupcamera/PopupCameraSettingsActivity.java
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.popupcamera;
++package org.pixelos.settings.popupcamera;
+ 
+ import android.os.Bundle;
+ 
+diff --git a/parts/src/org/lineageos/settings/popupcamera/PopupCameraSettingsFragment.java b/parts/src/org/pixelos/settings/popupcamera/PopupCameraSettingsFragment.java
+similarity index 94%
+rename from parts/src/org/lineageos/settings/popupcamera/PopupCameraSettingsFragment.java
+rename to parts/src/org/pixelos/settings/popupcamera/PopupCameraSettingsFragment.java
+index 5ba369f..0c25cb6 100644
+--- a/parts/src/org/lineageos/settings/popupcamera/PopupCameraSettingsFragment.java
++++ b/parts/src/org/pixelos/settings/popupcamera/PopupCameraSettingsFragment.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.popupcamera;
++package org.pixelos.settings.popupcamera;
+ 
+ import android.os.Bundle;
+ import android.view.MenuItem;
+@@ -24,7 +24,7 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
+ 
+ import com.android.settingslib.widget.SettingsBasePreferenceFragment;
+ 
+-import org.lineageos.settings.R;
++import org.pixelos.settings.R;
+ 
+ public class PopupCameraSettingsFragment
+         extends SettingsBasePreferenceFragment implements OnPreferenceChangeListener {
+diff --git a/parts/src/org/lineageos/settings/popupcamera/PopupCameraUtils.java b/parts/src/org/pixelos/settings/popupcamera/PopupCameraUtils.java
+similarity index 98%
+rename from parts/src/org/lineageos/settings/popupcamera/PopupCameraUtils.java
+rename to parts/src/org/pixelos/settings/popupcamera/PopupCameraUtils.java
+index 5a4d859..06cac4d 100644
+--- a/parts/src/org/lineageos/settings/popupcamera/PopupCameraUtils.java
++++ b/parts/src/org/pixelos/settings/popupcamera/PopupCameraUtils.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.popupcamera;
++package org.pixelos.settings.popupcamera;
+ 
+ import android.content.ComponentName;
+ import android.content.Context;
+diff --git a/parts/src/org/lineageos/settings/sensors/ProximitySensor.java b/parts/src/org/pixelos/settings/sensors/ProximitySensor.java
+similarity index 98%
+rename from parts/src/org/lineageos/settings/sensors/ProximitySensor.java
+rename to parts/src/org/pixelos/settings/sensors/ProximitySensor.java
+index d19cbc3..97bdf48 100644
+--- a/parts/src/org/lineageos/settings/sensors/ProximitySensor.java
++++ b/parts/src/org/pixelos/settings/sensors/ProximitySensor.java
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.sensors;
++package org.pixelos.settings.sensors;
+ 
+ import android.content.Context;
+ import android.hardware.Sensor;
+diff --git a/parts/src/org/lineageos/settings/sensors/SensorsUtils.java b/parts/src/org/pixelos/settings/sensors/SensorsUtils.java
+similarity index 96%
+rename from parts/src/org/lineageos/settings/sensors/SensorsUtils.java
+rename to parts/src/org/pixelos/settings/sensors/SensorsUtils.java
+index eac94bb..6032a76 100644
+--- a/parts/src/org/lineageos/settings/sensors/SensorsUtils.java
++++ b/parts/src/org/pixelos/settings/sensors/SensorsUtils.java
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.sensors;
++package org.pixelos.settings.sensors;
+ 
+ import android.hardware.Sensor;
+ import android.hardware.SensorManager;
+diff --git a/parts/src/org/lineageos/settings/thermal/ThermalActivity.java b/parts/src/org/pixelos/settings/thermal/ThermalActivity.java
+similarity index 97%
+rename from parts/src/org/lineageos/settings/thermal/ThermalActivity.java
+rename to parts/src/org/pixelos/settings/thermal/ThermalActivity.java
+index 5c0bed5..ad8d1f6 100644
+--- a/parts/src/org/lineageos/settings/thermal/ThermalActivity.java
++++ b/parts/src/org/pixelos/settings/thermal/ThermalActivity.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.thermal;
++package org.pixelos.settings.thermal;
+ 
+ import android.os.Bundle;
+ import android.view.MenuItem;
+diff --git a/parts/src/org/lineageos/settings/thermal/ThermalService.java b/parts/src/org/pixelos/settings/thermal/ThermalService.java
+similarity index 98%
+rename from parts/src/org/lineageos/settings/thermal/ThermalService.java
+rename to parts/src/org/pixelos/settings/thermal/ThermalService.java
+index cba9044..14f5987 100644
+--- a/parts/src/org/lineageos/settings/thermal/ThermalService.java
++++ b/parts/src/org/pixelos/settings/thermal/ThermalService.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.thermal;
++package org.pixelos.settings.thermal;
+ 
+ import android.app.ActivityManager;
+ import android.app.ActivityTaskManager;
+diff --git a/parts/src/org/lineageos/settings/thermal/ThermalSettingsFragment.java b/parts/src/org/pixelos/settings/thermal/ThermalSettingsFragment.java
+similarity index 99%
+rename from parts/src/org/lineageos/settings/thermal/ThermalSettingsFragment.java
+rename to parts/src/org/pixelos/settings/thermal/ThermalSettingsFragment.java
+index 3c7fd8f..9d7ec8b 100644
+--- a/parts/src/org/lineageos/settings/thermal/ThermalSettingsFragment.java
++++ b/parts/src/org/pixelos/settings/thermal/ThermalSettingsFragment.java
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package org.lineageos.settings.thermal;
++package org.pixelos.settings.thermal;
+ 
+ import android.annotation.Nullable;
+ import android.content.Context;
+@@ -43,7 +43,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
+ import com.android.settingslib.applications.ApplicationsState;
+ import com.android.settingslib.widget.SettingsBasePreferenceFragment;
+ 
+-import org.lineageos.settings.R;
++import org.pixelos.settings.R;
+ 
+ import java.util.ArrayList;
+ import java.util.Arrays;
+diff --git a/parts/src/org/lineageos/settings/thermal/ThermalUtils.java b/parts/src/org/pixelos/settings/thermal/ThermalUtils.java
+similarity index 98%
+rename from parts/src/org/lineageos/settings/thermal/ThermalUtils.java
+rename to parts/src/org/pixelos/settings/thermal/ThermalUtils.java
+index 79510ed..ea87727 100644
+--- a/parts/src/org/lineageos/settings/thermal/ThermalUtils.java
++++ b/parts/src/org/pixelos/settings/thermal/ThermalUtils.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.thermal;
++package org.pixelos.settings.thermal;
+ 
+ import android.content.Context;
+ import android.content.Intent;
+@@ -23,7 +23,7 @@ import android.os.UserHandle;
+ 
+ import androidx.preference.PreferenceManager;
+ 
+-import org.lineageos.settings.utils.FileUtils;
++import org.pixelos.settings.utils.FileUtils;
+ 
+ public final class ThermalUtils {
+ 
+diff --git a/parts/src/org/lineageos/settings/utils/FileUtils.java b/parts/src/org/pixelos/settings/utils/FileUtils.java
+similarity index 99%
+rename from parts/src/org/lineageos/settings/utils/FileUtils.java
+rename to parts/src/org/pixelos/settings/utils/FileUtils.java
+index 2228ff8..dcd15a1 100644
+--- a/parts/src/org/lineageos/settings/utils/FileUtils.java
++++ b/parts/src/org/pixelos/settings/utils/FileUtils.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package org.lineageos.settings.utils;
++package org.pixelos.settings.utils;
+ 
+ import android.util.Log;
+ 
+diff --git a/rro_overlays/LineageSettingsOverlayCommon/Android.bp b/rro_overlays/PixelOSSettingsOverlayCommon/Android.bp
+similarity index 77%
+rename from rro_overlays/LineageSettingsOverlayCommon/Android.bp
+rename to rro_overlays/PixelOSSettingsOverlayCommon/Android.bp
+index 61dbd19..fa47c0b 100644
+--- a/rro_overlays/LineageSettingsOverlayCommon/Android.bp
++++ b/rro_overlays/PixelOSSettingsOverlayCommon/Android.bp
+@@ -4,6 +4,6 @@
+ //
+ 
+ runtime_resource_overlay {
+-    name: "LineageSettingsOverlayCommon",
++    name: "PixelOSSettingsOverlayCommon",
+     vendor: true,
+ }
+diff --git a/rro_overlays/LineageSettingsOverlayCommon/AndroidManifest.xml b/rro_overlays/PixelOSSettingsOverlayCommon/AndroidManifest.xml
+similarity index 85%
+rename from rro_overlays/LineageSettingsOverlayCommon/AndroidManifest.xml
+rename to rro_overlays/PixelOSSettingsOverlayCommon/AndroidManifest.xml
+index 578913b..cd5477f 100644
+--- a/rro_overlays/LineageSettingsOverlayCommon/AndroidManifest.xml
++++ b/rro_overlays/PixelOSSettingsOverlayCommon/AndroidManifest.xml
+@@ -4,7 +4,7 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    package="com.android.settings.overlay.lineage.common">
++    package="com.android.settings.overlay.pixelos.common">
+ 
+     <overlay
+         android:isStatic="true"
+diff --git a/rro_overlays/LineageSettingsOverlayCommon/res/values/config.xml b/rro_overlays/PixelOSSettingsOverlayCommon/res/values/config.xml
+similarity index 100%
+rename from rro_overlays/LineageSettingsOverlayCommon/res/values/config.xml
+rename to rro_overlays/PixelOSSettingsOverlayCommon/res/values/config.xml
+diff --git a/sepolicy/private/seapp_contexts b/sepolicy/private/seapp_contexts
+index 11d4801..927a34b 100644
+--- a/sepolicy/private/seapp_contexts
++++ b/sepolicy/private/seapp_contexts
+@@ -1,2 +1,2 @@
+ # XiaomiParts
+-user=system seinfo=platform name=org.lineageos.settings domain=devicesettings_app type=system_app_data_file
++user=system seinfo=platform name=org.pixelos.settings domain=devicesettings_app type=system_app_data_file
+diff --git a/system.prop b/system.prop
+index 485905f..fb470eb 100644
+--- a/system.prop
++++ b/system.prop
+@@ -1,6 +1,6 @@
+ # Camera
+ camera.disable_zsl_mode=true
+-vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.android.camera,org.lineageos.aperture,org.lineageos.aperture.dev
++vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.android.camera,org.pixelos.aperture,org.pixelos.aperture.dev
+ 
+ # CNE
+ persist.vendor.cne.feature=1

@@ -1,0 +1,2502 @@
+diff --git a/app/Android.bp b/app/Android.bp
+index b24f014..f946cb6 100644
+--- a/app/Android.bp
++++ b/app/Android.bp
+@@ -24,8 +24,8 @@ android_app {
+     required: [
+         "ApertureFrameworksBaseOverlay",
+         "ApertureLensLauncher",
+-        "initial-package-stopped-states-org.lineageos.aperture",
+-        "preinstalled-packages-org.lineageos.aperture",
++        "initial-package-stopped-states-org.pixelos.aperture",
++        "preinstalled-packages-org.pixelos.aperture",
+     ],
+ 
+     static_libs: [
+@@ -73,17 +73,17 @@ android_app {
+ }
+ 
+ prebuilt_etc {
+-    name: "initial-package-stopped-states-org.lineageos.aperture",
++    name: "initial-package-stopped-states-org.pixelos.aperture",
+     product_specific: true,
+     sub_dir: "sysconfig",
+-    src: "initial-package-stopped-states-org.lineageos.aperture.xml",
++    src: "initial-package-stopped-states-org.pixelos.aperture.xml",
+     filename_from_src: true,
+ }
+ 
+ prebuilt_etc {
+-    name: "preinstalled-packages-org.lineageos.aperture",
++    name: "preinstalled-packages-org.pixelos.aperture",
+     product_specific: true,
+     sub_dir: "sysconfig",
+-    src: "preinstalled-packages-org.lineageos.aperture.xml",
++    src: "preinstalled-packages-org.pixelos.aperture.xml",
+     filename_from_src: true,
+ }
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 73f656f..86f4ce8 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -14,11 +14,11 @@ plugins {
+ }
+ 
+ android {
+-    namespace = "org.lineageos.aperture"
++    namespace = "org.pixelos.aperture"
+     compileSdk = 36
+ 
+     defaultConfig {
+-        applicationId = "org.lineageos.aperture"
++        applicationId = "org.pixelos.aperture"
+         minSdk = 26
+         targetSdk = 36
+         versionCode = 1
+diff --git a/app/initial-package-stopped-states-org.lineageos.aperture.xml b/app/initial-package-stopped-states-org.pixelos.aperture.xml
+similarity index 67%
+rename from app/initial-package-stopped-states-org.lineageos.aperture.xml
+rename to app/initial-package-stopped-states-org.pixelos.aperture.xml
+index 639037d..4626afc 100644
+--- a/app/initial-package-stopped-states-org.lineageos.aperture.xml
++++ b/app/initial-package-stopped-states-org.pixelos.aperture.xml
+@@ -4,5 +4,5 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <config>
+-    <initial-package-state package="org.lineageos.aperture" stopped="false"/>
++    <initial-package-state package="org.pixelos.aperture" stopped="false"/>
+ </config>
+diff --git a/app/preinstalled-packages-org.lineageos.aperture.xml b/app/preinstalled-packages-org.pixelos.aperture.xml
+similarity index 85%
+rename from app/preinstalled-packages-org.lineageos.aperture.xml
+rename to app/preinstalled-packages-org.pixelos.aperture.xml
+index 1df2e88..ae6017d 100644
+--- a/app/preinstalled-packages-org.lineageos.aperture.xml
++++ b/app/preinstalled-packages-org.pixelos.aperture.xml
+@@ -4,7 +4,7 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <config>
+-    <install-in-user-type package="org.lineageos.aperture">
++    <install-in-user-type package="org.pixelos.aperture">
+         <install-in user-type="FULL" />
+         <install-in user-type="PROFILE" />
+         <do-not-install-in user-type="android.os.usertype.profile.CLONE" />
+diff --git a/app/proguard-rules.pro b/app/proguard-rules.pro
+index 286257f..df0012b 100644
+--- a/app/proguard-rules.pro
++++ b/app/proguard-rules.pro
+@@ -24,7 +24,7 @@
+ #-renamesourcefileattribute SourceFile
+ 
+ # Any class extending SettingsFragment can be referenced in XML.
+--keep class ** extends org.lineageos.aperture.SettingsActivity$SettingsFragment
++-keep class ** extends org.pixelos.aperture.SettingsActivity$SettingsFragment
+ 
+ # Suppress warnings for the dynamically loaded camera extensions library
+ -dontwarn androidx.camera.extensions.impl.advanced.**
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 639a85e..a23f7ce 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -5,7 +5,7 @@
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:tools="http://schemas.android.com/tools"
+-    package="org.lineageos.aperture">
++    package="org.pixelos.aperture">
+ 
+     <uses-feature android:name="android.hardware.camera.any" />
+     <uses-feature
+@@ -29,8 +29,8 @@
+     <queries>
+         <package android:name="com.google.android.apps.googlecamera.fishfood" />
+         <package android:name="com.google.android.googlequicksearchbox" />
+-        <package android:name="org.lineageos.aperture.auto_generated_rro_product__" />
+-        <package android:name="org.lineageos.aperture.auto_generated_rro_vendor__" />
++        <package android:name="org.pixelos.aperture.auto_generated_rro_product__" />
++        <package android:name="org.pixelos.aperture.auto_generated_rro_vendor__" />
+     </queries>
+ 
+     <application
+diff --git a/app/src/main/java/org/lineageos/aperture/ApertureApplication.kt b/app/src/main/java/org/pixelos/aperture/ApertureApplication.kt
+similarity index 80%
+rename from app/src/main/java/org/lineageos/aperture/ApertureApplication.kt
+rename to app/src/main/java/org/pixelos/aperture/ApertureApplication.kt
+index d64c48a..b00cbda 100644
+--- a/app/src/main/java/org/lineageos/aperture/ApertureApplication.kt
++++ b/app/src/main/java/org/pixelos/aperture/ApertureApplication.kt
+@@ -3,17 +3,17 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture
++package org.pixelos.aperture
+ 
+ import android.annotation.SuppressLint
+ import android.app.Application
+ import androidx.camera.camera2.internal.CameraCompatibilityFilter
+ import com.google.android.material.color.DynamicColors
+ import kotlinx.coroutines.MainScope
+-import org.lineageos.aperture.repositories.CameraRepository
+-import org.lineageos.aperture.repositories.MediaRepository
+-import org.lineageos.aperture.repositories.OverlaysRepository
+-import org.lineageos.aperture.repositories.PreferencesRepository
++import org.pixelos.aperture.repositories.CameraRepository
++import org.pixelos.aperture.repositories.MediaRepository
++import org.pixelos.aperture.repositories.OverlaysRepository
++import org.pixelos.aperture.repositories.PreferencesRepository
+ 
+ class ApertureApplication : Application() {
+     private val coroutineScope = MainScope()
+diff --git a/app/src/main/java/org/lineageos/aperture/CameraActivity.kt b/app/src/main/java/org/pixelos/aperture/CameraActivity.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/CameraActivity.kt
+rename to app/src/main/java/org/pixelos/aperture/CameraActivity.kt
+index 5d3c6fa..cab2678 100644
+--- a/app/src/main/java/org/lineageos/aperture/CameraActivity.kt
++++ b/app/src/main/java/org/pixelos/aperture/CameraActivity.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture
++package org.pixelos.aperture
+ 
+ import android.animation.ValueAnimator
+ import android.app.KeyguardManager
+@@ -81,62 +81,62 @@ import kotlinx.coroutines.flow.collectLatest
+ import kotlinx.coroutines.guava.await
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
+-import org.lineageos.aperture.ext.camera2CameraControl
+-import org.lineageos.aperture.ext.flashMode
+-import org.lineageos.aperture.ext.mapToRange
+-import org.lineageos.aperture.ext.px
+-import org.lineageos.aperture.ext.scale
+-import org.lineageos.aperture.ext.setColorCorrectionAberrationMode
+-import org.lineageos.aperture.ext.setDistortionCorrectionMode
+-import org.lineageos.aperture.ext.setEdgeMode
+-import org.lineageos.aperture.ext.setFrameRate
+-import org.lineageos.aperture.ext.setHotPixelMode
+-import org.lineageos.aperture.ext.setNoiseReductionMode
+-import org.lineageos.aperture.ext.setPadding
+-import org.lineageos.aperture.ext.setShadingMode
+-import org.lineageos.aperture.ext.setVideoStabilizationMode
+-import org.lineageos.aperture.ext.slide
+-import org.lineageos.aperture.ext.slideDown
+-import org.lineageos.aperture.ext.smoothRotate
+-import org.lineageos.aperture.ext.transform
+-import org.lineageos.aperture.ext.updateBarsVisibility
+-import org.lineageos.aperture.models.AssistantIntent
+-import org.lineageos.aperture.models.CameraConfiguration
+-import org.lineageos.aperture.models.CameraFacing
+-import org.lineageos.aperture.models.CameraMode
+-import org.lineageos.aperture.models.CameraState
+-import org.lineageos.aperture.models.Event
+-import org.lineageos.aperture.models.FlashMode
+-import org.lineageos.aperture.models.GestureAction
+-import org.lineageos.aperture.models.GridMode
+-import org.lineageos.aperture.models.HardwareKey
+-import org.lineageos.aperture.models.MediaType
+-import org.lineageos.aperture.models.Permission
+-import org.lineageos.aperture.models.PermissionState
+-import org.lineageos.aperture.models.PhotoOutputFormat
+-import org.lineageos.aperture.models.Rotation
+-import org.lineageos.aperture.models.ThermalStatus
+-import org.lineageos.aperture.models.TimerMode
+-import org.lineageos.aperture.models.VideoDynamicRange
+-import org.lineageos.aperture.models.VideoMirrorMode
+-import org.lineageos.aperture.models.VideoStabilizationMode
+-import org.lineageos.aperture.ui.dialogs.LocationPermissionsDialog
+-import org.lineageos.aperture.ui.dialogs.QrBottomSheetDialog
+-import org.lineageos.aperture.ui.views.CameraModeSelectorLayout
+-import org.lineageos.aperture.ui.views.CapturePreviewLayout
+-import org.lineageos.aperture.ui.views.CountDownView
+-import org.lineageos.aperture.ui.views.GridView
+-import org.lineageos.aperture.ui.views.HorizontalSlider
+-import org.lineageos.aperture.ui.views.IslandView
+-import org.lineageos.aperture.ui.views.LensSelectorLayout
+-import org.lineageos.aperture.ui.views.LevelerView
+-import org.lineageos.aperture.ui.views.PreviewBlurView
+-import org.lineageos.aperture.ui.views.VerticalSlider
+-import org.lineageos.aperture.utils.ExifUtils
+-import org.lineageos.aperture.utils.GoogleLensUtils
+-import org.lineageos.aperture.utils.PermissionsManager
+-import org.lineageos.aperture.utils.ShortcutsUtils
+-import org.lineageos.aperture.viewmodels.CameraViewModel
++import org.pixelos.aperture.ext.camera2CameraControl
++import org.pixelos.aperture.ext.flashMode
++import org.pixelos.aperture.ext.mapToRange
++import org.pixelos.aperture.ext.px
++import org.pixelos.aperture.ext.scale
++import org.pixelos.aperture.ext.setColorCorrectionAberrationMode
++import org.pixelos.aperture.ext.setDistortionCorrectionMode
++import org.pixelos.aperture.ext.setEdgeMode
++import org.pixelos.aperture.ext.setFrameRate
++import org.pixelos.aperture.ext.setHotPixelMode
++import org.pixelos.aperture.ext.setNoiseReductionMode
++import org.pixelos.aperture.ext.setPadding
++import org.pixelos.aperture.ext.setShadingMode
++import org.pixelos.aperture.ext.setVideoStabilizationMode
++import org.pixelos.aperture.ext.slide
++import org.pixelos.aperture.ext.slideDown
++import org.pixelos.aperture.ext.smoothRotate
++import org.pixelos.aperture.ext.transform
++import org.pixelos.aperture.ext.updateBarsVisibility
++import org.pixelos.aperture.models.AssistantIntent
++import org.pixelos.aperture.models.CameraConfiguration
++import org.pixelos.aperture.models.CameraFacing
++import org.pixelos.aperture.models.CameraMode
++import org.pixelos.aperture.models.CameraState
++import org.pixelos.aperture.models.Event
++import org.pixelos.aperture.models.FlashMode
++import org.pixelos.aperture.models.GestureAction
++import org.pixelos.aperture.models.GridMode
++import org.pixelos.aperture.models.HardwareKey
++import org.pixelos.aperture.models.MediaType
++import org.pixelos.aperture.models.Permission
++import org.pixelos.aperture.models.PermissionState
++import org.pixelos.aperture.models.PhotoOutputFormat
++import org.pixelos.aperture.models.Rotation
++import org.pixelos.aperture.models.ThermalStatus
++import org.pixelos.aperture.models.TimerMode
++import org.pixelos.aperture.models.VideoDynamicRange
++import org.pixelos.aperture.models.VideoMirrorMode
++import org.pixelos.aperture.models.VideoStabilizationMode
++import org.pixelos.aperture.ui.dialogs.LocationPermissionsDialog
++import org.pixelos.aperture.ui.dialogs.QrBottomSheetDialog
++import org.pixelos.aperture.ui.views.CameraModeSelectorLayout
++import org.pixelos.aperture.ui.views.CapturePreviewLayout
++import org.pixelos.aperture.ui.views.CountDownView
++import org.pixelos.aperture.ui.views.GridView
++import org.pixelos.aperture.ui.views.HorizontalSlider
++import org.pixelos.aperture.ui.views.IslandView
++import org.pixelos.aperture.ui.views.LensSelectorLayout
++import org.pixelos.aperture.ui.views.LevelerView
++import org.pixelos.aperture.ui.views.PreviewBlurView
++import org.pixelos.aperture.ui.views.VerticalSlider
++import org.pixelos.aperture.utils.ExifUtils
++import org.pixelos.aperture.utils.GoogleLensUtils
++import org.pixelos.aperture.utils.PermissionsManager
++import org.pixelos.aperture.utils.ShortcutsUtils
++import org.pixelos.aperture.viewmodels.CameraViewModel
+ import java.io.ByteArrayInputStream
+ import java.io.FileNotFoundException
+ import java.io.InputStream
+diff --git a/app/src/main/java/org/lineageos/aperture/CaptureActivity.kt b/app/src/main/java/org/pixelos/aperture/CaptureActivity.kt
+similarity index 92%
+rename from app/src/main/java/org/lineageos/aperture/CaptureActivity.kt
+rename to app/src/main/java/org/pixelos/aperture/CaptureActivity.kt
+index f72bbb8..02f3932 100644
+--- a/app/src/main/java/org/lineageos/aperture/CaptureActivity.kt
++++ b/app/src/main/java/org/pixelos/aperture/CaptureActivity.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture
++package org.pixelos.aperture
+ 
+ // Use a different activity for capture intents, so it can have a different
+ // task affinity from others. This makes sure the regular camera activity is not
+diff --git a/app/src/main/java/org/lineageos/aperture/QrScannerActivity.kt b/app/src/main/java/org/pixelos/aperture/QrScannerActivity.kt
+similarity index 72%
+rename from app/src/main/java/org/lineageos/aperture/QrScannerActivity.kt
+rename to app/src/main/java/org/pixelos/aperture/QrScannerActivity.kt
+index 8a68683..4c5b9a4 100644
+--- a/app/src/main/java/org/lineageos/aperture/QrScannerActivity.kt
++++ b/app/src/main/java/org/pixelos/aperture/QrScannerActivity.kt
+@@ -3,9 +3,9 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture
++package org.pixelos.aperture
+ 
+-import org.lineageos.aperture.models.CameraMode
++import org.pixelos.aperture.models.CameraMode
+ 
+ class QrScannerActivity : CameraActivity() {
+     override fun overrideInitialCameraMode() = CameraMode.QR
+diff --git a/app/src/main/java/org/lineageos/aperture/SecureCameraActivity.kt b/app/src/main/java/org/pixelos/aperture/SecureCameraActivity.kt
+similarity index 91%
+rename from app/src/main/java/org/lineageos/aperture/SecureCameraActivity.kt
+rename to app/src/main/java/org/pixelos/aperture/SecureCameraActivity.kt
+index 60d4f45..63b72a3 100644
+--- a/app/src/main/java/org/lineageos/aperture/SecureCameraActivity.kt
++++ b/app/src/main/java/org/pixelos/aperture/SecureCameraActivity.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture
++package org.pixelos.aperture
+ 
+ // Use a different activity for secure camera only. So it can have a different
+ // task affinity from others. This makes sure non-secure camera activity is not
+diff --git a/app/src/main/java/org/lineageos/aperture/SettingsActivity.kt b/app/src/main/java/org/pixelos/aperture/SettingsActivity.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/SettingsActivity.kt
+rename to app/src/main/java/org/pixelos/aperture/SettingsActivity.kt
+index 9198171..4a6297d 100644
+--- a/app/src/main/java/org/lineageos/aperture/SettingsActivity.kt
++++ b/app/src/main/java/org/pixelos/aperture/SettingsActivity.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture
++package org.pixelos.aperture
+ 
+ import android.hardware.input.InputManager
+ import android.os.Bundle
+@@ -32,15 +32,15 @@ import androidx.preference.SwitchPreference
+ import com.google.android.material.appbar.AppBarLayout
+ import com.google.android.material.appbar.MaterialToolbar
+ import kotlinx.coroutines.launch
+-import org.lineageos.aperture.ext.setOffset
+-import org.lineageos.aperture.models.HardwareKey
+-import org.lineageos.aperture.models.Permission
+-import org.lineageos.aperture.models.PermissionState
+-import org.lineageos.aperture.repositories.PreferencesRepository.Companion.preferenceStringToGestureAction
+-import org.lineageos.aperture.repositories.PreferencesRepository.Companion.sharedPreferencesKeyPrefix
+-import org.lineageos.aperture.repositories.PreferencesRepository.Companion.toPreferenceString
+-import org.lineageos.aperture.utils.CameraSoundsUtils
+-import org.lineageos.aperture.utils.PermissionsManager
++import org.pixelos.aperture.ext.setOffset
++import org.pixelos.aperture.models.HardwareKey
++import org.pixelos.aperture.models.Permission
++import org.pixelos.aperture.models.PermissionState
++import org.pixelos.aperture.repositories.PreferencesRepository.Companion.preferenceStringToGestureAction
++import org.pixelos.aperture.repositories.PreferencesRepository.Companion.sharedPreferencesKeyPrefix
++import org.pixelos.aperture.repositories.PreferencesRepository.Companion.toPreferenceString
++import org.pixelos.aperture.utils.CameraSoundsUtils
++import org.pixelos.aperture.utils.PermissionsManager
+ 
+ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
+     // Views
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/AndroidViewModel.kt b/app/src/main/java/org/pixelos/aperture/ext/AndroidViewModel.kt
+similarity index 89%
+rename from app/src/main/java/org/lineageos/aperture/ext/AndroidViewModel.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/AndroidViewModel.kt
+index d345242..fb608f3 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/AndroidViewModel.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/AndroidViewModel.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.app.Application
+ import android.content.Context
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/AppBarLayout.kt b/app/src/main/java/org/pixelos/aperture/ext/AppBarLayout.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ext/AppBarLayout.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/AppBarLayout.kt
+index 31e0b64..7ace5c9 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/AppBarLayout.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/AppBarLayout.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import androidx.annotation.Px
+ import androidx.coordinatorlayout.widget.CoordinatorLayout
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Array.kt b/app/src/main/java/org/pixelos/aperture/ext/Array.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/ext/Array.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Array.kt
+index dde4486..f6c13ef 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Array.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Array.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ /**
+  * Get the next element in the array relative to the [current] element.
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Bitmap.kt b/app/src/main/java/org/pixelos/aperture/ext/Bitmap.kt
+similarity index 99%
+rename from app/src/main/java/org/lineageos/aperture/ext/Bitmap.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Bitmap.kt
+index 4e92471..ef081be 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Bitmap.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Bitmap.kt
+@@ -3,11 +3,11 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.graphics.Bitmap
+ import androidx.core.graphics.scale
+-import org.lineageos.aperture.models.Transform
++import org.pixelos.aperture.models.Transform
+ import kotlin.math.abs
+ import kotlin.math.max
+ import kotlin.math.min
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/CameraController.kt b/app/src/main/java/org/pixelos/aperture/ext/CameraController.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ext/CameraController.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/CameraController.kt
+index 2a8cd05..67aa13f 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/CameraController.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/CameraController.kt
+@@ -3,13 +3,13 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import androidx.camera.camera2.interop.Camera2CameraControl
+ import androidx.camera.core.ImageCapture
+ import androidx.camera.core.TorchState
+ import androidx.camera.view.CameraController
+-import org.lineageos.aperture.models.FlashMode
++import org.pixelos.aperture.models.FlashMode
+ 
+ var CameraController.flashMode: FlashMode
+     get() = when (torchState.value) {
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/CaptureRequestOptionsBuilder.kt b/app/src/main/java/org/pixelos/aperture/ext/CaptureRequestOptionsBuilder.kt
+similarity index 91%
+rename from app/src/main/java/org/lineageos/aperture/ext/CaptureRequestOptionsBuilder.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/CaptureRequestOptionsBuilder.kt
+index 4cff361..3304ea3 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/CaptureRequestOptionsBuilder.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/CaptureRequestOptionsBuilder.kt
+@@ -3,21 +3,21 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.hardware.camera2.CameraMetadata
+ import android.hardware.camera2.CaptureRequest
+ import android.os.Build
+ import androidx.camera.camera2.interop.CaptureRequestOptions
+ import androidx.core.util.toRange
+-import org.lineageos.aperture.models.ColorCorrectionAberrationMode
+-import org.lineageos.aperture.models.DistortionCorrectionMode
+-import org.lineageos.aperture.models.EdgeMode
+-import org.lineageos.aperture.models.FrameRate
+-import org.lineageos.aperture.models.HotPixelMode
+-import org.lineageos.aperture.models.NoiseReductionMode
+-import org.lineageos.aperture.models.ShadingMode
+-import org.lineageos.aperture.models.VideoStabilizationMode
++import org.pixelos.aperture.models.ColorCorrectionAberrationMode
++import org.pixelos.aperture.models.DistortionCorrectionMode
++import org.pixelos.aperture.models.EdgeMode
++import org.pixelos.aperture.models.FrameRate
++import org.pixelos.aperture.models.HotPixelMode
++import org.pixelos.aperture.models.NoiseReductionMode
++import org.pixelos.aperture.models.ShadingMode
++import org.pixelos.aperture.models.VideoStabilizationMode
+ 
+ @androidx.camera.camera2.interop.ExperimentalCamera2Interop
+ fun <ValueT> CaptureRequestOptions.Builder.setOrClearCaptureRequestOption(
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/ContentResolver.kt b/app/src/main/java/org/pixelos/aperture/ext/ContentResolver.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/ext/ContentResolver.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/ContentResolver.kt
+index e479398..9e39245 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/ContentResolver.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/ContentResolver.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.content.ContentResolver
+ import android.database.ContentObserver
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Context.kt b/app/src/main/java/org/pixelos/aperture/ext/Context.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/ext/Context.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Context.kt
+index 83c003d..588b86c 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Context.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Context.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.content.BroadcastReceiver
+ import android.content.Context
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Cursor.kt b/app/src/main/java/org/pixelos/aperture/ext/Cursor.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ext/Cursor.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Cursor.kt
+index 20680b3..6fe34f9 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Cursor.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Cursor.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.database.Cursor
+ 
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Enum.kt b/app/src/main/java/org/pixelos/aperture/ext/Enum.kt
+similarity index 90%
+rename from app/src/main/java/org/lineageos/aperture/ext/Enum.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Enum.kt
+index 507d0c5..ac141ae 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Enum.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Enum.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ /**
+  * Get the previous value.
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/ExtensionsManager.kt b/app/src/main/java/org/pixelos/aperture/ext/ExtensionsManager.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/ext/ExtensionsManager.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/ExtensionsManager.kt
+index 401f7c0..48508b2 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/ExtensionsManager.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/ExtensionsManager.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import androidx.camera.core.CameraSelector
+ import androidx.camera.extensions.ExtensionMode
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Float.kt b/app/src/main/java/org/pixelos/aperture/ext/Float.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/ext/Float.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Float.kt
+index 42c3177..fa06805 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Float.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Float.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import kotlin.math.pow
+ 
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Flow.kt b/app/src/main/java/org/pixelos/aperture/ext/Flow.kt
+similarity index 90%
+rename from app/src/main/java/org/lineageos/aperture/ext/Flow.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Flow.kt
+index 2bbbdbb..88c266f 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Flow.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Flow.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.database.Cursor
+ import kotlinx.coroutines.flow.Flow
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Int.kt b/app/src/main/java/org/pixelos/aperture/ext/Int.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/ext/Int.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Int.kt
+index af53e38..688ffa9 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Int.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Int.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.content.res.Resources.getSystem
+ import kotlin.math.roundToInt
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Lifecycle.kt b/app/src/main/java/org/pixelos/aperture/ext/Lifecycle.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/ext/Lifecycle.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Lifecycle.kt
+index b34b538..b4a73e8 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Lifecycle.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Lifecycle.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import androidx.lifecycle.Lifecycle
+ import androidx.lifecycle.eventFlow
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/List.kt b/app/src/main/java/org/pixelos/aperture/ext/List.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/ext/List.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/List.kt
+index e3f8b4d..da5a369 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/List.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/List.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ /**
+  * Get the next element in the list relative to the [current] element.
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/LocationManager.kt b/app/src/main/java/org/pixelos/aperture/ext/LocationManager.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/ext/LocationManager.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/LocationManager.kt
+index 2278ae1..da8bfab 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/LocationManager.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/LocationManager.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.Manifest
+ import android.location.Location
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/MutableList.kt b/app/src/main/java/org/pixelos/aperture/ext/MutableList.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/ext/MutableList.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/MutableList.kt
+index 1a84c8d..1581a5e 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/MutableList.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/MutableList.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ /**
+  * Returns the value for the given [index] if the value is present and not `null`.
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/MutableMap.kt b/app/src/main/java/org/pixelos/aperture/ext/MutableMap.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ext/MutableMap.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/MutableMap.kt
+index 8c6bc86..ab6771e 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/MutableMap.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/MutableMap.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ inline fun <K, reified V : MutableList<ListE>, ListE> MutableMap<K, V>.getOrCreate(key: K) =
+     getOrPut(key) {
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/PendingIntent.kt b/app/src/main/java/org/pixelos/aperture/ext/PendingIntent.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/ext/PendingIntent.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/PendingIntent.kt
+index af41235..a755d43 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/PendingIntent.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/PendingIntent.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.app.ActivityOptions
+ import android.app.PendingIntent
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/PowerManager.kt b/app/src/main/java/org/pixelos/aperture/ext/PowerManager.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ext/PowerManager.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/PowerManager.kt
+index 819b53d..fd65f15 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/PowerManager.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/PowerManager.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.os.Build
+ import android.os.PowerManager
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/SharedPreferences.kt b/app/src/main/java/org/pixelos/aperture/ext/SharedPreferences.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/ext/SharedPreferences.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/SharedPreferences.kt
+index 98f4020..eea71e2 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/SharedPreferences.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/SharedPreferences.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.content.SharedPreferences
+ import kotlinx.coroutines.channels.awaitClose
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/View.kt b/app/src/main/java/org/pixelos/aperture/ext/View.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/ext/View.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/View.kt
+index ee441f0..5bcaf9a 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/View.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/View.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.view.View
+ import android.view.animation.AccelerateDecelerateInterpolator
+@@ -11,7 +11,7 @@ import android.view.animation.AlphaAnimation
+ import android.view.animation.AnimationSet
+ import android.view.animation.TranslateAnimation
+ import androidx.core.view.isVisible
+-import org.lineageos.aperture.models.Rotation
++import org.pixelos.aperture.models.Rotation
+ 
+ internal fun View.setPadding(value: Int) {
+     setPadding(value, value, value, value)
+diff --git a/app/src/main/java/org/lineageos/aperture/ext/Window.kt b/app/src/main/java/org/pixelos/aperture/ext/Window.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/ext/Window.kt
+rename to app/src/main/java/org/pixelos/aperture/ext/Window.kt
+index e855292..fc3b541 100644
+--- a/app/src/main/java/org/lineageos/aperture/ext/Window.kt
++++ b/app/src/main/java/org/pixelos/aperture/ext/Window.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ext
++package org.pixelos.aperture.ext
+ 
+ import android.view.Window
+ import androidx.core.view.WindowInsetsCompat
+diff --git a/app/src/main/java/org/lineageos/aperture/flow/CapturedMediaFlow.kt b/app/src/main/java/org/pixelos/aperture/flow/CapturedMediaFlow.kt
+similarity index 87%
+rename from app/src/main/java/org/lineageos/aperture/flow/CapturedMediaFlow.kt
+rename to app/src/main/java/org/pixelos/aperture/flow/CapturedMediaFlow.kt
+index 9943703..dcf0c24 100644
+--- a/app/src/main/java/org/lineageos/aperture/flow/CapturedMediaFlow.kt
++++ b/app/src/main/java/org/pixelos/aperture/flow/CapturedMediaFlow.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.flow
++package org.pixelos.aperture.flow
+ 
+ import android.content.ContentResolver
+ import android.content.ContentUris
+@@ -12,13 +12,13 @@ import android.net.Uri
+ import android.os.Build
+ import android.provider.MediaStore
+ import androidx.core.os.bundleOf
+-import org.lineageos.aperture.ext.mapEachRow
+-import org.lineageos.aperture.ext.queryFlow
+-import org.lineageos.aperture.query.Query
+-import org.lineageos.aperture.query.and
+-import org.lineageos.aperture.query.eq
+-import org.lineageos.aperture.query.`in`
+-import org.lineageos.aperture.query.join
++import org.pixelos.aperture.ext.mapEachRow
++import org.pixelos.aperture.ext.queryFlow
++import org.pixelos.aperture.query.Query
++import org.pixelos.aperture.query.and
++import org.pixelos.aperture.query.eq
++import org.pixelos.aperture.query.`in`
++import org.pixelos.aperture.query.join
+ 
+ class CapturedMediaFlow(private val context: Context) : QueryFlow<Uri> {
+     override fun flowCursor() = context.contentResolver.queryFlow(
+diff --git a/app/src/main/java/org/lineageos/aperture/flow/QueryFlow.kt b/app/src/main/java/org/pixelos/aperture/flow/QueryFlow.kt
+similarity index 91%
+rename from app/src/main/java/org/lineageos/aperture/flow/QueryFlow.kt
+rename to app/src/main/java/org/pixelos/aperture/flow/QueryFlow.kt
+index e21942c..b2151b1 100644
+--- a/app/src/main/java/org/lineageos/aperture/flow/QueryFlow.kt
++++ b/app/src/main/java/org/pixelos/aperture/flow/QueryFlow.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.flow
++package org.pixelos.aperture.flow
+ 
+ import android.database.Cursor
+ import kotlinx.coroutines.flow.Flow
+diff --git a/app/src/main/java/org/lineageos/aperture/models/AssistantIntent.kt b/app/src/main/java/org/pixelos/aperture/models/AssistantIntent.kt
+similarity index 97%
+rename from app/src/main/java/org/lineageos/aperture/models/AssistantIntent.kt
+rename to app/src/main/java/org/pixelos/aperture/models/AssistantIntent.kt
+index b2b2393..5121867 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/AssistantIntent.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/AssistantIntent.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import android.content.Intent
+ 
+diff --git a/app/src/main/java/org/lineageos/aperture/models/Camera.kt b/app/src/main/java/org/pixelos/aperture/models/Camera.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/models/Camera.kt
+rename to app/src/main/java/org/pixelos/aperture/models/Camera.kt
+index 0847e6f..29e7d45 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/Camera.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/Camera.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import android.hardware.camera2.CameraCharacteristics
+ import android.hardware.camera2.CameraMetadata
+@@ -22,8 +22,8 @@ import androidx.camera.video.Quality
+ import androidx.camera.video.Recorder
+ import androidx.core.util.toClosedRange
+ import androidx.lifecycle.asFlow
+-import org.lineageos.aperture.ext.getSupportedModes
+-import org.lineageos.aperture.repositories.OverlaysRepository
++import org.pixelos.aperture.ext.getSupportedModes
++import org.pixelos.aperture.repositories.OverlaysRepository
+ import java.util.SortedMap
+ import kotlin.reflect.safeCast
+ 
+diff --git a/app/src/main/java/org/lineageos/aperture/models/CameraConfiguration.kt b/app/src/main/java/org/pixelos/aperture/models/CameraConfiguration.kt
+similarity index 99%
+rename from app/src/main/java/org/lineageos/aperture/models/CameraConfiguration.kt
+rename to app/src/main/java/org/pixelos/aperture/models/CameraConfiguration.kt
+index f9bfe1d..e5add35 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/CameraConfiguration.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/CameraConfiguration.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import androidx.camera.core.AspectRatio
+ import androidx.camera.extensions.ExtensionMode
+diff --git a/app/src/main/java/org/lineageos/aperture/models/CameraFacing.kt b/app/src/main/java/org/pixelos/aperture/models/CameraFacing.kt
+similarity index 90%
+rename from app/src/main/java/org/lineageos/aperture/models/CameraFacing.kt
+rename to app/src/main/java/org/pixelos/aperture/models/CameraFacing.kt
+index 052318d..910f62b 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/CameraFacing.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/CameraFacing.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class CameraFacing(
+     val cameraType: CameraType,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/CameraMode.kt b/app/src/main/java/org/pixelos/aperture/models/CameraMode.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/models/CameraMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/CameraMode.kt
+index 1197537..a1903d9 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/CameraMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/CameraMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class CameraMode(
+     val supportedFlashModes: Set<FlashMode>,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/CameraState.kt b/app/src/main/java/org/pixelos/aperture/models/CameraState.kt
+similarity index 88%
+rename from app/src/main/java/org/lineageos/aperture/models/CameraState.kt
+rename to app/src/main/java/org/pixelos/aperture/models/CameraState.kt
+index 30861a7..c6d80be 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/CameraState.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/CameraState.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class CameraState(
+     val isRecordingVideo: Boolean = false,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/CameraType.kt b/app/src/main/java/org/pixelos/aperture/models/CameraType.kt
+similarity index 89%
+rename from app/src/main/java/org/lineageos/aperture/models/CameraType.kt
+rename to app/src/main/java/org/pixelos/aperture/models/CameraType.kt
+index e3a96b7..4ed593d 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/CameraType.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/CameraType.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ /**
+  * [Camera] type.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/ColorCorrectionAberrationMode.kt b/app/src/main/java/org/pixelos/aperture/models/ColorCorrectionAberrationMode.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/models/ColorCorrectionAberrationMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/ColorCorrectionAberrationMode.kt
+index 9f4fa23..b5c7ec4 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/ColorCorrectionAberrationMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/ColorCorrectionAberrationMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class ColorCorrectionAberrationMode {
+     OFF,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/DistortionCorrectionMode.kt b/app/src/main/java/org/pixelos/aperture/models/DistortionCorrectionMode.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/models/DistortionCorrectionMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/DistortionCorrectionMode.kt
+index c09993e..2b4cda2 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/DistortionCorrectionMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/DistortionCorrectionMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class DistortionCorrectionMode {
+     OFF,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/EdgeMode.kt b/app/src/main/java/org/pixelos/aperture/models/EdgeMode.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/models/EdgeMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/EdgeMode.kt
+index 46cc32a..b451054 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/EdgeMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/EdgeMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class EdgeMode {
+     OFF,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/Event.kt b/app/src/main/java/org/pixelos/aperture/models/Event.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/models/Event.kt
+rename to app/src/main/java/org/pixelos/aperture/models/Event.kt
+index 1cf881f..c0421e0 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/Event.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/Event.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import androidx.camera.core.ImageCapture
+ import androidx.camera.core.ImageCaptureException
+diff --git a/app/src/main/java/org/lineageos/aperture/models/FlashMode.kt b/app/src/main/java/org/pixelos/aperture/models/FlashMode.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/models/FlashMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/FlashMode.kt
+index d63315b..43b6e9a 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/FlashMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/FlashMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class FlashMode {
+     /**
+diff --git a/app/src/main/java/org/lineageos/aperture/models/FrameRate.kt b/app/src/main/java/org/pixelos/aperture/models/FrameRate.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/models/FrameRate.kt
+rename to app/src/main/java/org/pixelos/aperture/models/FrameRate.kt
+index 898aa9a..095a72c 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/FrameRate.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/FrameRate.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class FrameRate(val value: Int) {
+     FPS_24(24),
+diff --git a/app/src/main/java/org/lineageos/aperture/models/GestureAction.kt b/app/src/main/java/org/pixelos/aperture/models/GestureAction.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/models/GestureAction.kt
+rename to app/src/main/java/org/pixelos/aperture/models/GestureAction.kt
+index 2bb2da8..f9306c7 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/GestureAction.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/GestureAction.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ /**
+  * Available gesture actions.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/GridMode.kt b/app/src/main/java/org/pixelos/aperture/models/GridMode.kt
+similarity index 81%
+rename from app/src/main/java/org/lineageos/aperture/models/GridMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/GridMode.kt
+index 7f1151d..42d183b 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/GridMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/GridMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class GridMode {
+     OFF,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/HardwareKey.kt b/app/src/main/java/org/pixelos/aperture/models/HardwareKey.kt
+similarity index 97%
+rename from app/src/main/java/org/lineageos/aperture/models/HardwareKey.kt
+rename to app/src/main/java/org/pixelos/aperture/models/HardwareKey.kt
+index f08b982..e8c975c 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/HardwareKey.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/HardwareKey.kt
+@@ -3,11 +3,11 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import android.view.KeyEvent
+ import androidx.annotation.StringRes
+-import org.lineageos.aperture.R
++import org.pixelos.aperture.R
+ 
+ /**
+  * Collection of keys that can be used to do things.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/HotPixelMode.kt b/app/src/main/java/org/pixelos/aperture/models/HotPixelMode.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/models/HotPixelMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/HotPixelMode.kt
+index 9fb767a..0ff4537 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/HotPixelMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/HotPixelMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class HotPixelMode {
+     OFF,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/IslandItem.kt b/app/src/main/java/org/pixelos/aperture/models/IslandItem.kt
+similarity index 97%
+rename from app/src/main/java/org/lineageos/aperture/models/IslandItem.kt
+rename to app/src/main/java/org/pixelos/aperture/models/IslandItem.kt
+index ad3c02f..7515f46 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/IslandItem.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/IslandItem.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ /**
+  * Island item.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/MediaType.kt b/app/src/main/java/org/pixelos/aperture/models/MediaType.kt
+similarity index 79%
+rename from app/src/main/java/org/lineageos/aperture/models/MediaType.kt
+rename to app/src/main/java/org/pixelos/aperture/models/MediaType.kt
+index b5c530f..058d8b6 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/MediaType.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/MediaType.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class MediaType {
+     PHOTO,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/NoiseReductionMode.kt b/app/src/main/java/org/pixelos/aperture/models/NoiseReductionMode.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/models/NoiseReductionMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/NoiseReductionMode.kt
+index 42201a0..56fe25d 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/NoiseReductionMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/NoiseReductionMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class NoiseReductionMode {
+     OFF,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/Permission.kt b/app/src/main/java/org/pixelos/aperture/models/Permission.kt
+similarity index 87%
+rename from app/src/main/java/org/lineageos/aperture/models/Permission.kt
+rename to app/src/main/java/org/pixelos/aperture/models/Permission.kt
+index f3b30ed..6533c0f 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/Permission.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/Permission.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ /**
+  * Permissions.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/PermissionState.kt b/app/src/main/java/org/pixelos/aperture/models/PermissionState.kt
+similarity index 91%
+rename from app/src/main/java/org/lineageos/aperture/models/PermissionState.kt
+rename to app/src/main/java/org/pixelos/aperture/models/PermissionState.kt
+index 004a2d3..a557c35 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/PermissionState.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/PermissionState.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ /**
+  * State of a permission.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/PhotoOutputFormat.kt b/app/src/main/java/org/pixelos/aperture/models/PhotoOutputFormat.kt
+similarity index 90%
+rename from app/src/main/java/org/lineageos/aperture/models/PhotoOutputFormat.kt
+rename to app/src/main/java/org/pixelos/aperture/models/PhotoOutputFormat.kt
+index 9fa5acd..4d0ff36 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/PhotoOutputFormat.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/PhotoOutputFormat.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class PhotoOutputFormat {
+     /**
+diff --git a/app/src/main/java/org/lineageos/aperture/models/Preference.kt b/app/src/main/java/org/pixelos/aperture/models/Preference.kt
+similarity index 99%
+rename from app/src/main/java/org/lineageos/aperture/models/Preference.kt
+rename to app/src/main/java/org/pixelos/aperture/models/Preference.kt
+index 632810f..74b7b70 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/Preference.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/Preference.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import android.content.SharedPreferences
+ 
+diff --git a/app/src/main/java/org/lineageos/aperture/models/QrResult.kt b/app/src/main/java/org/pixelos/aperture/models/QrResult.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/models/QrResult.kt
+rename to app/src/main/java/org/pixelos/aperture/models/QrResult.kt
+index 0f3607d..b2ab72d 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/QrResult.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/QrResult.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import android.app.PendingIntent
+ import android.content.Context
+diff --git a/app/src/main/java/org/lineageos/aperture/models/Rotation.kt b/app/src/main/java/org/pixelos/aperture/models/Rotation.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/models/Rotation.kt
+rename to app/src/main/java/org/pixelos/aperture/models/Rotation.kt
+index 94be134..52a003f 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/Rotation.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/Rotation.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ /**
+  * Rotation utils.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/ShadingMode.kt b/app/src/main/java/org/pixelos/aperture/models/ShadingMode.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/models/ShadingMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/ShadingMode.kt
+index eb5d9d0..594f079 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/ShadingMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/ShadingMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class ShadingMode {
+     OFF,
+diff --git a/app/src/main/java/org/lineageos/aperture/models/ThermalStatus.kt b/app/src/main/java/org/pixelos/aperture/models/ThermalStatus.kt
+similarity index 86%
+rename from app/src/main/java/org/lineageos/aperture/models/ThermalStatus.kt
+rename to app/src/main/java/org/pixelos/aperture/models/ThermalStatus.kt
+index d432523..c73bd30 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/ThermalStatus.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/ThermalStatus.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ /**
+  * Thermal status.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/TimerMode.kt b/app/src/main/java/org/pixelos/aperture/models/TimerMode.kt
+similarity index 82%
+rename from app/src/main/java/org/lineageos/aperture/models/TimerMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/TimerMode.kt
+index b3fad6c..c16fa58 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/TimerMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/TimerMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class TimerMode(val seconds: Int) {
+     OFF(0),
+diff --git a/app/src/main/java/org/lineageos/aperture/models/Transform.kt b/app/src/main/java/org/pixelos/aperture/models/Transform.kt
+similarity index 92%
+rename from app/src/main/java/org/lineageos/aperture/models/Transform.kt
+rename to app/src/main/java/org/pixelos/aperture/models/Transform.kt
+index 72f3cd7..d4ff2c3 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/Transform.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/Transform.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import android.graphics.Matrix
+ 
+diff --git a/app/src/main/java/org/lineageos/aperture/models/UniqueItem.kt b/app/src/main/java/org/pixelos/aperture/models/UniqueItem.kt
+similarity index 92%
+rename from app/src/main/java/org/lineageos/aperture/models/UniqueItem.kt
+rename to app/src/main/java/org/pixelos/aperture/models/UniqueItem.kt
+index 2c6bf48..5f5ee8f 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/UniqueItem.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/UniqueItem.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ /**
+  * An item that can be uniquely identified.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/VideoDynamicRange.kt b/app/src/main/java/org/pixelos/aperture/models/VideoDynamicRange.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/models/VideoDynamicRange.kt
+rename to app/src/main/java/org/pixelos/aperture/models/VideoDynamicRange.kt
+index 910833e..d157932 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/VideoDynamicRange.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/VideoDynamicRange.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import androidx.camera.core.DynamicRange
+ 
+diff --git a/app/src/main/java/org/lineageos/aperture/models/VideoMirrorMode.kt b/app/src/main/java/org/pixelos/aperture/models/VideoMirrorMode.kt
+similarity index 83%
+rename from app/src/main/java/org/lineageos/aperture/models/VideoMirrorMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/VideoMirrorMode.kt
+index 49c892a..d8a596a 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/VideoMirrorMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/VideoMirrorMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ /**
+  * Video mirror mode.
+diff --git a/app/src/main/java/org/lineageos/aperture/models/VideoQualityInfo.kt b/app/src/main/java/org/pixelos/aperture/models/VideoQualityInfo.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/models/VideoQualityInfo.kt
+rename to app/src/main/java/org/pixelos/aperture/models/VideoQualityInfo.kt
+index 86d85c8..853f7b3 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/VideoQualityInfo.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/VideoQualityInfo.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ import androidx.camera.video.Quality
+ 
+diff --git a/app/src/main/java/org/lineageos/aperture/models/VideoStabilizationMode.kt b/app/src/main/java/org/pixelos/aperture/models/VideoStabilizationMode.kt
+similarity index 91%
+rename from app/src/main/java/org/lineageos/aperture/models/VideoStabilizationMode.kt
+rename to app/src/main/java/org/pixelos/aperture/models/VideoStabilizationMode.kt
+index 5a11d61..b5e437f 100644
+--- a/app/src/main/java/org/lineageos/aperture/models/VideoStabilizationMode.kt
++++ b/app/src/main/java/org/pixelos/aperture/models/VideoStabilizationMode.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.models
++package org.pixelos.aperture.models
+ 
+ enum class VideoStabilizationMode {
+     OFF,
+diff --git a/app/src/main/java/org/lineageos/aperture/qr/QrImageAnalyzer.kt b/app/src/main/java/org/pixelos/aperture/qr/QrImageAnalyzer.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/qr/QrImageAnalyzer.kt
+rename to app/src/main/java/org/pixelos/aperture/qr/QrImageAnalyzer.kt
+index 4842291..8353f27 100644
+--- a/app/src/main/java/org/lineageos/aperture/qr/QrImageAnalyzer.kt
++++ b/app/src/main/java/org/pixelos/aperture/qr/QrImageAnalyzer.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.qr
++package org.pixelos.aperture.qr
+ 
+ import android.content.Context
+ import androidx.camera.core.ImageAnalysis
+@@ -13,7 +13,7 @@ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.filterNotNull
+ import kotlinx.coroutines.launch
+-import org.lineageos.aperture.models.QrResult
++import org.pixelos.aperture.models.QrResult
+ import zxingcpp.BarcodeReader
+ 
+ class QrImageAnalyzer(
+diff --git a/app/src/main/java/org/lineageos/aperture/qr/QrTextClassifier.kt b/app/src/main/java/org/pixelos/aperture/qr/QrTextClassifier.kt
+similarity index 99%
+rename from app/src/main/java/org/lineageos/aperture/qr/QrTextClassifier.kt
+rename to app/src/main/java/org/pixelos/aperture/qr/QrTextClassifier.kt
+index eede862..8f5470e 100644
+--- a/app/src/main/java/org/lineageos/aperture/qr/QrTextClassifier.kt
++++ b/app/src/main/java/org/pixelos/aperture/qr/QrTextClassifier.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.qr
++package org.pixelos.aperture.qr
+ 
+ import android.content.Context
+ import android.content.Intent
+@@ -33,8 +33,8 @@ import com.google.zxing.client.result.TextParsedResult
+ import com.google.zxing.client.result.URIParsedResult
+ import com.google.zxing.client.result.VINParsedResult
+ import com.google.zxing.client.result.WifiParsedResult
+-import org.lineageos.aperture.R
+-import org.lineageos.aperture.models.QrResult
++import org.pixelos.aperture.R
++import org.pixelos.aperture.models.QrResult
+ import zxingcpp.BarcodeReader
+ 
+ class QrTextClassifier(private val context: Context) {
+diff --git a/app/src/main/java/org/lineageos/aperture/query/Query.kt b/app/src/main/java/org/pixelos/aperture/query/Query.kt
+similarity index 97%
+rename from app/src/main/java/org/lineageos/aperture/query/Query.kt
+rename to app/src/main/java/org/pixelos/aperture/query/Query.kt
+index 655aeec..d02698d 100644
+--- a/app/src/main/java/org/lineageos/aperture/query/Query.kt
++++ b/app/src/main/java/org/pixelos/aperture/query/Query.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.query
++package org.pixelos.aperture.query
+ 
+ typealias Column = String
+ 
+diff --git a/app/src/main/java/org/lineageos/aperture/repositories/CameraRepository.kt b/app/src/main/java/org/pixelos/aperture/repositories/CameraRepository.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/repositories/CameraRepository.kt
+rename to app/src/main/java/org/pixelos/aperture/repositories/CameraRepository.kt
+index e47ac48..84243a8 100644
+--- a/app/src/main/java/org/lineageos/aperture/repositories/CameraRepository.kt
++++ b/app/src/main/java/org/pixelos/aperture/repositories/CameraRepository.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.repositories
++package org.pixelos.aperture.repositories
+ 
+ import android.Manifest
+ import android.content.Context
+@@ -22,9 +22,9 @@ import kotlinx.coroutines.flow.asFlow
+ import kotlinx.coroutines.flow.flowOn
+ import kotlinx.coroutines.flow.mapLatest
+ import kotlinx.coroutines.flow.shareIn
+-import org.lineageos.aperture.ext.permissionGranted
+-import org.lineageos.aperture.models.Camera
+-import org.lineageos.aperture.models.CameraFacing
++import org.pixelos.aperture.ext.permissionGranted
++import org.pixelos.aperture.models.Camera
++import org.pixelos.aperture.models.CameraFacing
+ 
+ /**
+  * Repository that provides camera devices.
+diff --git a/app/src/main/java/org/lineageos/aperture/repositories/MediaRepository.kt b/app/src/main/java/org/pixelos/aperture/repositories/MediaRepository.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/repositories/MediaRepository.kt
+rename to app/src/main/java/org/pixelos/aperture/repositories/MediaRepository.kt
+index 01f56ba..17dbeda 100644
+--- a/app/src/main/java/org/lineageos/aperture/repositories/MediaRepository.kt
++++ b/app/src/main/java/org/pixelos/aperture/repositories/MediaRepository.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.repositories
++package org.pixelos.aperture.repositories
+ 
+ import android.content.ContentResolver
+ import android.content.ContentUris
+@@ -12,7 +12,7 @@ import android.content.Intent
+ import android.net.Uri
+ import android.os.Bundle
+ import android.provider.MediaStore
+-import org.lineageos.aperture.flow.CapturedMediaFlow
++import org.pixelos.aperture.flow.CapturedMediaFlow
+ 
+ class MediaRepository(
+     private val context: Context,
+diff --git a/app/src/main/java/org/lineageos/aperture/repositories/OverlaysRepository.kt b/app/src/main/java/org/pixelos/aperture/repositories/OverlaysRepository.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/repositories/OverlaysRepository.kt
+rename to app/src/main/java/org/pixelos/aperture/repositories/OverlaysRepository.kt
+index 78d39a2..3e88b7b 100644
+--- a/app/src/main/java/org/lineageos/aperture/repositories/OverlaysRepository.kt
++++ b/app/src/main/java/org/pixelos/aperture/repositories/OverlaysRepository.kt
+@@ -3,13 +3,13 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.repositories
++package org.pixelos.aperture.repositories
+ 
+ import android.content.Context
+ import androidx.camera.video.Quality
+-import org.lineageos.aperture.R
+-import org.lineageos.aperture.ext.getOrCreate
+-import org.lineageos.aperture.models.FrameRate
++import org.pixelos.aperture.R
++import org.pixelos.aperture.ext.getOrCreate
++import org.pixelos.aperture.models.FrameRate
+ import kotlin.math.absoluteValue
+ 
+ /**
+@@ -32,8 +32,8 @@ class OverlaysRepository(private val context: Context) {
+     }
+ 
+     private val rroResources = listOf(
+-        "org.lineageos.aperture.auto_generated_rro_product__",
+-        "org.lineageos.aperture.auto_generated_rro_vendor__",
++        "org.pixelos.aperture.auto_generated_rro_product__",
++        "org.pixelos.aperture.auto_generated_rro_vendor__",
+     ).mapNotNull {
+         runCatching { RROResources(it) }.getOrNull()
+     }
+diff --git a/app/src/main/java/org/lineageos/aperture/repositories/PreferencesRepository.kt b/app/src/main/java/org/pixelos/aperture/repositories/PreferencesRepository.kt
+similarity index 92%
+rename from app/src/main/java/org/lineageos/aperture/repositories/PreferencesRepository.kt
+rename to app/src/main/java/org/pixelos/aperture/repositories/PreferencesRepository.kt
+index 0d249b8..89fe943 100644
+--- a/app/src/main/java/org/lineageos/aperture/repositories/PreferencesRepository.kt
++++ b/app/src/main/java/org/pixelos/aperture/repositories/PreferencesRepository.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.repositories
++package org.pixelos.aperture.repositories
+ 
+ import android.content.Context
+ import androidx.camera.core.AspectRatio
+@@ -18,26 +18,26 @@ import kotlinx.coroutines.flow.Flow
+ import kotlinx.coroutines.flow.SharingStarted
+ import kotlinx.coroutines.flow.flowOn
+ import kotlinx.coroutines.flow.shareIn
+-import org.lineageos.aperture.ext.preferenceFlow
+-import org.lineageos.aperture.models.CameraFacing
+-import org.lineageos.aperture.models.CameraMode
+-import org.lineageos.aperture.models.ColorCorrectionAberrationMode
+-import org.lineageos.aperture.models.DistortionCorrectionMode
+-import org.lineageos.aperture.models.EdgeMode
+-import org.lineageos.aperture.models.FlashMode
+-import org.lineageos.aperture.models.FrameRate
+-import org.lineageos.aperture.models.GestureAction
+-import org.lineageos.aperture.models.GridMode
+-import org.lineageos.aperture.models.HardwareKey
+-import org.lineageos.aperture.models.HotPixelMode
+-import org.lineageos.aperture.models.NoiseReductionMode
+-import org.lineageos.aperture.models.Preference
+-import org.lineageos.aperture.models.Preference.Companion.enumPreference
+-import org.lineageos.aperture.models.Preference.Companion.primitivePreference
+-import org.lineageos.aperture.models.ShadingMode
+-import org.lineageos.aperture.models.TimerMode
+-import org.lineageos.aperture.models.VideoDynamicRange
+-import org.lineageos.aperture.models.VideoMirrorMode
++import org.pixelos.aperture.ext.preferenceFlow
++import org.pixelos.aperture.models.CameraFacing
++import org.pixelos.aperture.models.CameraMode
++import org.pixelos.aperture.models.ColorCorrectionAberrationMode
++import org.pixelos.aperture.models.DistortionCorrectionMode
++import org.pixelos.aperture.models.EdgeMode
++import org.pixelos.aperture.models.FlashMode
++import org.pixelos.aperture.models.FrameRate
++import org.pixelos.aperture.models.GestureAction
++import org.pixelos.aperture.models.GridMode
++import org.pixelos.aperture.models.HardwareKey
++import org.pixelos.aperture.models.HotPixelMode
++import org.pixelos.aperture.models.NoiseReductionMode
++import org.pixelos.aperture.models.Preference
++import org.pixelos.aperture.models.Preference.Companion.enumPreference
++import org.pixelos.aperture.models.Preference.Companion.primitivePreference
++import org.pixelos.aperture.models.ShadingMode
++import org.pixelos.aperture.models.TimerMode
++import org.pixelos.aperture.models.VideoDynamicRange
++import org.pixelos.aperture.models.VideoMirrorMode
+ 
+ /**
+  * User preferences repository.
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/dialogs/LocationPermissionsDialog.kt b/app/src/main/java/org/pixelos/aperture/ui/dialogs/LocationPermissionsDialog.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ui/dialogs/LocationPermissionsDialog.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/dialogs/LocationPermissionsDialog.kt
+index ecbd6ef..4fad606 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/dialogs/LocationPermissionsDialog.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/dialogs/LocationPermissionsDialog.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.dialogs
++package org.pixelos.aperture.ui.dialogs
+ 
+ import android.app.Activity
+ import android.app.Dialog
+@@ -12,7 +12,7 @@ import android.graphics.drawable.ColorDrawable
+ import android.os.Bundle
+ import android.view.Window
+ import android.widget.Button
+-import org.lineageos.aperture.R
++import org.pixelos.aperture.R
+ 
+ class LocationPermissionsDialog(activity: Activity) : Dialog(activity) {
+     private val turnOnButton by lazy {
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/dialogs/QrBottomSheetDialog.kt b/app/src/main/java/org/pixelos/aperture/ui/dialogs/QrBottomSheetDialog.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/ui/dialogs/QrBottomSheetDialog.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/dialogs/QrBottomSheetDialog.kt
+index 617044f..128a8bb 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/dialogs/QrBottomSheetDialog.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/dialogs/QrBottomSheetDialog.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.dialogs
++package org.pixelos.aperture.ui.dialogs
+ 
+ import android.app.KeyguardManager
+ import android.app.PendingIntent
+@@ -22,13 +22,13 @@ import androidx.core.view.isVisible
+ import androidx.recyclerview.widget.RecyclerView
+ import com.google.android.material.bottomsheet.BottomSheetDialog
+ import com.google.android.material.button.MaterialButton
+-import org.lineageos.aperture.R
+-import org.lineageos.aperture.ext.getThemeColor
+-import org.lineageos.aperture.ext.px
+-import org.lineageos.aperture.ext.sendWithBalAllowed
+-import org.lineageos.aperture.models.QrResult
+-import org.lineageos.aperture.ui.recyclerview.SimpleListAdapter
+-import org.lineageos.aperture.ui.recyclerview.UniqueItemDiffCallback
++import org.pixelos.aperture.R
++import org.pixelos.aperture.ext.getThemeColor
++import org.pixelos.aperture.ext.px
++import org.pixelos.aperture.ext.sendWithBalAllowed
++import org.pixelos.aperture.models.QrResult
++import org.pixelos.aperture.ui.recyclerview.SimpleListAdapter
++import org.pixelos.aperture.ui.recyclerview.UniqueItemDiffCallback
+ 
+ class QrBottomSheetDialog(context: Context) : BottomSheetDialog(context) {
+     // System services
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/recyclerview/SimpleListAdapter.kt b/app/src/main/java/org/pixelos/aperture/ui/recyclerview/SimpleListAdapter.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/ui/recyclerview/SimpleListAdapter.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/recyclerview/SimpleListAdapter.kt
+index 6d8db12..513c35b 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/recyclerview/SimpleListAdapter.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/recyclerview/SimpleListAdapter.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.recyclerview
++package org.pixelos.aperture.ui.recyclerview
+ 
+ import android.view.LayoutInflater
+ import android.view.View
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/recyclerview/UniqueItemDiffCallback.kt b/app/src/main/java/org/pixelos/aperture/ui/recyclerview/UniqueItemDiffCallback.kt
+similarity index 81%
+rename from app/src/main/java/org/lineageos/aperture/ui/recyclerview/UniqueItemDiffCallback.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/recyclerview/UniqueItemDiffCallback.kt
+index 750a33e..aceeff6 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/recyclerview/UniqueItemDiffCallback.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/recyclerview/UniqueItemDiffCallback.kt
+@@ -3,10 +3,10 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.recyclerview
++package org.pixelos.aperture.ui.recyclerview
+ 
+ import androidx.recyclerview.widget.DiffUtil
+-import org.lineageos.aperture.models.UniqueItem
++import org.pixelos.aperture.models.UniqueItem
+ 
+ class UniqueItemDiffCallback<T : UniqueItem<T>> : DiffUtil.ItemCallback<T>() {
+     override fun areItemsTheSame(oldItem: T, newItem: T) = oldItem.areItemsTheSame(newItem)
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/CameraModeSelectorLayout.kt b/app/src/main/java/org/pixelos/aperture/ui/views/CameraModeSelectorLayout.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/CameraModeSelectorLayout.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/CameraModeSelectorLayout.kt
+index a32f3df..d8c2076 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/CameraModeSelectorLayout.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/CameraModeSelectorLayout.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.animation.ValueAnimator
+ import android.content.Context
+@@ -15,11 +15,11 @@ import androidx.core.view.doOnLayout
+ import androidx.core.view.isInvisible
+ import androidx.core.view.isVisible
+ import com.google.android.material.button.MaterialButton
+-import org.lineageos.aperture.R
+-import org.lineageos.aperture.ext.px
+-import org.lineageos.aperture.models.CameraMode
+-import org.lineageos.aperture.models.CameraState
+-import org.lineageos.aperture.utils.TimeUtils
++import org.pixelos.aperture.R
++import org.pixelos.aperture.ext.px
++import org.pixelos.aperture.models.CameraMode
++import org.pixelos.aperture.models.CameraState
++import org.pixelos.aperture.utils.TimeUtils
+ import kotlin.reflect.cast
+ 
+ class CameraModeSelectorLayout @JvmOverloads constructor(
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/CapturePreviewLayout.kt b/app/src/main/java/org/pixelos/aperture/ui/views/CapturePreviewLayout.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/CapturePreviewLayout.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/CapturePreviewLayout.kt
+index 344ba35..fb98367 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/CapturePreviewLayout.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/CapturePreviewLayout.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.content.Context
+ import android.graphics.BitmapFactory
+@@ -17,11 +17,11 @@ import androidx.core.view.isVisible
+ import androidx.media3.common.MediaItem
+ import androidx.media3.exoplayer.ExoPlayer
+ import androidx.media3.ui.PlayerView
+-import org.lineageos.aperture.R
+-import org.lineageos.aperture.ext.smoothRotate
+-import org.lineageos.aperture.models.MediaType
+-import org.lineageos.aperture.models.Rotation
+-import org.lineageos.aperture.utils.ExifUtils
++import org.pixelos.aperture.R
++import org.pixelos.aperture.ext.smoothRotate
++import org.pixelos.aperture.models.MediaType
++import org.pixelos.aperture.models.Rotation
++import org.pixelos.aperture.utils.ExifUtils
+ import java.io.InputStream
+ 
+ /**
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/CountDownView.kt b/app/src/main/java/org/pixelos/aperture/ui/views/CountDownView.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/CountDownView.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/CountDownView.kt
+index e94e0f8..73f9c52 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/CountDownView.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/CountDownView.kt
+@@ -4,7 +4,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.content.Context
+ import android.graphics.Rect
+@@ -18,9 +18,9 @@ import android.widget.TextView
+ import androidx.annotation.IntRange
+ import androidx.core.view.isInvisible
+ import androidx.core.view.isVisible
+-import org.lineageos.aperture.R
+-import org.lineageos.aperture.ext.smoothRotate
+-import org.lineageos.aperture.models.Rotation
++import org.pixelos.aperture.R
++import org.pixelos.aperture.ext.smoothRotate
++import org.pixelos.aperture.models.Rotation
+ 
+ /**
+  * This class manages the looks of the countdown.
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/GridView.kt b/app/src/main/java/org/pixelos/aperture/ui/views/GridView.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/GridView.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/GridView.kt
+index 9011d12..8a90c3f 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/GridView.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/GridView.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.content.Context
+ import android.graphics.Canvas
+@@ -14,7 +14,7 @@ import android.view.TextureView
+ import android.view.View
+ import androidx.camera.view.PreviewView
+ import androidx.core.view.children
+-import org.lineageos.aperture.models.GridMode
++import org.pixelos.aperture.models.GridMode
+ import kotlin.math.roundToInt
+ 
+ /**
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/HorizontalSlider.kt b/app/src/main/java/org/pixelos/aperture/ui/views/HorizontalSlider.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/HorizontalSlider.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/HorizontalSlider.kt
+index 65e8de0..b57ccb9 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/HorizontalSlider.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/HorizontalSlider.kt
+@@ -3,13 +3,13 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.content.Context
+ import android.graphics.RectF
+ import android.util.AttributeSet
+ import android.view.MotionEvent
+-import org.lineageos.aperture.ext.mapToRange
++import org.pixelos.aperture.ext.mapToRange
+ 
+ class HorizontalSlider @JvmOverloads constructor(
+     context: Context, attrs: AttributeSet? = null
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/IslandView.kt b/app/src/main/java/org/pixelos/aperture/ui/views/IslandView.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/IslandView.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/IslandView.kt
+index 3930c84..e389464 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/IslandView.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/IslandView.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.animation.Animator
+ import android.animation.AnimatorListenerAdapter
+@@ -17,12 +17,12 @@ import androidx.constraintlayout.widget.ConstraintLayout
+ import androidx.core.view.isVisible
+ import androidx.core.view.updateLayoutParams
+ import androidx.recyclerview.widget.RecyclerView
+-import org.lineageos.aperture.R
+-import org.lineageos.aperture.ext.getThemeColor
+-import org.lineageos.aperture.models.IslandItem
+-import org.lineageos.aperture.models.Rotation
+-import org.lineageos.aperture.ui.recyclerview.SimpleListAdapter
+-import org.lineageos.aperture.ui.recyclerview.UniqueItemDiffCallback
++import org.pixelos.aperture.R
++import org.pixelos.aperture.ext.getThemeColor
++import org.pixelos.aperture.models.IslandItem
++import org.pixelos.aperture.models.Rotation
++import org.pixelos.aperture.ui.recyclerview.SimpleListAdapter
++import org.pixelos.aperture.ui.recyclerview.UniqueItemDiffCallback
+ import java.util.concurrent.atomic.AtomicBoolean
+ 
+ class IslandView @JvmOverloads constructor(
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/LensSelectorLayout.kt b/app/src/main/java/org/pixelos/aperture/ui/views/LensSelectorLayout.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/LensSelectorLayout.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/LensSelectorLayout.kt
+index c15c0b3..f4a895b 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/LensSelectorLayout.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/LensSelectorLayout.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.content.Context
+ import android.icu.text.DecimalFormat
+@@ -14,12 +14,12 @@ import android.widget.Button
+ import androidx.appcompat.widget.LinearLayoutCompat
+ import androidx.core.view.children
+ import androidx.core.view.setMargins
+-import org.lineageos.aperture.R
+-import org.lineageos.aperture.ext.px
+-import org.lineageos.aperture.ext.smoothRotate
+-import org.lineageos.aperture.models.Camera
+-import org.lineageos.aperture.models.CameraState
+-import org.lineageos.aperture.models.Rotation
++import org.pixelos.aperture.R
++import org.pixelos.aperture.ext.px
++import org.pixelos.aperture.ext.smoothRotate
++import org.pixelos.aperture.models.Camera
++import org.pixelos.aperture.models.CameraState
++import org.pixelos.aperture.models.Rotation
+ import java.util.Locale
+ 
+ class LensSelectorLayout @JvmOverloads constructor(
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/LevelerView.kt b/app/src/main/java/org/pixelos/aperture/ui/views/LevelerView.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/LevelerView.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/LevelerView.kt
+index a4a9d09..0644352 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/LevelerView.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/LevelerView.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.content.Context
+ import android.graphics.Canvas
+@@ -13,7 +13,7 @@ import android.util.AttributeSet
+ import android.view.OrientationEventListener
+ import android.view.OrientationEventListener.ORIENTATION_UNKNOWN
+ import android.view.View
+-import org.lineageos.aperture.R
++import org.pixelos.aperture.R
+ import kotlin.math.PI
+ import kotlin.math.cos
+ import kotlin.math.min
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/PreviewBlurView.kt b/app/src/main/java/org/pixelos/aperture/ui/views/PreviewBlurView.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/PreviewBlurView.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/PreviewBlurView.kt
+index 3f11297..3888275 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/PreviewBlurView.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/PreviewBlurView.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.content.Context
+ import android.graphics.RenderEffect
+@@ -12,7 +12,7 @@ import android.os.Build
+ import android.util.AttributeSet
+ import androidx.appcompat.widget.AppCompatImageView
+ import androidx.camera.view.PreviewView
+-import org.lineageos.aperture.ext.stackBlur
++import org.pixelos.aperture.ext.stackBlur
+ 
+ /**
+  * Display a blurred viewfinder snapshot during camera rebind.
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/Slider.kt b/app/src/main/java/org/pixelos/aperture/ui/views/Slider.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/Slider.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/Slider.kt
+index 09d04c5..79fda8a 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/Slider.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/Slider.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.content.Context
+ import android.graphics.Canvas
+@@ -17,9 +17,9 @@ import android.graphics.RectF
+ import android.graphics.Shader
+ import android.util.AttributeSet
+ import android.view.View
+-import org.lineageos.aperture.R
+-import org.lineageos.aperture.ext.px
+-import org.lineageos.aperture.models.Rotation
++import org.pixelos.aperture.R
++import org.pixelos.aperture.ext.px
++import org.pixelos.aperture.models.Rotation
+ 
+ @Suppress("PrivateResource")
+ abstract class Slider @JvmOverloads constructor(
+diff --git a/app/src/main/java/org/lineageos/aperture/ui/views/VerticalSlider.kt b/app/src/main/java/org/pixelos/aperture/ui/views/VerticalSlider.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/ui/views/VerticalSlider.kt
+rename to app/src/main/java/org/pixelos/aperture/ui/views/VerticalSlider.kt
+index 58c7592..ae0247c 100644
+--- a/app/src/main/java/org/lineageos/aperture/ui/views/VerticalSlider.kt
++++ b/app/src/main/java/org/pixelos/aperture/ui/views/VerticalSlider.kt
+@@ -3,13 +3,13 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.ui.views
++package org.pixelos.aperture.ui.views
+ 
+ import android.content.Context
+ import android.graphics.RectF
+ import android.util.AttributeSet
+ import android.view.MotionEvent
+-import org.lineageos.aperture.ext.mapToRange
++import org.pixelos.aperture.ext.mapToRange
+ 
+ class VerticalSlider @JvmOverloads constructor(
+     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
+diff --git a/app/src/main/java/org/lineageos/aperture/utils/CameraSoundsUtils.kt b/app/src/main/java/org/pixelos/aperture/utils/CameraSoundsUtils.kt
+similarity index 94%
+rename from app/src/main/java/org/lineageos/aperture/utils/CameraSoundsUtils.kt
+rename to app/src/main/java/org/pixelos/aperture/utils/CameraSoundsUtils.kt
+index fc55071..228d540 100644
+--- a/app/src/main/java/org/lineageos/aperture/utils/CameraSoundsUtils.kt
++++ b/app/src/main/java/org/pixelos/aperture/utils/CameraSoundsUtils.kt
+@@ -3,12 +3,12 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.utils
++package org.pixelos.aperture.utils
+ 
+ import android.content.res.Resources
+ import android.media.MediaActionSound
+ import android.os.Build
+-import org.lineageos.aperture.repositories.PreferencesRepository
++import org.pixelos.aperture.repositories.PreferencesRepository
+ 
+ class CameraSoundsUtils(private val preferencesRepository: PreferencesRepository) {
+     private val mediaActionSound = MediaActionSound().apply {
+diff --git a/app/src/main/java/org/lineageos/aperture/utils/ExifUtils.kt b/app/src/main/java/org/pixelos/aperture/utils/ExifUtils.kt
+similarity index 92%
+rename from app/src/main/java/org/lineageos/aperture/utils/ExifUtils.kt
+rename to app/src/main/java/org/pixelos/aperture/utils/ExifUtils.kt
+index 2b938bf..e200f28 100644
+--- a/app/src/main/java/org/lineageos/aperture/utils/ExifUtils.kt
++++ b/app/src/main/java/org/pixelos/aperture/utils/ExifUtils.kt
+@@ -3,11 +3,11 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.utils
++package org.pixelos.aperture.utils
+ 
+ import androidx.exifinterface.media.ExifInterface
+-import org.lineageos.aperture.models.Rotation
+-import org.lineageos.aperture.models.Transform
++import org.pixelos.aperture.models.Rotation
++import org.pixelos.aperture.models.Transform
+ import java.io.InputStream
+ 
+ class ExifUtils {
+diff --git a/app/src/main/java/org/lineageos/aperture/utils/GoogleLensUtils.kt b/app/src/main/java/org/pixelos/aperture/utils/GoogleLensUtils.kt
+similarity index 96%
+rename from app/src/main/java/org/lineageos/aperture/utils/GoogleLensUtils.kt
+rename to app/src/main/java/org/pixelos/aperture/utils/GoogleLensUtils.kt
+index df7e21a..a68bb4b 100644
+--- a/app/src/main/java/org/lineageos/aperture/utils/GoogleLensUtils.kt
++++ b/app/src/main/java/org/pixelos/aperture/utils/GoogleLensUtils.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.utils
++package org.pixelos.aperture.utils
+ 
+ import android.content.Context
+ import android.content.Intent
+diff --git a/app/src/main/java/org/lineageos/aperture/utils/PermissionsChecker.kt b/app/src/main/java/org/pixelos/aperture/utils/PermissionsChecker.kt
+similarity index 91%
+rename from app/src/main/java/org/lineageos/aperture/utils/PermissionsChecker.kt
+rename to app/src/main/java/org/pixelos/aperture/utils/PermissionsChecker.kt
+index 39b6004..930b2ad 100644
+--- a/app/src/main/java/org/lineageos/aperture/utils/PermissionsChecker.kt
++++ b/app/src/main/java/org/pixelos/aperture/utils/PermissionsChecker.kt
+@@ -3,12 +3,12 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.utils
++package org.pixelos.aperture.utils
+ 
+ import androidx.activity.ComponentActivity
+ import androidx.activity.result.contract.ActivityResultContracts
+ import kotlinx.coroutines.channels.Channel
+-import org.lineageos.aperture.ext.permissionsGranted
++import org.pixelos.aperture.ext.permissionsGranted
+ 
+ /**
+  * A coroutine-based class that checks main app permissions.
+diff --git a/app/src/main/java/org/lineageos/aperture/utils/PermissionsManager.kt b/app/src/main/java/org/pixelos/aperture/utils/PermissionsManager.kt
+similarity index 92%
+rename from app/src/main/java/org/lineageos/aperture/utils/PermissionsManager.kt
+rename to app/src/main/java/org/pixelos/aperture/utils/PermissionsManager.kt
+index bc47479..e9d263a 100644
+--- a/app/src/main/java/org/lineageos/aperture/utils/PermissionsManager.kt
++++ b/app/src/main/java/org/pixelos/aperture/utils/PermissionsManager.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.utils
++package org.pixelos.aperture.utils
+ 
+ import android.Manifest
+ import android.os.Build
+@@ -12,10 +12,10 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
+ import kotlinx.coroutines.flow.collectLatest
+ import kotlinx.coroutines.flow.distinctUntilChanged
+ import kotlinx.coroutines.flow.mapLatest
+-import org.lineageos.aperture.ext.permissionsGranted
+-import org.lineageos.aperture.ext.permissionsGrantedFlow
+-import org.lineageos.aperture.models.Permission
+-import org.lineageos.aperture.models.PermissionState
++import org.pixelos.aperture.ext.permissionsGranted
++import org.pixelos.aperture.ext.permissionsGrantedFlow
++import org.pixelos.aperture.models.Permission
++import org.pixelos.aperture.models.PermissionState
+ 
+ class PermissionsManager(
+     private val activity: ComponentActivity,
+diff --git a/app/src/main/java/org/lineageos/aperture/utils/ShortcutsUtils.kt b/app/src/main/java/org/pixelos/aperture/utils/ShortcutsUtils.kt
+similarity index 95%
+rename from app/src/main/java/org/lineageos/aperture/utils/ShortcutsUtils.kt
+rename to app/src/main/java/org/pixelos/aperture/utils/ShortcutsUtils.kt
+index 564c9fe..b9a12dc 100644
+--- a/app/src/main/java/org/lineageos/aperture/utils/ShortcutsUtils.kt
++++ b/app/src/main/java/org/pixelos/aperture/utils/ShortcutsUtils.kt
+@@ -3,15 +3,15 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.utils
++package org.pixelos.aperture.utils
+ 
+ import android.content.Context
+ import android.content.Intent
+ import android.content.pm.ShortcutInfo
+ import android.content.pm.ShortcutManager
+ import android.graphics.drawable.Icon
+-import org.lineageos.aperture.CameraActivity
+-import org.lineageos.aperture.R
++import org.pixelos.aperture.CameraActivity
++import org.pixelos.aperture.R
+ 
+ object ShortcutsUtils {
+     const val SHORTCUT_ID_SELFIE = "shortcut_selfie"
+diff --git a/app/src/main/java/org/lineageos/aperture/utils/StorageUtils.kt b/app/src/main/java/org/pixelos/aperture/utils/StorageUtils.kt
+similarity index 98%
+rename from app/src/main/java/org/lineageos/aperture/utils/StorageUtils.kt
+rename to app/src/main/java/org/pixelos/aperture/utils/StorageUtils.kt
+index 0fa1a39..5b8ad03 100644
+--- a/app/src/main/java/org/lineageos/aperture/utils/StorageUtils.kt
++++ b/app/src/main/java/org/pixelos/aperture/utils/StorageUtils.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.utils
++package org.pixelos.aperture.utils
+ 
+ import android.content.ContentResolver
+ import android.content.ContentValues
+diff --git a/app/src/main/java/org/lineageos/aperture/utils/TimeUtils.kt b/app/src/main/java/org/pixelos/aperture/utils/TimeUtils.kt
+similarity index 93%
+rename from app/src/main/java/org/lineageos/aperture/utils/TimeUtils.kt
+rename to app/src/main/java/org/pixelos/aperture/utils/TimeUtils.kt
+index b3b7787..efefe87 100644
+--- a/app/src/main/java/org/lineageos/aperture/utils/TimeUtils.kt
++++ b/app/src/main/java/org/pixelos/aperture/utils/TimeUtils.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.utils
++package org.pixelos.aperture.utils
+ 
+ import java.util.Locale
+ import java.util.concurrent.TimeUnit
+diff --git a/app/src/main/java/org/lineageos/aperture/viewmodels/ApertureViewModel.kt b/app/src/main/java/org/pixelos/aperture/viewmodels/ApertureViewModel.kt
+similarity index 89%
+rename from app/src/main/java/org/lineageos/aperture/viewmodels/ApertureViewModel.kt
+rename to app/src/main/java/org/pixelos/aperture/viewmodels/ApertureViewModel.kt
+index c3ab05d..51abaa4 100644
+--- a/app/src/main/java/org/lineageos/aperture/viewmodels/ApertureViewModel.kt
++++ b/app/src/main/java/org/pixelos/aperture/viewmodels/ApertureViewModel.kt
+@@ -3,11 +3,11 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.viewmodels
++package org.pixelos.aperture.viewmodels
+ 
+ import android.app.Application
+ import androidx.lifecycle.AndroidViewModel
+-import org.lineageos.aperture.ApertureApplication
++import org.pixelos.aperture.ApertureApplication
+ 
+ /**
+  * Base view model for all app view models.
+diff --git a/app/src/main/java/org/lineageos/aperture/viewmodels/CameraViewModel.kt b/app/src/main/java/org/pixelos/aperture/viewmodels/CameraViewModel.kt
+similarity index 97%
+rename from app/src/main/java/org/lineageos/aperture/viewmodels/CameraViewModel.kt
+rename to app/src/main/java/org/pixelos/aperture/viewmodels/CameraViewModel.kt
+index 2fc11c2..7ce2b0d 100644
+--- a/app/src/main/java/org/lineageos/aperture/viewmodels/CameraViewModel.kt
++++ b/app/src/main/java/org/pixelos/aperture/viewmodels/CameraViewModel.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package org.lineageos.aperture.viewmodels
++package org.pixelos.aperture.viewmodels
+ 
+ import android.animation.ValueAnimator
+ import android.app.Application
+@@ -58,40 +58,40 @@ import kotlinx.coroutines.flow.shareIn
+ import kotlinx.coroutines.flow.stateIn
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.sync.Mutex
+-import org.lineageos.aperture.ext.applicationContext
+-import org.lineageos.aperture.ext.broadcastReceiverFlow
+-import org.lineageos.aperture.ext.flashMode
+-import org.lineageos.aperture.ext.locationFlow
+-import org.lineageos.aperture.ext.mapToRange
+-import org.lineageos.aperture.ext.next
+-import org.lineageos.aperture.ext.nextPowerOfTwo
+-import org.lineageos.aperture.ext.previous
+-import org.lineageos.aperture.ext.previousPowerOfTwo
+-import org.lineageos.aperture.ext.thermalStatusFlow
+-import org.lineageos.aperture.models.Camera
+-import org.lineageos.aperture.models.CameraConfiguration
+-import org.lineageos.aperture.models.CameraFacing
+-import org.lineageos.aperture.models.CameraMode
+-import org.lineageos.aperture.models.CameraState
+-import org.lineageos.aperture.models.ColorCorrectionAberrationMode
+-import org.lineageos.aperture.models.DistortionCorrectionMode
+-import org.lineageos.aperture.models.EdgeMode
+-import org.lineageos.aperture.models.Event
+-import org.lineageos.aperture.models.FlashMode
+-import org.lineageos.aperture.models.GridMode
+-import org.lineageos.aperture.models.HardwareKey
+-import org.lineageos.aperture.models.HotPixelMode
+-import org.lineageos.aperture.models.IslandItem
+-import org.lineageos.aperture.models.NoiseReductionMode
+-import org.lineageos.aperture.models.PhotoOutputFormat
+-import org.lineageos.aperture.models.Rotation
+-import org.lineageos.aperture.models.ShadingMode
+-import org.lineageos.aperture.models.ThermalStatus
+-import org.lineageos.aperture.models.TimerMode
+-import org.lineageos.aperture.qr.QrImageAnalyzer
+-import org.lineageos.aperture.repositories.CameraRepository
+-import org.lineageos.aperture.utils.CameraSoundsUtils
+-import org.lineageos.aperture.utils.StorageUtils
++import org.pixelos.aperture.ext.applicationContext
++import org.pixelos.aperture.ext.broadcastReceiverFlow
++import org.pixelos.aperture.ext.flashMode
++import org.pixelos.aperture.ext.locationFlow
++import org.pixelos.aperture.ext.mapToRange
++import org.pixelos.aperture.ext.next
++import org.pixelos.aperture.ext.nextPowerOfTwo
++import org.pixelos.aperture.ext.previous
++import org.pixelos.aperture.ext.previousPowerOfTwo
++import org.pixelos.aperture.ext.thermalStatusFlow
++import org.pixelos.aperture.models.Camera
++import org.pixelos.aperture.models.CameraConfiguration
++import org.pixelos.aperture.models.CameraFacing
++import org.pixelos.aperture.models.CameraMode
++import org.pixelos.aperture.models.CameraState
++import org.pixelos.aperture.models.ColorCorrectionAberrationMode
++import org.pixelos.aperture.models.DistortionCorrectionMode
++import org.pixelos.aperture.models.EdgeMode
++import org.pixelos.aperture.models.Event
++import org.pixelos.aperture.models.FlashMode
++import org.pixelos.aperture.models.GridMode
++import org.pixelos.aperture.models.HardwareKey
++import org.pixelos.aperture.models.HotPixelMode
++import org.pixelos.aperture.models.IslandItem
++import org.pixelos.aperture.models.NoiseReductionMode
++import org.pixelos.aperture.models.PhotoOutputFormat
++import org.pixelos.aperture.models.Rotation
++import org.pixelos.aperture.models.ShadingMode
++import org.pixelos.aperture.models.ThermalStatus
++import org.pixelos.aperture.models.TimerMode
++import org.pixelos.aperture.qr.QrImageAnalyzer
++import org.pixelos.aperture.repositories.CameraRepository
++import org.pixelos.aperture.utils.CameraSoundsUtils
++import org.pixelos.aperture.utils.StorageUtils
+ import java.io.ByteArrayOutputStream
+ import java.util.concurrent.ExecutorService
+ import java.util.concurrent.Executors
+diff --git a/app/src/main/res/layout/activity_camera.xml b/app/src/main/res/layout/activity_camera.xml
+index d5f291f..34f7593 100644
+--- a/app/src/main/res/layout/activity_camera.xml
++++ b/app/src/main/res/layout/activity_camera.xml
+@@ -24,7 +24,7 @@
+         app:layout_constraintTop_toTopOf="parent"
+         app:scaleType="fitCenter" />
+ 
+-    <org.lineageos.aperture.ui.views.PreviewBlurView
++    <org.pixelos.aperture.ui.views.PreviewBlurView
+         android:id="@+id/previewBlurView"
+         android:layout_width="0dp"
+         android:layout_height="0dp"
+@@ -47,7 +47,7 @@
+         app:layout_constraintTop_toTopOf="@+id/viewFinder"
+         tools:ignore="ContentDescription" />
+ 
+-    <org.lineageos.aperture.ui.views.GridView
++    <org.pixelos.aperture.ui.views.GridView
+         android:id="@+id/gridView"
+         android:layout_width="0dp"
+         android:layout_height="0dp"
+@@ -56,7 +56,7 @@
+         app:layout_constraintStart_toStartOf="@+id/viewFinder"
+         app:layout_constraintTop_toTopOf="@+id/viewFinder" />
+ 
+-    <org.lineageos.aperture.ui.views.LevelerView
++    <org.pixelos.aperture.ui.views.LevelerView
+         android:id="@+id/levelerView"
+         android:layout_width="0dp"
+         android:layout_height="0dp"
+@@ -65,7 +65,7 @@
+         app:layout_constraintStart_toStartOf="@+id/viewFinder"
+         app:layout_constraintTop_toTopOf="@+id/viewFinder" />
+ 
+-    <org.lineageos.aperture.ui.views.IslandView
++    <org.pixelos.aperture.ui.views.IslandView
+         android:id="@+id/islandView"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+@@ -77,7 +77,7 @@
+         app:layout_constraintStart_toStartOf="@+id/viewFinder"
+         app:layout_constraintTop_toTopOf="@+id/viewFinder" />
+ 
+-    <org.lineageos.aperture.ui.views.CountDownView
++    <org.pixelos.aperture.ui.views.CountDownView
+         android:id="@+id/countDownView"
+         android:layout_width="0dp"
+         android:layout_height="0dp"
+@@ -87,7 +87,7 @@
+         app:layout_constraintStart_toStartOf="@+id/viewFinder"
+         app:layout_constraintTop_toTopOf="@+id/viewFinder" />
+ 
+-    <org.lineageos.aperture.ui.views.HorizontalSlider
++    <org.pixelos.aperture.ui.views.HorizontalSlider
+         android:id="@+id/zoomLevel"
+         android:layout_width="250dp"
+         android:layout_height="32dp"
+@@ -100,7 +100,7 @@
+         app:thumbTextSize="10dp"
+         app:trackColor="#7FCCCCCC" />
+ 
+-    <org.lineageos.aperture.ui.views.VerticalSlider
++    <org.pixelos.aperture.ui.views.VerticalSlider
+         android:id="@+id/exposureLevel"
+         android:layout_width="32dp"
+         android:layout_height="250dp"
+@@ -245,7 +245,7 @@
+             app:layout_constraintTop_toTopOf="parent"
+             app:tint="@android:color/white" />
+ 
+-        <org.lineageos.aperture.ui.views.LensSelectorLayout
++        <org.pixelos.aperture.ui.views.LensSelectorLayout
+             android:id="@+id/lensSelectorLayout"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+@@ -353,7 +353,7 @@
+             app:layout_constraintTop_toTopOf="parent" />
+     </androidx.constraintlayout.widget.ConstraintLayout>
+ 
+-    <org.lineageos.aperture.ui.views.CameraModeSelectorLayout
++    <org.pixelos.aperture.ui.views.CameraModeSelectorLayout
+         android:id="@+id/cameraModeSelectorLayout"
+         android:layout_width="0dp"
+         android:layout_height="wrap_content"
+diff --git a/app/src/main/res/layout/capture_preview_layout.xml b/app/src/main/res/layout/capture_preview_layout.xml
+index 4243b40..6ffd9f6 100644
+--- a/app/src/main/res/layout/capture_preview_layout.xml
++++ b/app/src/main/res/layout/capture_preview_layout.xml
+@@ -3,7 +3,7 @@
+      SPDX-FileCopyrightText: The LineageOS Project
+      SPDX-License-Identifier: Apache-2.0
+ -->
+-<org.lineageos.aperture.ui.views.CapturePreviewLayout xmlns:android="http://schemas.android.com/apk/res/android"
++<org.pixelos.aperture.ui.views.CapturePreviewLayout xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:app="http://schemas.android.com/apk/res-auto"
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
+@@ -77,4 +77,4 @@
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toTopOf="parent" />
+     </androidx.constraintlayout.widget.ConstraintLayout>
+-</org.lineageos.aperture.ui.views.CapturePreviewLayout>
++</org.pixelos.aperture.ui.views.CapturePreviewLayout>
+diff --git a/app/src/main/res/xml/root_preferences.xml b/app/src/main/res/xml/root_preferences.xml
+index e3f847b..1155b66 100644
+--- a/app/src/main/res/xml/root_preferences.xml
++++ b/app/src/main/res/xml/root_preferences.xml
+@@ -38,7 +38,7 @@
+             app:title="@string/leveler_title" />
+ 
+         <Preference
+-            app:fragment="org.lineageos.aperture.SettingsActivity$GesturesSettingsFragment"
++            app:fragment="org.pixelos.aperture.SettingsActivity$GesturesSettingsFragment"
+             app:iconSpaceReserved="false"
+             app:title="@string/gestures_title" />
+ 
+@@ -122,7 +122,7 @@
+         app:title="@string/advanced_header">
+ 
+         <Preference
+-            app:fragment="org.lineageos.aperture.SettingsActivity$ProcessingSettingsFragment"
++            app:fragment="org.pixelos.aperture.SettingsActivity$ProcessingSettingsFragment"
+             app:iconSpaceReserved="false"
+             app:title="@string/processing_title" />
+ 
+diff --git a/rro_overlays/ApertureFrameworksBaseOverlay/AndroidManifest.xml b/rro_overlays/ApertureFrameworksBaseOverlay/AndroidManifest.xml
+index 67325bc..1c36001 100644
+--- a/rro_overlays/ApertureFrameworksBaseOverlay/AndroidManifest.xml
++++ b/rro_overlays/ApertureFrameworksBaseOverlay/AndroidManifest.xml
+@@ -4,7 +4,7 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    package="org.lineageos.aperture.frameworksbaseoverlay"
++    package="org.pixelos.aperture.frameworksbaseoverlay"
+     android:versionCode="1"
+     android:versionName="1.0">
+ 
+diff --git a/rro_overlays/ApertureFrameworksBaseOverlay/res/values/config.xml b/rro_overlays/ApertureFrameworksBaseOverlay/res/values/config.xml
+index cd843da..81b46e2 100644
+--- a/rro_overlays/ApertureFrameworksBaseOverlay/res/values/config.xml
++++ b/rro_overlays/ApertureFrameworksBaseOverlay/res/values/config.xml
+@@ -5,5 +5,5 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- Default component for QR code scanner -->
+-    <string name="config_defaultQrCodeComponent" translatable="false">org.lineageos.aperture/.QrScannerActivity</string>
++    <string name="config_defaultQrCodeComponent" translatable="false">org.pixelos.aperture/.QrScannerActivity</string>
+ </resources>

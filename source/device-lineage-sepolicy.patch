@@ -1,0 +1,701 @@
+diff --git a/common/dynamic/hal_lineage_health.te b/common/dynamic/hal_lineage_health.te
+deleted file mode 100644
+index 2f6ba2a..0000000
+--- a/common/dynamic/hal_lineage_health.te
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# HwBinder IPC from client to server
+-binder_call(hal_lineage_health_client, hal_lineage_health_server)
+-
+-hal_attribute_service(hal_lineage_health, hal_lineage_health_service)
+diff --git a/common/dynamic/hal_lineage_livedisplay.te b/common/dynamic/hal_lineage_livedisplay.te
+deleted file mode 100644
+index 90a5ad5..0000000
+--- a/common/dynamic/hal_lineage_livedisplay.te
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# HwBinder IPC from client to server
+-binder_call(hal_lineage_livedisplay_client, hal_lineage_livedisplay_server)
+-
+-hal_attribute_service(hal_lineage_livedisplay, hal_lineage_livedisplay_service)
+diff --git a/common/dynamic/hal_lineage_powershare.te b/common/dynamic/hal_lineage_powershare.te
+deleted file mode 100644
+index 1128694..0000000
+--- a/common/dynamic/hal_lineage_powershare.te
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# HwBinder IPC from client to server
+-binder_call(hal_lineage_powershare_client, hal_lineage_powershare_server)
+-
+-hal_attribute_service(hal_lineage_powershare, hal_lineage_powershare_service)
+diff --git a/common/dynamic/hal_lineage_touch.te b/common/dynamic/hal_lineage_touch.te
+deleted file mode 100644
+index 1dd5ea9..0000000
+--- a/common/dynamic/hal_lineage_touch.te
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# HwBinder IPC from client to server
+-binder_call(hal_lineage_touch_client, hal_lineage_touch_server)
+-
+-hal_attribute_service(hal_lineage_touch, hal_lineage_touch_service)
+diff --git a/common/dynamic/hal_pixelos_health.te b/common/dynamic/hal_pixelos_health.te
+new file mode 100644
+index 0000000..8dc1911
+--- /dev/null
++++ b/common/dynamic/hal_pixelos_health.te
+@@ -0,0 +1,4 @@
++# HwBinder IPC from client to server
++binder_call(hal_pixelos_health_client, hal_pixelos_health_server)
++
++hal_attribute_service(hal_pixelos_health, hal_pixelos_health_service)
+diff --git a/common/dynamic/hal_pixelos_livedisplay.te b/common/dynamic/hal_pixelos_livedisplay.te
+new file mode 100644
+index 0000000..4b3a3e6
+--- /dev/null
++++ b/common/dynamic/hal_pixelos_livedisplay.te
+@@ -0,0 +1,4 @@
++# HwBinder IPC from client to server
++binder_call(hal_pixelos_livedisplay_client, hal_pixelos_livedisplay_server)
++
++hal_attribute_service(hal_pixelos_livedisplay, hal_pixelos_livedisplay_service)
+diff --git a/common/dynamic/hal_pixelos_powershare.te b/common/dynamic/hal_pixelos_powershare.te
+new file mode 100644
+index 0000000..7bea659
+--- /dev/null
++++ b/common/dynamic/hal_pixelos_powershare.te
+@@ -0,0 +1,4 @@
++# HwBinder IPC from client to server
++binder_call(hal_pixelos_powershare_client, hal_pixelos_powershare_server)
++
++hal_attribute_service(hal_pixelos_powershare, hal_pixelos_powershare_service)
+diff --git a/common/dynamic/hal_pixelos_touch.te b/common/dynamic/hal_pixelos_touch.te
+new file mode 100644
+index 0000000..d03af94
+--- /dev/null
++++ b/common/dynamic/hal_pixelos_touch.te
+@@ -0,0 +1,4 @@
++# HwBinder IPC from client to server
++binder_call(hal_pixelos_touch_client, hal_pixelos_touch_server)
++
++hal_attribute_service(hal_pixelos_touch, hal_pixelos_touch_service)
+diff --git a/common/dynamic/service.te b/common/dynamic/service.te
+index c45bc0d..9f2a1ef 100644
+--- a/common/dynamic/service.te
++++ b/common/dynamic/service.te
+@@ -1,4 +1,4 @@
+-type hal_lineage_health_service, hal_service_type, service_manager_type;
+-type hal_lineage_livedisplay_service, hal_service_type, service_manager_type;
+-type hal_lineage_powershare_service, hal_service_type, service_manager_type;
+-type hal_lineage_touch_service, hal_service_type, service_manager_type;
++type hal_pixelos_health_service, hal_service_type, service_manager_type;
++type hal_pixelos_livedisplay_service, hal_service_type, service_manager_type;
++type hal_pixelos_powershare_service, hal_service_type, service_manager_type;
++type hal_pixelos_touch_service, hal_service_type, service_manager_type;
+diff --git a/common/dynamic/service_contexts b/common/dynamic/service_contexts
+index bdc2533..8f04f70 100644
+--- a/common/dynamic/service_contexts
++++ b/common/dynamic/service_contexts
+@@ -1,19 +1,19 @@
+-vendor.lineage.health.IChargingControl/default                 u:object_r:hal_lineage_health_service:s0
+-vendor.lineage.health.IFastCharge/default                      u:object_r:hal_lineage_health_service:s0
+-vendor.lineage.livedisplay.IAdaptiveBacklight/default          u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.livedisplay.IAntiFlicker/default                u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.livedisplay.IAutoContrast/default               u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.livedisplay.IColorBalance/default               u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.livedisplay.IColorEnhancement/default           u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.livedisplay.IDisplayColorCalibration/default    u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.livedisplay.IDisplayModes/default               u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.livedisplay.IPictureAdjustment/default          u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.livedisplay.IReadingEnhancement/default         u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.livedisplay.ISunlightEnhancement/default        u:object_r:hal_lineage_livedisplay_service:s0
+-vendor.lineage.powershare.IPowerShare/default                  u:object_r:hal_lineage_powershare_service:s0
+-vendor.lineage.touch.IGloveMode/default                        u:object_r:hal_lineage_touch_service:s0
+-vendor.lineage.touch.IHighTouchPollingRate/default             u:object_r:hal_lineage_touch_service:s0
+-vendor.lineage.touch.IKeyDisabler/default                      u:object_r:hal_lineage_touch_service:s0
+-vendor.lineage.touch.IKeySwapper/default                       u:object_r:hal_lineage_touch_service:s0
+-vendor.lineage.touch.IStylusMode/default                       u:object_r:hal_lineage_touch_service:s0
+-vendor.lineage.touch.ITouchscreenGesture/default               u:object_r:hal_lineage_touch_service:s0
++vendor.pixelos.health.IChargingControl/default                 u:object_r:hal_pixelos_health_service:s0
++vendor.pixelos.health.IFastCharge/default                      u:object_r:hal_pixelos_health_service:s0
++vendor.pixelos.livedisplay.IAdaptiveBacklight/default          u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.livedisplay.IAntiFlicker/default                u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.livedisplay.IAutoContrast/default               u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.livedisplay.IColorBalance/default               u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.livedisplay.IColorEnhancement/default           u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.livedisplay.IDisplayColorCalibration/default    u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.livedisplay.IDisplayModes/default               u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.livedisplay.IPictureAdjustment/default          u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.livedisplay.IReadingEnhancement/default         u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.livedisplay.ISunlightEnhancement/default        u:object_r:hal_pixelos_livedisplay_service:s0
++vendor.pixelos.powershare.IPowerShare/default                  u:object_r:hal_pixelos_powershare_service:s0
++vendor.pixelos.touch.IGloveMode/default                        u:object_r:hal_pixelos_touch_service:s0
++vendor.pixelos.touch.IHighTouchPollingRate/default             u:object_r:hal_pixelos_touch_service:s0
++vendor.pixelos.touch.IKeyDisabler/default                      u:object_r:hal_pixelos_touch_service:s0
++vendor.pixelos.touch.IKeySwapper/default                       u:object_r:hal_pixelos_touch_service:s0
++vendor.pixelos.touch.IStylusMode/default                       u:object_r:hal_pixelos_touch_service:s0
++vendor.pixelos.touch.ITouchscreenGesture/default               u:object_r:hal_pixelos_touch_service:s0
+diff --git a/common/private/adbd.te b/common/private/adbd.te
+index e5ef587..d24584f 100644
+--- a/common/private/adbd.te
++++ b/common/private/adbd.te
+@@ -1,2 +1,4 @@
+-allow adbd adbroot:binder call;
+-allow adbd adbroot_service:service_manager find;
++userdebug_or_eng(`
++    allow adbd adbroot:binder call;
++    allow adbd adbroot_service:service_manager find;
++')
+diff --git a/common/private/adbroot.te b/common/private/adbroot.te
+index 828ce90..82cd568 100644
+--- a/common/private/adbroot.te
++++ b/common/private/adbroot.te
+@@ -1,17 +1,19 @@
+ type adbroot, domain, coredomain;
+ type adbroot_exec, exec_type, file_type, system_file_type;
+ 
+-init_daemon_domain(adbroot)
++userdebug_or_eng(`
++    init_daemon_domain(adbroot)
+ 
+-binder_use(adbroot)
+-binder_service(adbroot)
+-add_service(adbroot, adbroot_service)
++    binder_use(adbroot)
++    binder_service(adbroot)
++    add_service(adbroot, adbroot_service)
+ 
+-allow adbroot package_native_service:service_manager find;
+-binder_call(adbroot, system_server)
++    allow adbroot package_native_service:service_manager find;
++    binder_call(adbroot, system_server)
+ 
+-allow adbroot adbroot_data_file:dir rw_dir_perms;
+-allow adbroot adbroot_data_file:file create_file_perms;
++    allow adbroot adbroot_data_file:dir rw_dir_perms;
++    allow adbroot adbroot_data_file:file create_file_perms;
+ 
+-set_prop(adbroot, shell_prop)
+-set_prop(adbroot, ctl_adbd_prop)
++    set_prop(adbroot, shell_prop)
++    set_prop(adbroot, ctl_adbd_prop)
++')
+diff --git a/common/private/file_contexts b/common/private/file_contexts
+index d4c34e9..574c000 100644
+--- a/common/private/file_contexts
++++ b/common/private/file_contexts
+@@ -4,9 +4,6 @@
+ /system/bin/mkfs\.f2fs                  u:object_r:mkfs_exec:s0
+ /system/bin/mkfs\.ntfs                  u:object_r:mkfs_exec:s0
+ 
+-# OTA packages
+-/data/lineageos_updates(/.*)?           u:object_r:ota_package_file:s0
+-
+ # Postinstall
+ /system/bin/backuptool_ab\.functions              u:object_r:postinstall_exec:s0
+ /system/bin/backuptool_ab\.sh                     u:object_r:postinstall_exec:s0
+diff --git a/common/private/platform_app.te b/common/private/platform_app.te
+index 86e4708..bdcb625 100644
+--- a/common/private/platform_app.te
++++ b/common/private/platform_app.te
+@@ -2,7 +2,7 @@
+ allow platform_app nfc_service:service_manager find;
+ 
+ # Allow LiveDisplay HAL service to be found
+-hal_client_domain(platform_app, hal_lineage_livedisplay)
++hal_client_domain(platform_app, hal_pixelos_livedisplay)
+ 
+ # Allow PowerShare HAL service to be found
+-hal_client_domain(platform_app, hal_lineage_powershare)
++hal_client_domain(platform_app, hal_pixelos_powershare)
+diff --git a/common/private/property_contexts b/common/private/property_contexts
+index 5bb6dd7..71b9831 100644
+--- a/common/private/property_contexts
++++ b/common/private/property_contexts
+@@ -10,16 +10,6 @@ persist.vendor.camera.privapp.list     u:object_r:camera2_extensions_prop:s0
+ vendor.camera.aux.packageexcludelist   u:object_r:camera2_extensions_prop:s0
+ vendor.camera.aux.packagelist          u:object_r:camera2_extensions_prop:s0
+ 
+-# Custom legal URL
+-ro.lineagelegal.url                    u:object_r:legal_url_prop:s0
+-
+-# Custom version
+-ro.lineage.version                     u:object_r:custom_version_prop:s0
+-ro.lineage.display.version             u:object_r:custom_version_prop:s0
+-ro.lineage.build.version               u:object_r:custom_version_prop:s0
+-ro.lineage.releasetype                 u:object_r:custom_version_prop:s0
+-ro.lineage.device                      u:object_r:custom_version_prop:s0
+-
+ # Display
+ ro.bootanim.set_orientation_logical_0  u:object_r:surfaceflinger_prop:s0 exact enum ORIENTATION_0 ORIENTATION_90 ORIENTATION_180 ORIENTATION_270
+ 
+diff --git a/common/private/seapp_contexts b/common/private/seapp_contexts
+index b97c8ec..e1619c4 100644
+--- a/common/private/seapp_contexts
++++ b/common/private/seapp_contexts
+@@ -1,6 +1,3 @@
+ # AndroidMediaShell (mediashell_app) access to Widevine
+ user=_app isPrivApp=true seinfo=mediashell domain=mediashell_app name=com.google.android.apps.mediashell type=privapp_data_file levelFrom=all
+ user=_app isPrivApp=true seinfo=mediashell domain=mediashell_app name=com.google.android.apps.mediashell:* type=privapp_data_file levelFrom=all
+-
+-# Updater
+-user=_app isPrivApp=true seinfo=platform name=org.lineageos.updater domain=updater_app type=app_data_file levelFrom=user
+diff --git a/common/private/service.te b/common/private/service.te
+index c570430..e89c515 100644
+--- a/common/private/service.te
++++ b/common/private/service.te
+@@ -1,8 +1,8 @@
+ type adbroot_service,                   service_manager_type;
+-type lineage_hardware_service, system_api_service, system_server_service, service_manager_type;
+-type lineage_health_interface_service, system_api_service, system_server_service, service_manager_type;
+-type lineage_globalactions_service, system_api_service, system_server_service, service_manager_type;
+-type lineage_livedisplay_service, system_api_service, system_server_service, service_manager_type;
+-type lineage_profile_service, system_api_service, system_server_service, service_manager_type;
+-type lineage_sensitive_phone_numbers_service, system_api_service, system_server_service, service_manager_type;
+-type lineage_trust_service, system_api_service, system_server_service, service_manager_type;
++type pixelos_hardware_service, system_api_service, system_server_service, service_manager_type;
++type pixelos_health_interface_service, system_api_service, system_server_service, service_manager_type;
++type pixelos_globalactions_service, system_api_service, system_server_service, service_manager_type;
++type pixelos_livedisplay_service, system_api_service, system_server_service, service_manager_type;
++type pixelos_profile_service, system_api_service, system_server_service, service_manager_type;
++type pixelos_sensitive_phone_numbers_service, system_api_service, system_server_service, service_manager_type;
++type pixelos_trust_service, system_api_service, system_server_service, service_manager_type;
+diff --git a/common/private/service_contexts b/common/private/service_contexts
+index eee1784..cc5b451 100644
+--- a/common/private/service_contexts
++++ b/common/private/service_contexts
+@@ -1,9 +1,9 @@
+-lineageglobalactions                      u:object_r:lineage_globalactions_service:s0
+-lineagehardware                           u:object_r:lineage_hardware_service:s0
+-lineagehealth                             u:object_r:lineage_health_interface_service:s0
+-lineagelivedisplay                        u:object_r:lineage_livedisplay_service:s0
+-lineagesensitivephone                     u:object_r:lineage_sensitive_phone_numbers_service:s0
+-lineagetrust                              u:object_r:lineage_trust_service:s0
+-profile                                   u:object_r:lineage_profile_service:s0
++pixelosglobalactions                      u:object_r:pixelos_globalactions_service:s0
++pixeloshardware                           u:object_r:pixelos_hardware_service:s0
++pixeloshealth                             u:object_r:pixelos_health_interface_service:s0
++pixeloslivedisplay                        u:object_r:pixelos_livedisplay_service:s0
++pixelossensitivephone                     u:object_r:pixelos_sensitive_phone_numbers_service:s0
++pixelostrust                              u:object_r:pixelos_trust_service:s0
++profile                                   u:object_r:pixelos_profile_service:s0
+ 
+ adbroot_service                           u:object_r:adbroot_service:s0
+diff --git a/common/private/system_app.te b/common/private/system_app.te
+index f62d6f3..e627067 100644
+--- a/common/private/system_app.te
++++ b/common/private/system_app.te
+@@ -8,8 +8,8 @@ get_prop(system_app, custom_version_prop)
+ get_prop(system_app, vendor_security_patch_level_prop)
+ 
+ # Allow access to the HALs
+-hal_client_domain(system_app, hal_lineage_livedisplay)
+-hal_client_domain(system_app, hal_lineage_touch)
++hal_client_domain(system_app, hal_pixelos_livedisplay)
++hal_client_domain(system_app, hal_pixelos_touch)
+ 
+ # Allow SetupWizard to set recovery update prop
+ set_prop(system_app, recovery_update_prop)
+diff --git a/common/private/system_server.te b/common/private/system_server.te
+index d2fbdf5..9ac47ad 100644
+--- a/common/private/system_server.te
++++ b/common/private/system_server.te
+@@ -1,12 +1,14 @@
+ allow system_server storage_stub_file:dir getattr;
+ 
+-allow system_server adbroot_service:service_manager find;
++userdebug_or_eng(`
++    allow system_server adbroot_service:service_manager find;
++')
+ 
+ # Use HALs
+-hal_client_domain(system_server, hal_lineage_health)
+-hal_client_domain(system_server, hal_lineage_livedisplay)
+-hal_client_domain(system_server, hal_lineage_touch)
+-hal_client_domain(system_server, hal_lineage_powershare)
++hal_client_domain(system_server, hal_pixelos_health)
++hal_client_domain(system_server, hal_pixelos_livedisplay)
++hal_client_domain(system_server, hal_pixelos_touch)
++hal_client_domain(system_server, hal_pixelos_powershare)
+ 
+ # Let system server find camera properties
+ get_prop(system_server, camera2_extensions_prop)
+diff --git a/common/private/untrusted_app.te b/common/private/untrusted_app.te
+index 77959f6..5d3a8f9 100644
+--- a/common/private/untrusted_app.te
++++ b/common/private/untrusted_app.te
+@@ -1 +1 @@
+-allow untrusted_app_all lineage_profile_service:service_manager find;
++allow untrusted_app_all pixelos_profile_service:service_manager find;
+diff --git a/common/public/attributes b/common/public/attributes
+index bff79d0..c3be6ea 100644
+--- a/common/public/attributes
++++ b/common/public/attributes
+@@ -1,6 +1,6 @@
+ # HALs
+-hal_attribute_lineage(lineage_health)
+-hal_attribute_lineage(lineage_livedisplay)
+-hal_attribute_lineage(lineage_touch)
+-hal_attribute_lineage(lineage_trust)
+-hal_attribute_lineage(lineage_powershare)
++hal_attribute_lineage(pixelos_health)
++hal_attribute_lineage(pixelos_livedisplay)
++hal_attribute_lineage(pixelos_touch)
++hal_attribute_lineage(pixelos_trust)
++hal_attribute_lineage(pixelos_powershare)
+diff --git a/common/vendor/file_contexts b/common/vendor/file_contexts
+index 96c1150..e66923d 100644
+--- a/common/vendor/file_contexts
++++ b/common/vendor/file_contexts
+@@ -1,29 +1,29 @@
+ # Camera HAL
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider-service(_32)?\.lineage u:object_r:hal_camera_default_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider-service(_32)?\.pixelos u:object_r:hal_camera_default_exec:s0
+ 
+ # Fingerprint HAL
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.0-service u:object_r:hal_fingerprint_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.lineage u:object_r:hal_fingerprint_default_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.pixelos u:object_r:hal_fingerprint_default_exec:s0
+ 
+ # Health HAL
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.health-service\.batteryless u:object_r:hal_health_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor\.lineage\.health-service\.default u:object_r:hal_lineage_health_default_exec:s0
++/(vendor|system/vendor)/bin/hw/vendor\.pixelos\.health-service\.default u:object_r:hal_pixelos_health_default_exec:s0
+ 
+ # IR HAL
+ /dev/lirc0                                                            u:object_r:lirc_device:s0
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.ir-service\.lineage u:object_r:hal_ir_default_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.ir-service\.pixelos u:object_r:hal_ir_default_exec:s0
+ 
+ # Light HAL
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.lineage u:object_r:hal_light_default_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.pixelos u:object_r:hal_light_default_exec:s0
+ 
+ # LiveDisplay HAL
+-/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay-service.sysfs u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
++/(vendor|system/vendor)/bin/hw/vendor\.pixelos\.livedisplay-service.sysfs u:object_r:hal_pixelos_livedisplay_sysfs_exec:s0
+ 
+ # Power HAL
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.lineage-libperfmgr u:object_r:hal_power_default_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.pixelos-libperfmgr u:object_r:hal_power_default_exec:s0
+ 
+ # PowerShare HAL
+-/(vendor|system/vendor)/bin/hw/vendor\.lineage\.powershare-service\.default u:object_r:hal_lineage_powershare_default_exec:s0
++/(vendor|system/vendor)/bin/hw/vendor\.pixelos\.powershare-service\.default u:object_r:hal_pixelos_powershare_default_exec:s0
+ 
+ # Radio HAL
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.radio@1\.4-service\.legacy u:object_r:hal_radio_default_exec:s0
+@@ -38,5 +38,5 @@
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.usb@1\.3-service\.dual_role_usb u:object_r:hal_usb_default_exec:s0
+ 
+ # Vibrator HAL
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator@1\.0-service\.lineage u:object_r:hal_vibrator_default_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator@1\.0-service\.pixelos u:object_r:hal_vibrator_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator-service\.legacy       u:object_r:hal_vibrator_default_exec:s0
+diff --git a/common/vendor/hal_lineage_health_default.te b/common/vendor/hal_lineage_health_default.te
+deleted file mode 100644
+index d3b7c16..0000000
+--- a/common/vendor/hal_lineage_health_default.te
++++ /dev/null
+@@ -1,7 +0,0 @@
+-type hal_lineage_health_default, domain;
+-hal_server_domain(hal_lineage_health_default, hal_lineage_health)
+-
+-type hal_lineage_health_default_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_health_default)
+-
+-binder_call(hal_lineage_health_default, servicemanager)
+diff --git a/common/vendor/hal_lineage_livedisplay_sysfs.te b/common/vendor/hal_lineage_livedisplay_sysfs.te
+deleted file mode 100644
+index 98ef45e..0000000
+--- a/common/vendor/hal_lineage_livedisplay_sysfs.te
++++ /dev/null
+@@ -1,10 +0,0 @@
+-type hal_lineage_livedisplay_sysfs, domain;
+-hal_server_domain(hal_lineage_livedisplay_sysfs, hal_lineage_livedisplay)
+-
+-type hal_lineage_livedisplay_sysfs_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_livedisplay_sysfs)
+-
+-binder_call(hal_lineage_livedisplay_sysfs, servicemanager)
+-
+-# Grant access over LiveDisplay tuneables
+-allow hal_lineage_livedisplay_sysfs sysfs_livedisplay_tuneable:file rw_file_perms;
+diff --git a/common/vendor/hal_lineage_powershare_default.te b/common/vendor/hal_lineage_powershare_default.te
+deleted file mode 100644
+index bcf0d5f..0000000
+--- a/common/vendor/hal_lineage_powershare_default.te
++++ /dev/null
+@@ -1,7 +0,0 @@
+-type hal_lineage_powershare_default, domain;
+-hal_server_domain(hal_lineage_powershare_default, hal_lineage_powershare)
+-
+-type hal_lineage_powershare_default_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_powershare_default)
+-
+-binder_call(hal_lineage_powershare_default, servicemanager)
+diff --git a/common/vendor/hal_lineage_touch_default.te b/common/vendor/hal_lineage_touch_default.te
+deleted file mode 100644
+index c5d9a89..0000000
+--- a/common/vendor/hal_lineage_touch_default.te
++++ /dev/null
+@@ -1,7 +0,0 @@
+-type hal_lineage_touch_default, domain;
+-hal_server_domain(hal_lineage_touch_default, hal_lineage_touch)
+-
+-type hal_lineage_touch_default_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_touch_default)
+-
+-binder_call(hal_lineage_touch_default, servicemanager)
+diff --git a/common/vendor/hal_pixelos_health_default.te b/common/vendor/hal_pixelos_health_default.te
+new file mode 100644
+index 0000000..2ecd5de
+--- /dev/null
++++ b/common/vendor/hal_pixelos_health_default.te
+@@ -0,0 +1,7 @@
++type hal_pixelos_health_default, domain;
++hal_server_domain(hal_pixelos_health_default, hal_pixelos_health)
++
++type hal_pixelos_health_default_exec, exec_type, vendor_file_type, file_type;
++init_daemon_domain(hal_pixelos_health_default)
++
++binder_call(hal_pixelos_health_default, servicemanager)
+diff --git a/common/vendor/hal_pixelos_livedisplay_sysfs.te b/common/vendor/hal_pixelos_livedisplay_sysfs.te
+new file mode 100644
+index 0000000..a665c16
+--- /dev/null
++++ b/common/vendor/hal_pixelos_livedisplay_sysfs.te
+@@ -0,0 +1,10 @@
++type hal_pixelos_livedisplay_sysfs, domain;
++hal_server_domain(hal_pixelos_livedisplay_sysfs, hal_pixelos_livedisplay)
++
++type hal_pixelos_livedisplay_sysfs_exec, exec_type, vendor_file_type, file_type;
++init_daemon_domain(hal_pixelos_livedisplay_sysfs)
++
++binder_call(hal_pixelos_livedisplay_sysfs, servicemanager)
++
++# Grant access over LiveDisplay tuneables
++allow hal_pixelos_livedisplay_sysfs sysfs_livedisplay_tuneable:file rw_file_perms;
+diff --git a/common/vendor/hal_pixelos_powershare_default.te b/common/vendor/hal_pixelos_powershare_default.te
+new file mode 100644
+index 0000000..6c93e33
+--- /dev/null
++++ b/common/vendor/hal_pixelos_powershare_default.te
+@@ -0,0 +1,7 @@
++type hal_pixelos_powershare_default, domain;
++hal_server_domain(hal_pixelos_powershare_default, hal_pixelos_powershare)
++
++type hal_pixelos_powershare_default_exec, exec_type, vendor_file_type, file_type;
++init_daemon_domain(hal_pixelos_powershare_default)
++
++binder_call(hal_pixelos_powershare_default, servicemanager)
+diff --git a/common/vendor/hal_pixelos_touch_default.te b/common/vendor/hal_pixelos_touch_default.te
+new file mode 100644
+index 0000000..7901c8a
+--- /dev/null
++++ b/common/vendor/hal_pixelos_touch_default.te
+@@ -0,0 +1,7 @@
++type hal_pixelos_touch_default, domain;
++hal_server_domain(hal_pixelos_touch_default, hal_pixelos_touch)
++
++type hal_pixelos_touch_default_exec, exec_type, vendor_file_type, file_type;
++init_daemon_domain(hal_pixelos_touch_default)
++
++binder_call(hal_pixelos_touch_default, servicemanager)
+diff --git a/common/vendor/hal_radio_config_default.te b/common/vendor/hal_radio_config_default.te
+index dc9f8f9..e69de29 100644
+--- a/common/vendor/hal_radio_config_default.te
++++ b/common/vendor/hal_radio_config_default.te
+@@ -1 +0,0 @@
+-allow hal_radio_config_default hal_lineage_backend_radio_config_hwservice:hwservice_manager find;
+diff --git a/common/vendor/hal_radio_default.te b/common/vendor/hal_radio_default.te
+index e2320be..e69de29 100644
+--- a/common/vendor/hal_radio_default.te
++++ b/common/vendor/hal_radio_default.te
+@@ -1 +0,0 @@
+-allow hal_radio_default hal_lineage_backend_radio_hwservice:hwservice_manager find;
+diff --git a/common/vendor/hwservice.te b/common/vendor/hwservice.te
+index 9d4693b..8b13789 100644
+--- a/common/vendor/hwservice.te
++++ b/common/vendor/hwservice.te
+@@ -1,3 +1 @@
+-type hal_lineage_backend_radio_hwservice, hwservice_manager_type;
+ 
+-type hal_lineage_backend_radio_config_hwservice, hwservice_manager_type;
+diff --git a/common/vendor/hwservice_contexts b/common/vendor/hwservice_contexts
+index c0d4bf6..e69de29 100644
+--- a/common/vendor/hwservice_contexts
++++ b/common/vendor/hwservice_contexts
+@@ -1,3 +0,0 @@
+-# The following hwservices are supposed to be registered by blobs through hexedit; Keep string length the same.
+-lineage.hardware.radio::IRadio                                          u:object_r:hal_lineage_backend_radio_hwservice:s0
+-lineage.hardware.radio.config::IRadioConfig                             u:object_r:hal_lineage_backend_radio_config_hwservice:s0
+diff --git a/common/vendor/rild.te b/common/vendor/rild.te
+index cc177f2..e69de29 100644
+--- a/common/vendor/rild.te
++++ b/common/vendor/rild.te
+@@ -1,2 +0,0 @@
+-add_hwservice(rild, hal_lineage_backend_radio_hwservice)
+-add_hwservice(rild, hal_lineage_backend_radio_config_hwservice)
+diff --git a/exynos/vendor/file_contexts b/exynos/vendor/file_contexts
+index 4eb46f7..ac6c924 100644
+--- a/exynos/vendor/file_contexts
++++ b/exynos/vendor/file_contexts
+@@ -1,2 +1,2 @@
+ # LiveDisplay HAL
+-/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay-service\.samsung-exynos    u:object_r:hal_lineage_livedisplay_exynos_exec:s0
++/(vendor|system/vendor)/bin/hw/vendor\.pixelos\.livedisplay-service\.samsung-exynos    u:object_r:hal_pixelos_livedisplay_exynos_exec:s0
+diff --git a/exynos/vendor/hal_lineage_livedisplay_exynos.te b/exynos/vendor/hal_lineage_livedisplay_exynos.te
+deleted file mode 100644
+index 6ec0c30..0000000
+--- a/exynos/vendor/hal_lineage_livedisplay_exynos.te
++++ /dev/null
+@@ -1,14 +0,0 @@
+-type hal_lineage_livedisplay_exynos, domain;
+-hal_server_domain(hal_lineage_livedisplay_exynos, hal_lineage_livedisplay)
+-
+-type hal_lineage_livedisplay_exynos_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_livedisplay_exynos)
+-
+-binder_call(hal_lineage_livedisplay_exynos, servicemanager)
+-
+-# Allow LiveDisplay HAL's default implementation to use vendor-binder service
+-vndbinder_use(hal_lineage_livedisplay_exynos)
+-
+-# Allow LiveDisplay to store files under /data/vendor/display and access them
+-allow hal_lineage_livedisplay_exynos display_vendor_data_file:dir rw_dir_perms;
+-allow hal_lineage_livedisplay_exynos display_vendor_data_file:file create_file_perms;
+diff --git a/exynos/vendor/hal_pixelos_livedisplay_exynos.te b/exynos/vendor/hal_pixelos_livedisplay_exynos.te
+new file mode 100644
+index 0000000..6b10f2f
+--- /dev/null
++++ b/exynos/vendor/hal_pixelos_livedisplay_exynos.te
+@@ -0,0 +1,14 @@
++type hal_pixelos_livedisplay_exynos, domain;
++hal_server_domain(hal_pixelos_livedisplay_exynos, hal_pixelos_livedisplay)
++
++type hal_pixelos_livedisplay_exynos_exec, exec_type, vendor_file_type, file_type;
++init_daemon_domain(hal_pixelos_livedisplay_exynos)
++
++binder_call(hal_pixelos_livedisplay_exynos, servicemanager)
++
++# Allow LiveDisplay HAL's default implementation to use vendor-binder service
++vndbinder_use(hal_pixelos_livedisplay_exynos)
++
++# Allow LiveDisplay to store files under /data/vendor/display and access them
++allow hal_pixelos_livedisplay_exynos display_vendor_data_file:dir rw_dir_perms;
++allow hal_pixelos_livedisplay_exynos display_vendor_data_file:file create_file_perms;
+diff --git a/qcom/dynamic/hal_lineage_livedisplay_qti.te b/qcom/dynamic/hal_lineage_livedisplay_qti.te
+deleted file mode 100644
+index 76c79ba..0000000
+--- a/qcom/dynamic/hal_lineage_livedisplay_qti.te
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# Do not use add_service() as hal_graphics_composer_default may be the provider as well
+-allow hal_lineage_livedisplay_qti qdisplay_service:service_manager find;
+-
+-binder_call(hal_lineage_livedisplay_qti, hal_graphics_composer_default)
+-
+-# Allow LiveDisplay to access vendor display property
+-get_prop(hal_lineage_livedisplay_qti, vendor_display_prop)
+diff --git a/qcom/dynamic/hal_lineage_livedisplay_sysfs.te b/qcom/dynamic/hal_lineage_livedisplay_sysfs.te
+deleted file mode 100644
+index f3995d2..0000000
+--- a/qcom/dynamic/hal_lineage_livedisplay_sysfs.te
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Allow LiveDisplay to access vendor display property
+-get_prop(hal_lineage_livedisplay_sysfs, vendor_display_prop)
+-
+-# Allow LiveDisplay to read files in sysfs_graphics
+-r_dir_file(hal_lineage_livedisplay_sysfs, sysfs_graphics)
+diff --git a/qcom/dynamic/hal_pixelos_livedisplay_qti.te b/qcom/dynamic/hal_pixelos_livedisplay_qti.te
+new file mode 100644
+index 0000000..d7e0257
+--- /dev/null
++++ b/qcom/dynamic/hal_pixelos_livedisplay_qti.te
+@@ -0,0 +1,7 @@
++# Do not use add_service() as hal_graphics_composer_default may be the provider as well
++allow hal_pixelos_livedisplay_qti qdisplay_service:service_manager find;
++
++binder_call(hal_pixelos_livedisplay_qti, hal_graphics_composer_default)
++
++# Allow LiveDisplay to access vendor display property
++get_prop(hal_pixelos_livedisplay_qti, vendor_display_prop)
+diff --git a/qcom/dynamic/hal_pixelos_livedisplay_sysfs.te b/qcom/dynamic/hal_pixelos_livedisplay_sysfs.te
+new file mode 100644
+index 0000000..8ce9907
+--- /dev/null
++++ b/qcom/dynamic/hal_pixelos_livedisplay_sysfs.te
+@@ -0,0 +1,5 @@
++# Allow LiveDisplay to access vendor display property
++get_prop(hal_pixelos_livedisplay_sysfs, vendor_display_prop)
++
++# Allow LiveDisplay to read files in sysfs_graphics
++r_dir_file(hal_pixelos_livedisplay_sysfs, sysfs_graphics)
+diff --git a/qcom/vendor/file_contexts b/qcom/vendor/file_contexts
+index d7d5ffe..fb68f62 100644
+--- a/qcom/vendor/file_contexts
++++ b/qcom/vendor/file_contexts
+@@ -1,5 +1,5 @@
+ # LiveDisplay HAL
+-/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay-service\.sdm          u:object_r:hal_lineage_livedisplay_qti_exec:s0
++/(vendor|system/vendor)/bin/hw/vendor\.pixelos\.livedisplay-service\.sdm          u:object_r:hal_pixelos_livedisplay_qti_exec:s0
+ 
+ # Power
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.power-service-qti               u:object_r:hal_power_default_exec:s0
+diff --git a/qcom/vendor/hal_lineage_health_default.te b/qcom/vendor/hal_lineage_health_default.te
+deleted file mode 100644
+index 26de236..0000000
+--- a/qcom/vendor/hal_lineage_health_default.te
++++ /dev/null
+@@ -1,2 +0,0 @@
+-rw_dir_file(hal_lineage_health_default, sysfs_battery_supply)
+-rw_dir_file(hal_lineage_health_default, sysfs_usb_supply)
+diff --git a/qcom/vendor/hal_lineage_livedisplay_qti.te b/qcom/vendor/hal_lineage_livedisplay_qti.te
+deleted file mode 100644
+index 4950726..0000000
+--- a/qcom/vendor/hal_lineage_livedisplay_qti.te
++++ /dev/null
+@@ -1,14 +0,0 @@
+-type hal_lineage_livedisplay_qti, domain;
+-hal_server_domain(hal_lineage_livedisplay_qti, hal_lineage_livedisplay)
+-
+-type hal_lineage_livedisplay_qti_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_livedisplay_qti)
+-
+-binder_call(hal_lineage_livedisplay_qti, servicemanager)
+-
+-# Allow LiveDisplay HAL's default implementation to use vendor-binder service
+-vndbinder_use(hal_lineage_livedisplay_qti)
+-
+-# Allow LiveDisplay to store files under /data/vendor/display and access them
+-allow hal_lineage_livedisplay_qti display_vendor_data_file:dir rw_dir_perms;
+-allow hal_lineage_livedisplay_qti display_vendor_data_file:file create_file_perms;
+diff --git a/qcom/vendor/hal_pixelos_health_default.te b/qcom/vendor/hal_pixelos_health_default.te
+new file mode 100644
+index 0000000..ea51521
+--- /dev/null
++++ b/qcom/vendor/hal_pixelos_health_default.te
+@@ -0,0 +1,2 @@
++rw_dir_file(hal_pixelos_health_default, sysfs_battery_supply)
++rw_dir_file(hal_pixelos_health_default, sysfs_usb_supply)
+diff --git a/qcom/vendor/hal_pixelos_livedisplay_qti.te b/qcom/vendor/hal_pixelos_livedisplay_qti.te
+new file mode 100644
+index 0000000..762cbb9
+--- /dev/null
++++ b/qcom/vendor/hal_pixelos_livedisplay_qti.te
+@@ -0,0 +1,14 @@
++type hal_pixelos_livedisplay_qti, domain;
++hal_server_domain(hal_pixelos_livedisplay_qti, hal_pixelos_livedisplay)
++
++type hal_pixelos_livedisplay_qti_exec, exec_type, vendor_file_type, file_type;
++init_daemon_domain(hal_pixelos_livedisplay_qti)
++
++binder_call(hal_pixelos_livedisplay_qti, servicemanager)
++
++# Allow LiveDisplay HAL's default implementation to use vendor-binder service
++vndbinder_use(hal_pixelos_livedisplay_qti)
++
++# Allow LiveDisplay to store files under /data/vendor/display and access them
++allow hal_pixelos_livedisplay_qti display_vendor_data_file:dir rw_dir_perms;
++allow hal_pixelos_livedisplay_qti display_vendor_data_file:file create_file_perms;

@@ -1,0 +1,13 @@
+diff --git a/Android.bp b/Android.bp
+index 4030139..7991d0d 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -23,7 +23,7 @@ android_app {
+         "androidx.compose.material3_material3",
+         "androidx.compose.runtime_runtime",
+         "androidx.preference_preference",
+-        "org.lineageos.settings.resources",
++        "org.pixelos.settings.resources",
+     ],
+ 
+     required: ["preinstalled-packages-platform-dolby.xml"],

@@ -1,0 +1,53 @@
+diff --git a/src/com/android/touch/gestures/TouchscreenGestureSettings.java b/src/com/android/touch/gestures/TouchscreenGestureSettings.java
+index 40bc110..05e803b 100644
+--- a/src/com/android/touch/gestures/TouchscreenGestureSettings.java
++++ b/src/com/android/touch/gestures/TouchscreenGestureSettings.java
+@@ -33,8 +33,8 @@ import androidx.preference.Preference;
+ import androidx.preference.PreferenceFragment;
+ import androidx.preference.PreferenceManager;
+ 
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
+-import com.android.internal.lineage.hardware.TouchscreenGesture;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
++import com.android.internal.pixelos.hardware.TouchscreenGesture;
+ 
+ import com.android.touch.gestures.R;
+ import com.android.touch.gestures.utils.ResourceUtils;
+@@ -98,7 +98,7 @@ public class TouchscreenGestureSettings extends CollapsingToolbarBaseActivity
+         }
+ 
+         private void initTouchscreenGestures() {
+-            final LineageHardwareManager manager = LineageHardwareManager.getInstance(getContext());
++            final PixelOSHardwareManager manager = PixelOSHardwareManager.getInstance(getContext());
+             mTouchscreenGestures = manager.getTouchscreenGestures();
+             final int[] actions = getDefaultGestureActions(getContext(), mTouchscreenGestures);
+             for (final TouchscreenGesture gesture : mTouchscreenGestures) {
+@@ -132,7 +132,7 @@ public class TouchscreenGestureSettings extends CollapsingToolbarBaseActivity
+             @Override
+             public boolean callChangeListener(final Object newValue) {
+                 final int action = Integer.parseInt(String.valueOf(newValue));
+-                final LineageHardwareManager manager = LineageHardwareManager.getInstance(mContext);
++                final PixelOSHardwareManager manager = PixelOSHardwareManager.getInstance(mContext);
+                 if (!manager.setTouchscreenGestureEnabled(mGesture, action > 0)) {
+                     return false;
+                 }
+@@ -155,7 +155,7 @@ public class TouchscreenGestureSettings extends CollapsingToolbarBaseActivity
+                 return;
+             }
+ 
+-            final LineageHardwareManager manager = LineageHardwareManager.getInstance(context);
++            final PixelOSHardwareManager manager = PixelOSHardwareManager.getInstance(context);
+             final TouchscreenGesture[] gestures = manager.getTouchscreenGestures();
+             final int[] actionList = buildActionList(context, gestures);
+             for (final TouchscreenGesture gesture : gestures) {
+@@ -173,8 +173,8 @@ public class TouchscreenGestureSettings extends CollapsingToolbarBaseActivity
+         }
+ 
+         private static boolean isTouchscreenGesturesSupported(final Context context) {
+-            final LineageHardwareManager manager = LineageHardwareManager.getInstance(context);
+-            return manager.isSupported(LineageHardwareManager.FEATURE_TOUCHSCREEN_GESTURES);
++            final PixelOSHardwareManager manager = PixelOSHardwareManager.getInstance(context);
++            return manager.isSupported(PixelOSHardwareManager.FEATURE_TOUCHSCREEN_GESTURES);
+         }
+ 
+         private static int[] getDefaultGestureActions(final Context context,

@@ -1,0 +1,234 @@
+diff --git a/config/common.mk b/config/common.mk
+index 8a3592a..16f0258 100644
+--- a/config/common.mk
++++ b/config/common.mk
+@@ -80,12 +80,12 @@ endif
+ ifeq ($(LINEAGE_BUILD),true)
+ # Lineage-specific broadcast actions whitelist
+ PRODUCT_COPY_FILES += \
+-    vendor/lineage/config/permissions/lineage-sysconfig.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/lineage-sysconfig.xml
++    vendor/lineage/config/permissions/pixelos-sysconfig.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/pixelos-sysconfig.xml
+ endif
+ 
+ # Lineage-specific init rc file
+ PRODUCT_COPY_FILES += \
+-    vendor/lineage/prebuilt/common/etc/init/init.lineage-system_ext.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.lineage-system_ext.rc
++    vendor/lineage/prebuilt/common/etc/init/init.pixelos-system_ext.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.pixelos-system_ext.rc
+ 
+ # Enable SIP+VoIP on all targets
+ PRODUCT_COPY_FILES += \
+@@ -97,7 +97,7 @@ PRODUCT_COPY_FILES += \
+ 
+ # Component overrides
+ PRODUCT_PACKAGES += \
+-    lineage-component-overrides.xml
++    pixelos-component-overrides.xml
+ 
+ ifeq ($(LINEAGE_BUILD),true)
+ # This is Lineage!
+@@ -151,7 +151,7 @@ endif
+ 
+ # Lineage interfaces
+ PRODUCT_PACKAGES += \
+-    framework_compatibility_matrix.lineage.xml
++    framework_compatibility_matrix.pixelos.xml
+ 
+ # Lineage packages
+ ifeq ($(LINEAGE_BUILD),true)
+@@ -252,7 +252,7 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+ endif
+ 
+ # Root
+-PRODUCT_PACKAGES += \
++PRODUCT_PACKAGES_DEBUG += \
+     adb_root
+ ifneq ($(TARGET_BUILD_VARIANT),user)
+ ifeq ($(WITH_SU),true)
+@@ -292,7 +292,7 @@ PRODUCT_PACKAGE_OVERLAYS += \
+ 
+ PRODUCT_PACKAGES += \
+     DocumentsUIOverlay \
+-    LineageFrameworksOverlay \
++    PixelOSFrameworksOverlay \
+     NetworkStackOverlay \
+     PermissionControllerOverlay
+ 
+diff --git a/config/common_mobile.mk b/config/common_mobile.mk
+index 5c9ccfa..0ba5829 100644
+--- a/config/common_mobile.mk
++++ b/config/common_mobile.mk
+@@ -62,10 +62,6 @@ PRODUCT_PACKAGES += \
+ PRODUCT_COPY_FILES += \
+     frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.software.freeform_window_management.xml
+ 
+-# Legal
+-PRODUCT_PRODUCT_PROPERTIES += \
+-    ro.lineagelegal.url=https://lineageos.org/legal
+-
+ # Media
+ PRODUCT_PRODUCT_PROPERTIES += \
+     media.recorder.show_manufacturer_and_model=true
+@@ -89,6 +85,6 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+ 
+ # Themes
+ PRODUCT_PACKAGES += \
+-    LineageBlackTheme \
++    PixelOSBlackTheme \
+     ThemePicker \
+     ThemesStub
+diff --git a/config/lineage_sdk_common.mk b/config/lineage_sdk_common.mk
+index 217f837..1b67b82 100644
+--- a/config/lineage_sdk_common.mk
++++ b/config/lineage_sdk_common.mk
+@@ -5,7 +5,7 @@ PRODUCT_COPY_FILES += \
+     vendor/lineage/config/permissions/org.lineageos.health.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.lineageos.health.xml \
+     vendor/lineage/config/permissions/org.lineageos.livedisplay.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.lineageos.livedisplay.xml \
+     vendor/lineage/config/permissions/org.lineageos.profiles.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.lineageos.profiles.xml \
+-    vendor/lineage/config/permissions/org.lineageos.settings.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.lineageos.settings.xml \
++    vendor/lineage/config/permissions/org.pixelos.settings.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.pixelos.settings.xml \
+     vendor/lineage/config/permissions/org.lineageos.trust.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.lineageos.trust.xml
+ 
+ # Lineage Platform Library
+diff --git a/config/permissions/org.lineageos.settings.xml b/config/permissions/org.pixelos.settings.xml
+similarity index 93%
+rename from config/permissions/org.lineageos.settings.xml
+rename to config/permissions/org.pixelos.settings.xml
+index f9dc00f..8d8765c 100644
+--- a/config/permissions/org.lineageos.settings.xml
++++ b/config/permissions/org.pixelos.settings.xml
+@@ -15,5 +15,5 @@
+ -->
+ 
+ <permissions>
+-    <feature name="org.lineageos.settings" />
++    <feature name="org.pixelos.settings" />
+ </permissions>
+diff --git a/config/permissions/lineage-sysconfig.xml b/config/permissions/pixelos-sysconfig.xml
+similarity index 83%
+rename from config/permissions/lineage-sysconfig.xml
+rename to config/permissions/pixelos-sysconfig.xml
+index 3330b1b..c656292 100644
+--- a/config/permissions/lineage-sysconfig.xml
++++ b/config/permissions/pixelos-sysconfig.xml
+@@ -19,7 +19,7 @@
+     <!-- Broadcast actions that are currently exempted from O+ background
+          delivery restrictions. -->
+     <allow-implicit-broadcast action="android.intent.action.CAMERA_BUTTON" />
+-    <allow-implicit-broadcast action="lineageos.intent.action.INITIALIZE_LINEAGE_HARDWARE" />
+-    <allow-implicit-broadcast action="lineageos.intent.action.LID_STATE_CHANGED" />
++    <allow-implicit-broadcast action="pixelos.intent.action.INITIALIZE_PIXELOS_HARDWARE" />
++    <allow-implicit-broadcast action="pixelos.intent.action.LID_STATE_CHANGED" />
+ 
+ </config>
+diff --git a/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml b/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml
+index 3bb817b..2a598bd 100644
+--- a/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml
++++ b/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml
+@@ -22,7 +22,7 @@
+     <string-array name="config_pluginAllowlist" translatable="false">
+         <item>com.android.systemui</item>
+         <item>com.android.systemui.plugin.globalactions.wallet</item>
+-        <item>org.lineageos.settings.device</item>
++        <item>org.pixelos.settings.device</item>
+     </string-array>
+ 
+     <!-- Icons that don't show in a collapsed non-keyguard statusbar -->
+diff --git a/overlay/rro_packages/BlackTheme/Android.bp b/overlay/rro_packages/BlackTheme/Android.bp
+index 1b135d3..0938533 100644
+--- a/overlay/rro_packages/BlackTheme/Android.bp
++++ b/overlay/rro_packages/BlackTheme/Android.bp
+@@ -4,8 +4,8 @@
+ //
+ 
+ runtime_resource_overlay {
+-    name: "LineageBlackTheme",
++    name: "PixelOSBlackTheme",
+ 
+-    theme: "LineageBlackTheme",
++    theme: "PixelOSBlackTheme",
+     product_specific: true,
+ }
+diff --git a/overlay/rro_packages/BlackTheme/AndroidManifest.xml b/overlay/rro_packages/BlackTheme/AndroidManifest.xml
+index ff87159..a07c59a 100644
+--- a/overlay/rro_packages/BlackTheme/AndroidManifest.xml
++++ b/overlay/rro_packages/BlackTheme/AndroidManifest.xml
+@@ -4,7 +4,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-        package="org.lineageos.overlay.customization.blacktheme"
++        package="org.pixelos.overlay.customization.blacktheme"
+         android:versionCode="1"
+         android:versionName="1.0">
+     <overlay android:targetPackage="android"
+diff --git a/overlay/rro_packages/LineageFrameworksOverlay/Android.bp b/overlay/rro_packages/PixelOSFrameworksOverlay/Android.bp
+similarity index 80%
+rename from overlay/rro_packages/LineageFrameworksOverlay/Android.bp
+rename to overlay/rro_packages/PixelOSFrameworksOverlay/Android.bp
+index dd1ef89..4543ec1 100644
+--- a/overlay/rro_packages/LineageFrameworksOverlay/Android.bp
++++ b/overlay/rro_packages/PixelOSFrameworksOverlay/Android.bp
+@@ -4,6 +4,6 @@
+ //
+ 
+ runtime_resource_overlay {
+-    name: "LineageFrameworksOverlay",
++    name: "PixelOSFrameworksOverlay",
+     system_ext_specific: true,
+ }
+diff --git a/overlay/rro_packages/LineageFrameworksOverlay/AndroidManifest.xml b/overlay/rro_packages/PixelOSFrameworksOverlay/AndroidManifest.xml
+similarity index 89%
+rename from overlay/rro_packages/LineageFrameworksOverlay/AndroidManifest.xml
+rename to overlay/rro_packages/PixelOSFrameworksOverlay/AndroidManifest.xml
+index 0de48af..fff2e50 100644
+--- a/overlay/rro_packages/LineageFrameworksOverlay/AndroidManifest.xml
++++ b/overlay/rro_packages/PixelOSFrameworksOverlay/AndroidManifest.xml
+@@ -4,7 +4,7 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    package="android.overlay.lineage">
++    package="android.overlay.pixelos">
+ 
+     <overlay
+         android:isStatic="true"
+diff --git a/overlay/rro_packages/LineageFrameworksOverlay/res/values/config.xml b/overlay/rro_packages/PixelOSFrameworksOverlay/res/values/config.xml
+similarity index 100%
+rename from overlay/rro_packages/LineageFrameworksOverlay/res/values/config.xml
+rename to overlay/rro_packages/PixelOSFrameworksOverlay/res/values/config.xml
+diff --git a/prebuilt/common/Android.bp b/prebuilt/common/Android.bp
+index fa6e155..32da346 100644
+--- a/prebuilt/common/Android.bp
++++ b/prebuilt/common/Android.bp
+@@ -6,9 +6,9 @@ prebuilt_etc_xml {
+ }
+ 
+ prebuilt_etc_xml {
+-    name: "lineage-component-overrides.xml",
++    name: "pixelos-component-overrides.xml",
+     product_specific: true,
+-    src: "etc/lineage-component-overrides.xml",
++    src: "etc/pixelos-component-overrides.xml",
+     sub_dir: "sysconfig",
+ }
+ 
+diff --git a/prebuilt/common/etc/init/init.lineage-system_ext.rc b/prebuilt/common/etc/init/init.pixelos-system_ext.rc
+similarity index 83%
+rename from prebuilt/common/etc/init/init.lineage-system_ext.rc
+rename to prebuilt/common/etc/init/init.pixelos-system_ext.rc
+index 3565ecc..b8dab73 100644
+--- a/prebuilt/common/etc/init/init.lineage-system_ext.rc
++++ b/prebuilt/common/etc/init/init.pixelos-system_ext.rc
+@@ -3,7 +3,7 @@ on init
+     export TERMINFO /system_ext/etc/terminfo
+ 
+ # bugreport is triggered by holding down volume down, volume up and power
+-service lineage-bugreport /system/bin/dumpstate -d -p -z
++service pixelos-bugreport /system/bin/dumpstate -d -p -z
+     socket dumpstate stream 0660 shell log
+     class main
+     user root
+diff --git a/prebuilt/common/etc/lineage-component-overrides.xml b/prebuilt/common/etc/pixelos-component-overrides.xml
+similarity index 100%
+rename from prebuilt/common/etc/lineage-component-overrides.xml
+rename to prebuilt/common/etc/pixelos-component-overrides.xml

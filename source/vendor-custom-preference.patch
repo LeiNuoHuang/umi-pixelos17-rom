@@ -1,0 +1,96 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 0f236a1..63a713c 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -21,11 +21,11 @@
+     <uses-sdk
+         android:minSdkVersion="27" />
+ 
+-    <permission android:name="lineageos.permission.MANAGE_REMOTE_PREFERENCES"
++    <permission android:name="pixelos.permission.MANAGE_REMOTE_PREFERENCES"
+                 android:protectionLevel="signature|privileged" />
+ 
+-    <protected-broadcast android:name="lineageos.intent.action.UPDATE_PREFERENCE" />
+-    <protected-broadcast android:name="lineageos.intent.action.REFRESH_PREFERENCE" />
++    <protected-broadcast android:name="pixelos.intent.action.UPDATE_PREFERENCE" />
++    <protected-broadcast android:name="pixelos.intent.action.REFRESH_PREFERENCE" />
+ 
+ 
+ </manifest>
+diff --git a/src/com/android/settings/custom/preference/ConstraintsHelper.java b/src/com/android/settings/custom/preference/ConstraintsHelper.java
+index 660b6af..8f1c302 100644
+--- a/src/com/android/settings/custom/preference/ConstraintsHelper.java
++++ b/src/com/android/settings/custom/preference/ConstraintsHelper.java
+@@ -42,7 +42,7 @@ import java.util.List;
+ import java.util.Objects;
+ import java.util.Set;
+ 
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
+ import com.android.settings.custom.R;
+ 
+ 
+@@ -184,9 +184,9 @@ public class ConstraintsHelper {
+                 if (negated) {
+                     rFeature = rFeature.substring(1);
+                 }
+-                boolean available = rFeature.startsWith("lineagehardware:") ?
+-                        LineageHardwareManager.getInstance(mContext).isSupported(
+-                                rFeature.substring("lineagehardware:".length())) :
++                boolean available = rFeature.startsWith("pixeloshardware:") ?
++                        PixelOSHardwareManager.getInstance(mContext).isSupported(
++                                rFeature.substring("pixeloshardware:".length())) :
+                         hasSystemFeature(mContext, rFeature);
+                 if (available == negated) {
+                     return false;
+diff --git a/src/com/android/settings/custom/preference/RemotePreference.java b/src/com/android/settings/custom/preference/RemotePreference.java
+index e783681..b2700b0 100644
+--- a/src/com/android/settings/custom/preference/RemotePreference.java
++++ b/src/com/android/settings/custom/preference/RemotePreference.java
+@@ -65,10 +65,10 @@ public class RemotePreference extends SelfRemovingPreference
+     private static final boolean DEBUG = Log.isLoggable(TAG, Log.VERBOSE);
+ 
+     public static final String ACTION_REFRESH_PREFERENCE =
+-            "lineageos.intent.action.REFRESH_PREFERENCE";
++            "pixelos.intent.action.REFRESH_PREFERENCE";
+ 
+     public static final String ACTION_UPDATE_PREFERENCE =
+-            "lineageos.intent.action.UPDATE_PREFERENCE";
++            "pixelos.intent.action.UPDATE_PREFERENCE";
+ 
+     public static final String META_REMOTE_RECEIVER =
+             "com.android.settings.summary.receiver";
+diff --git a/src/com/android/settings/custom/preference/RemotePreferenceManager.java b/src/com/android/settings/custom/preference/RemotePreferenceManager.java
+index d5a684f..be12006 100644
+--- a/src/com/android/settings/custom/preference/RemotePreferenceManager.java
++++ b/src/com/android/settings/custom/preference/RemotePreferenceManager.java
+@@ -99,7 +99,7 @@ public class RemotePreferenceManager {
+                         mHandler = new Handler(mThread.getLooper());
+                         mContext.registerReceiver(mListener,
+                                 new IntentFilter(ACTION_REFRESH_PREFERENCE),
+-                                "lineageos.permission.MANAGE_REMOTE_PREFERENCES", mHandler);
++                                "pixelos.permission.MANAGE_REMOTE_PREFERENCES", mHandler);
+                     }
+                 }
+                 cbs.add(pref);
+@@ -130,7 +130,7 @@ public class RemotePreferenceManager {
+                 return;
+             }
+             mContext.sendOrderedBroadcastAsUser(i, UserHandle.CURRENT,
+-                    "lineageos.permission.MANAGE_REMOTE_PREFERENCES",
++                    "pixelos.permission.MANAGE_REMOTE_PREFERENCES",
+                     mListener, mHandler, Activity.RESULT_OK, null, null);
+         }
+     }
+diff --git a/src/com/android/settings/custom/preference/RemotePreferenceUpdater.java b/src/com/android/settings/custom/preference/RemotePreferenceUpdater.java
+index f47351f..70a6796 100644
+--- a/src/com/android/settings/custom/preference/RemotePreferenceUpdater.java
++++ b/src/com/android/settings/custom/preference/RemotePreferenceUpdater.java
+@@ -122,6 +122,6 @@ public class RemotePreferenceUpdater extends BroadcastReceiver {
+         if (DEBUG) Log.d(TAG, "notifyChanged: key=" + key +
+                    " target=" + Objects.toString(getTargetIntent(context, key)));
+         context.sendBroadcastAsUser(getTargetIntent(context, key),
+-                UserHandle.CURRENT, "lineageos.permission.MANAGE_REMOTE_PREFERENCES");
++                UserHandle.CURRENT, "pixelos.permission.MANAGE_REMOTE_PREFERENCES");
+     }
+ }

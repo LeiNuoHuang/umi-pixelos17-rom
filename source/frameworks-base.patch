@@ -1,0 +1,2665 @@
+diff --git a/Android.bp b/Android.bp
+index c8fd90503..513d8839a 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -256,9 +256,9 @@ java_library {
+ 
+         "com.android.sysprop.localization",
+         "PlatformProperties",
+-        "vendor.lineage.livedisplay-V1-java",
+-        "vendor.lineage.health-V2-java",
+-        "vendor.lineage.touch-V1-java",
++        "vendor.pixelos.livedisplay-V1-java",
++        "vendor.pixelos.health-V2-java",
++        "vendor.pixelos.touch-V1-java",
+         "SurfaceFlingerProperties",
+     ],
+     sdk_version: "core_platform",
+diff --git a/core/java/com/android/internal/lineage/app/LineageContextConstants.java b/core/java/com/android/internal/pixelos/app/PixelOSContextConstants.java
+similarity index 74%
+rename from core/java/com/android/internal/lineage/app/LineageContextConstants.java
+rename to core/java/com/android/internal/pixelos/app/PixelOSContextConstants.java
+index 13a9d0793..4d776c760 100644
+--- a/core/java/com/android/internal/lineage/app/LineageContextConstants.java
++++ b/core/java/com/android/internal/pixelos/app/PixelOSContextConstants.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.app;
++package com.android.internal.pixelos.app;
+ 
+ import android.annotation.SdkConstant;
+ 
+@@ -22,33 +22,33 @@ import android.annotation.SdkConstant;
+  * @hide
+  * TODO: We need to somehow make these managers accessible via getSystemService
+  */
+-public final class LineageContextConstants {
++public final class PixelOSContextConstants {
+ 
+     /**
+      * @hide
+      */
+-    private LineageContextConstants() {
++    private PixelOSContextConstants() {
+         // Empty constructor
+     }
+ 
+     /**
+      * Use with {@link android.content.Context#getSystemService} to retrieve a
+-     * {@link com.android.internal.lineage.LineageHardwareManager} to manage the extended
++     * {@link com.android.internal.pixelos.PixelOSHardwareManager} to manage the extended
+      * hardware features of the device.
+      *
+      * @see android.content.Context#getSystemService
+-     * @see com.android.internal.lineage.LineageHardwareManager
++     * @see com.android.internal.pixelos.PixelOSHardwareManager
+      *
+      * @hide
+      */
+-    public static final String LINEAGE_HARDWARE_SERVICE = "lineagehardware";
++    public static final String PIXELOS_HARDWARE_SERVICE = "pixeloshardware";
+ 
+     /**
+      * Manages display color adjustments
+      *
+      * @hide
+      */
+-    public static final String LINEAGE_LIVEDISPLAY_SERVICE = "lineagelivedisplay";
++    public static final String PIXELOS_LIVEDISPLAY_SERVICE = "pixeloslivedisplay";
+ 
+     /**
+      * Use with {@link android.content.Context#getSystemService} to retrieve a
+@@ -59,6 +59,6 @@ public final class LineageContextConstants {
+      *
+      * @hide
+      */
+-    public static final String LINEAGE_HEALTH_INTERFACE = "lineagehealth";
++    public static final String PIXELOS_HEALTH_INTERFACE = "pixeloshealth";
+ 
+ }
+diff --git a/core/java/com/android/internal/lineage/hardware/AIDLHelper.java b/core/java/com/android/internal/pixelos/hardware/AIDLHelper.java
+similarity index 65%
+rename from core/java/com/android/internal/lineage/hardware/AIDLHelper.java
+rename to core/java/com/android/internal/pixelos/hardware/AIDLHelper.java
+index 9fa7471bb..ec530c69f 100644
+--- a/core/java/com/android/internal/lineage/hardware/AIDLHelper.java
++++ b/core/java/com/android/internal/pixelos/hardware/AIDLHelper.java
+@@ -3,34 +3,34 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import android.util.Range;
+ 
+ import java.util.ArrayList;
+ 
+ class AIDLHelper {
+-    static DisplayMode[] fromAIDLModes(vendor.lineage.livedisplay.DisplayMode[] modes) {
++    static DisplayMode[] fromAIDLModes(vendor.pixelos.livedisplay.DisplayMode[] modes) {
+         int size = modes.length;
+         DisplayMode[] r = new DisplayMode[size];
+         for (int i = 0; i < size; i++) {
+-            vendor.lineage.livedisplay.DisplayMode m = modes[i];
++            vendor.pixelos.livedisplay.DisplayMode m = modes[i];
+             r[i] = new DisplayMode(m.id, m.name);
+         }
+         return r;
+     }
+ 
+-    static DisplayMode fromAIDLMode(vendor.lineage.livedisplay.DisplayMode mode) {
++    static DisplayMode fromAIDLMode(vendor.pixelos.livedisplay.DisplayMode mode) {
+         return new DisplayMode(mode.id, mode.name);
+     }
+ 
+-    static HSIC fromAIDLHSIC(vendor.lineage.livedisplay.HSIC hsic) {
++    static HSIC fromAIDLHSIC(vendor.pixelos.livedisplay.HSIC hsic) {
+         return new HSIC(hsic.hue, hsic.saturation, hsic.intensity,
+                 hsic.contrast, hsic.saturationThreshold);
+     }
+ 
+-    static vendor.lineage.livedisplay.HSIC toAIDLHSIC(HSIC hsic) {
+-        vendor.lineage.livedisplay.HSIC h = new vendor.lineage.livedisplay.HSIC();
++    static vendor.pixelos.livedisplay.HSIC toAIDLHSIC(HSIC hsic) {
++        vendor.pixelos.livedisplay.HSIC h = new vendor.pixelos.livedisplay.HSIC();
+         h.hue = hsic.getHue();
+         h.saturation = hsic.getSaturation();
+         h.intensity = hsic.getIntensity();
+@@ -39,27 +39,27 @@ class AIDLHelper {
+         return h;
+     }
+ 
+-    static Range<Integer> fromAIDLRange(vendor.lineage.livedisplay.Range range) {
++    static Range<Integer> fromAIDLRange(vendor.pixelos.livedisplay.Range range) {
+         return new Range(range.min, range.max);
+     }
+ 
+-    static Range<Float> fromAIDLRange(vendor.lineage.livedisplay.FloatRange range) {
++    static Range<Float> fromAIDLRange(vendor.pixelos.livedisplay.FloatRange range) {
+         return new Range(range.min, range.max);
+     }
+ 
+     static TouchscreenGesture[] fromAIDLGestures(
+-            vendor.lineage.touch.Gesture[] gestures) {
++            vendor.pixelos.touch.Gesture[] gestures) {
+         int size = gestures.length;
+         TouchscreenGesture[] r = new TouchscreenGesture[size];
+         for (int i = 0; i < size; i++) {
+-            vendor.lineage.touch.Gesture g = gestures[i];
++            vendor.pixelos.touch.Gesture g = gestures[i];
+             r[i] = new TouchscreenGesture(g.id, g.name, g.keycode);
+         }
+         return r;
+     }
+ 
+-    static vendor.lineage.touch.Gesture toAIDLGesture(TouchscreenGesture gesture) {
+-        vendor.lineage.touch.Gesture g = new vendor.lineage.touch.Gesture();
++    static vendor.pixelos.touch.Gesture toAIDLGesture(TouchscreenGesture gesture) {
++        vendor.pixelos.touch.Gesture g = new vendor.pixelos.touch.Gesture();
+         g.id = gesture.id;
+         g.name = gesture.name;
+         g.keycode = gesture.keycode;
+diff --git a/core/java/com/android/internal/lineage/hardware/AdaptiveBacklight.java b/core/java/com/android/internal/pixelos/hardware/AdaptiveBacklight.java
+similarity index 97%
+rename from core/java/com/android/internal/lineage/hardware/AdaptiveBacklight.java
+rename to core/java/com/android/internal/pixelos/hardware/AdaptiveBacklight.java
+index ad005d2e0..68fe6213d 100644
+--- a/core/java/com/android/internal/lineage/hardware/AdaptiveBacklight.java
++++ b/core/java/com/android/internal/pixelos/hardware/AdaptiveBacklight.java
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import android.util.Log;
+ 
+diff --git a/core/java/com/android/internal/lineage/hardware/AutoContrast.java b/core/java/com/android/internal/pixelos/hardware/AutoContrast.java
+similarity index 97%
+rename from core/java/com/android/internal/lineage/hardware/AutoContrast.java
+rename to core/java/com/android/internal/pixelos/hardware/AutoContrast.java
+index 38e03cbcc..c94426219 100644
+--- a/core/java/com/android/internal/lineage/hardware/AutoContrast.java
++++ b/core/java/com/android/internal/pixelos/hardware/AutoContrast.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import com.android.internal.util.custom.FileUtils;
+ 
+diff --git a/core/java/com/android/internal/lineage/hardware/ColorBalance.java b/core/java/com/android/internal/pixelos/hardware/ColorBalance.java
+similarity index 97%
+rename from core/java/com/android/internal/lineage/hardware/ColorBalance.java
+rename to core/java/com/android/internal/pixelos/hardware/ColorBalance.java
+index 96d748e08..0a7faad5c 100644
+--- a/core/java/com/android/internal/lineage/hardware/ColorBalance.java
++++ b/core/java/com/android/internal/pixelos/hardware/ColorBalance.java
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ /**
+  * Color balance support
+diff --git a/core/java/com/android/internal/lineage/hardware/ColorEnhancement.java b/core/java/com/android/internal/pixelos/hardware/ColorEnhancement.java
+similarity index 97%
+rename from core/java/com/android/internal/lineage/hardware/ColorEnhancement.java
+rename to core/java/com/android/internal/pixelos/hardware/ColorEnhancement.java
+index 889e44f31..8369b54fe 100644
+--- a/core/java/com/android/internal/lineage/hardware/ColorEnhancement.java
++++ b/core/java/com/android/internal/pixelos/hardware/ColorEnhancement.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import com.android.internal.util.custom.FileUtils;
+ 
+diff --git a/core/java/com/android/internal/lineage/hardware/DisplayColorCalibration.java b/core/java/com/android/internal/pixelos/hardware/DisplayColorCalibration.java
+similarity index 97%
+rename from core/java/com/android/internal/lineage/hardware/DisplayColorCalibration.java
+rename to core/java/com/android/internal/pixelos/hardware/DisplayColorCalibration.java
+index e27cb9fe0..7964d911b 100644
+--- a/core/java/com/android/internal/lineage/hardware/DisplayColorCalibration.java
++++ b/core/java/com/android/internal/pixelos/hardware/DisplayColorCalibration.java
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import com.android.internal.util.custom.FileUtils;
+ 
+diff --git a/core/java/com/android/internal/lineage/hardware/DisplayMode.aidl b/core/java/com/android/internal/pixelos/hardware/DisplayMode.aidl
+similarity index 93%
+rename from core/java/com/android/internal/lineage/hardware/DisplayMode.aidl
+rename to core/java/com/android/internal/pixelos/hardware/DisplayMode.aidl
+index bc44763f0..b2e0fc047 100644
+--- a/core/java/com/android/internal/lineage/hardware/DisplayMode.aidl
++++ b/core/java/com/android/internal/pixelos/hardware/DisplayMode.aidl
+@@ -14,6 +14,6 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ parcelable DisplayMode;
+diff --git a/core/java/com/android/internal/lineage/hardware/DisplayMode.java b/core/java/com/android/internal/pixelos/hardware/DisplayMode.java
+similarity index 94%
+rename from core/java/com/android/internal/lineage/hardware/DisplayMode.java
+rename to core/java/com/android/internal/pixelos/hardware/DisplayMode.java
+index 8a72d124e..366018751 100644
+--- a/core/java/com/android/internal/lineage/hardware/DisplayMode.java
++++ b/core/java/com/android/internal/pixelos/hardware/DisplayMode.java
+@@ -14,13 +14,13 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import android.os.Parcel;
+ import android.os.Parcelable;
+ 
+-import com.android.internal.lineage.util.Concierge;
+-import com.android.internal.lineage.util.Concierge.ParcelInfo;
++import com.android.internal.pixelos.util.Concierge;
++import com.android.internal.pixelos.util.Concierge.ParcelInfo;
+ 
+ /**
+  * Display Modes API
+diff --git a/core/java/com/android/internal/lineage/hardware/DisplayModeControl.java b/core/java/com/android/internal/pixelos/hardware/DisplayModeControl.java
+similarity index 98%
+rename from core/java/com/android/internal/lineage/hardware/DisplayModeControl.java
+rename to core/java/com/android/internal/pixelos/hardware/DisplayModeControl.java
+index 1489d8fff..df24e8ab6 100644
+--- a/core/java/com/android/internal/lineage/hardware/DisplayModeControl.java
++++ b/core/java/com/android/internal/pixelos/hardware/DisplayModeControl.java
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ /**
+  * Display Modes API
+diff --git a/core/java/com/android/internal/lineage/hardware/HSIC.aidl b/core/java/com/android/internal/pixelos/hardware/HSIC.aidl
+similarity index 93%
+rename from core/java/com/android/internal/lineage/hardware/HSIC.aidl
+rename to core/java/com/android/internal/pixelos/hardware/HSIC.aidl
+index e8b2e4d20..37be0e006 100644
+--- a/core/java/com/android/internal/lineage/hardware/HSIC.aidl
++++ b/core/java/com/android/internal/pixelos/hardware/HSIC.aidl
+@@ -14,6 +14,6 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ parcelable HSIC;
+diff --git a/core/java/com/android/internal/lineage/hardware/HSIC.java b/core/java/com/android/internal/pixelos/hardware/HSIC.java
+similarity index 98%
+rename from core/java/com/android/internal/lineage/hardware/HSIC.java
+rename to core/java/com/android/internal/pixelos/hardware/HSIC.java
+index d7531a682..869810e4f 100644
+--- a/core/java/com/android/internal/lineage/hardware/HSIC.java
++++ b/core/java/com/android/internal/pixelos/hardware/HSIC.java
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import android.graphics.Color;
+ import android.os.Parcel;
+diff --git a/core/java/com/android/internal/lineage/hardware/ILiveDisplayService.aidl b/core/java/com/android/internal/pixelos/hardware/ILiveDisplayService.aidl
+similarity index 91%
+rename from core/java/com/android/internal/lineage/hardware/ILiveDisplayService.aidl
+rename to core/java/com/android/internal/pixelos/hardware/ILiveDisplayService.aidl
+index 57a230275..2295e70bf 100644
+--- a/core/java/com/android/internal/lineage/hardware/ILiveDisplayService.aidl
++++ b/core/java/com/android/internal/pixelos/hardware/ILiveDisplayService.aidl
+@@ -15,10 +15,10 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+-import com.android.internal.lineage.hardware.HSIC;
+-import com.android.internal.lineage.hardware.LiveDisplayConfig;
++import com.android.internal.pixelos.hardware.HSIC;
++import com.android.internal.pixelos.hardware.LiveDisplayConfig;
+ 
+ /** @hide */
+ interface ILiveDisplayService {
+diff --git a/core/java/com/android/internal/lineage/hardware/ILineageHardwareService.aidl b/core/java/com/android/internal/pixelos/hardware/IPixelOSHardwareService.aidl
+similarity index 88%
+rename from core/java/com/android/internal/lineage/hardware/ILineageHardwareService.aidl
+rename to core/java/com/android/internal/pixelos/hardware/IPixelOSHardwareService.aidl
+index d25dbb98e..e4aeb394a 100644
+--- a/core/java/com/android/internal/lineage/hardware/ILineageHardwareService.aidl
++++ b/core/java/com/android/internal/pixelos/hardware/IPixelOSHardwareService.aidl
+@@ -15,13 +15,13 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+-import com.android.internal.lineage.hardware.DisplayMode;
+-import com.android.internal.lineage.hardware.HSIC;
++import com.android.internal.pixelos.hardware.DisplayMode;
++import com.android.internal.pixelos.hardware.HSIC;
+ 
+ /** @hide */
+-interface ILineageHardwareService {
++interface IPixelOSHardwareService {
+ 
+     int getSupportedFeatures();
+     boolean get(int feature);
+diff --git a/core/java/com/android/internal/lineage/hardware/LiveDisplayConfig.aidl b/core/java/com/android/internal/pixelos/hardware/LiveDisplayConfig.aidl
+similarity index 93%
+rename from core/java/com/android/internal/lineage/hardware/LiveDisplayConfig.aidl
+rename to core/java/com/android/internal/pixelos/hardware/LiveDisplayConfig.aidl
+index 5a9d951e7..3c190bf6e 100644
+--- a/core/java/com/android/internal/lineage/hardware/LiveDisplayConfig.aidl
++++ b/core/java/com/android/internal/pixelos/hardware/LiveDisplayConfig.aidl
+@@ -14,6 +14,6 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ parcelable LiveDisplayConfig;
+diff --git a/core/java/com/android/internal/lineage/hardware/LiveDisplayConfig.java b/core/java/com/android/internal/pixelos/hardware/LiveDisplayConfig.java
+similarity index 96%
+rename from core/java/com/android/internal/lineage/hardware/LiveDisplayConfig.java
+rename to core/java/com/android/internal/pixelos/hardware/LiveDisplayConfig.java
+index 56c17f18d..ab9720857 100644
+--- a/core/java/com/android/internal/lineage/hardware/LiveDisplayConfig.java
++++ b/core/java/com/android/internal/pixelos/hardware/LiveDisplayConfig.java
+@@ -13,14 +13,14 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_COLOR_BALANCE;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_FIRST;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_LAST;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_FIRST;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_LAST;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_OFF;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_COLOR_BALANCE;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_FIRST;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_LAST;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_FIRST;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_LAST;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_OFF;
+ 
+ import android.os.Parcel;
+ import android.os.Parcelable;
+@@ -30,8 +30,8 @@ import java.util.Arrays;
+ import java.util.BitSet;
+ import java.util.List;
+ 
+-import com.android.internal.lineage.util.Concierge;
+-import com.android.internal.lineage.util.Concierge.ParcelInfo;
++import com.android.internal.pixelos.util.Concierge;
++import com.android.internal.pixelos.util.Concierge.ParcelInfo;
+ 
+ /**
+  * Holder class for LiveDisplay static configuration.
+diff --git a/core/java/com/android/internal/lineage/hardware/LiveDisplayManager.java b/core/java/com/android/internal/pixelos/hardware/LiveDisplayManager.java
+similarity index 97%
+rename from core/java/com/android/internal/lineage/hardware/LiveDisplayManager.java
+rename to core/java/com/android/internal/pixelos/hardware/LiveDisplayManager.java
+index a97c8a95f..04550367f 100644
+--- a/core/java/com/android/internal/lineage/hardware/LiveDisplayManager.java
++++ b/core/java/com/android/internal/pixelos/hardware/LiveDisplayManager.java
+@@ -14,7 +14,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import android.content.Context;
+ import android.os.IBinder;
+@@ -27,7 +27,7 @@ import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.List;
+ 
+-import com.android.internal.lineage.app.LineageContextConstants;
++import com.android.internal.pixelos.app.PixelOSContextConstants;
+ 
+ /**
+  * LiveDisplay is an advanced set of features for improving
+@@ -35,7 +35,7 @@ import com.android.internal.lineage.app.LineageContextConstants;
+  *
+  * The backend service is constructed with a set of LiveDisplayFeatures
+  * which provide capabilities such as outdoor mode, night mode,
+- * and calibration. It interacts with LineageHardwareService to relay
++ * and calibration. It interacts with PixelOSHardwareService to relay
+  * changes down to the lower layers.
+  *
+  * Multiple adaptive modes are supported, and various hardware
+@@ -169,7 +169,7 @@ public class LiveDisplayManager {
+     }
+ 
+     /**
+-     * Get or create an instance of the {@link com.android.internal.lineage.hardware.LiveDisplayManager}
++     * Get or create an instance of the {@link com.android.internal.pixelos.hardware.LiveDisplayManager}
+      * @param context
+      * @return {@link LiveDisplayManager}
+      */
+@@ -185,7 +185,7 @@ public class LiveDisplayManager {
+         if (sService != null) {
+             return sService;
+         }
+-        IBinder b = ServiceManager.getService(LineageContextConstants.LINEAGE_LIVEDISPLAY_SERVICE);
++        IBinder b = ServiceManager.getService(PixelOSContextConstants.PIXELOS_LIVEDISPLAY_SERVICE);
+         if (b != null) {
+             sService = ILiveDisplayService.Stub.asInterface(b);
+             return sService;
+@@ -198,7 +198,7 @@ public class LiveDisplayManager {
+      */
+     private boolean checkService() {
+         if (sService == null) {
+-            Log.w(TAG, "not connected to LineageHardwareManagerService");
++            Log.w(TAG, "not connected to PixelOSHardwareManagerService");
+             return false;
+         }
+         return true;
+diff --git a/core/java/com/android/internal/lineage/hardware/PictureAdjustment.java b/core/java/com/android/internal/pixelos/hardware/PictureAdjustment.java
+similarity index 96%
+rename from core/java/com/android/internal/lineage/hardware/PictureAdjustment.java
+rename to core/java/com/android/internal/pixelos/hardware/PictureAdjustment.java
+index c8ce51d22..327bc608b 100644
+--- a/core/java/com/android/internal/lineage/hardware/PictureAdjustment.java
++++ b/core/java/com/android/internal/pixelos/hardware/PictureAdjustment.java
+@@ -15,11 +15,11 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import android.util.Range;
+ 
+-import com.android.internal.lineage.hardware.HSIC;
++import com.android.internal.pixelos.hardware.HSIC;
+ 
+ /**
+  * Picture adjustment support
+diff --git a/core/java/com/android/internal/lineage/hardware/LineageHardwareManager.java b/core/java/com/android/internal/pixelos/hardware/PixelOSHardwareManager.java
+similarity index 93%
+rename from core/java/com/android/internal/lineage/hardware/LineageHardwareManager.java
+rename to core/java/com/android/internal/pixelos/hardware/PixelOSHardwareManager.java
+index 3269aa0e6..0fb27b991 100644
+--- a/core/java/com/android/internal/lineage/hardware/LineageHardwareManager.java
++++ b/core/java/com/android/internal/pixelos/hardware/PixelOSHardwareManager.java
+@@ -14,7 +14,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import android.content.Context;
+ import android.os.IBinder;
+@@ -26,26 +26,26 @@ import android.util.Range;
+ 
+ import com.android.internal.annotations.VisibleForTesting;
+ 
+-import com.android.internal.lineage.app.LineageContextConstants;
+-import com.android.internal.lineage.hardware.DisplayMode;
+-import com.android.internal.lineage.hardware.HSIC;
+-
+-import vendor.lineage.livedisplay.IAdaptiveBacklight;
+-import vendor.lineage.livedisplay.IAntiFlicker;
+-import vendor.lineage.livedisplay.IAutoContrast;
+-import vendor.lineage.livedisplay.IColorBalance;
+-import vendor.lineage.livedisplay.IColorEnhancement;
+-import vendor.lineage.livedisplay.IDisplayColorCalibration;
+-import vendor.lineage.livedisplay.IDisplayModes;
+-import vendor.lineage.livedisplay.IPictureAdjustment;
+-import vendor.lineage.livedisplay.IReadingEnhancement;
+-import vendor.lineage.livedisplay.ISunlightEnhancement;
+-import vendor.lineage.touch.IGloveMode;
+-import vendor.lineage.touch.IHighTouchPollingRate;
+-import vendor.lineage.touch.IKeyDisabler;
+-import vendor.lineage.touch.IKeySwapper;
+-import vendor.lineage.touch.IStylusMode;
+-import vendor.lineage.touch.ITouchscreenGesture;
++import com.android.internal.pixelos.app.PixelOSContextConstants;
++import com.android.internal.pixelos.hardware.DisplayMode;
++import com.android.internal.pixelos.hardware.HSIC;
++
++import vendor.pixelos.livedisplay.IAdaptiveBacklight;
++import vendor.pixelos.livedisplay.IAntiFlicker;
++import vendor.pixelos.livedisplay.IAutoContrast;
++import vendor.pixelos.livedisplay.IColorBalance;
++import vendor.pixelos.livedisplay.IColorEnhancement;
++import vendor.pixelos.livedisplay.IDisplayColorCalibration;
++import vendor.pixelos.livedisplay.IDisplayModes;
++import vendor.pixelos.livedisplay.IPictureAdjustment;
++import vendor.pixelos.livedisplay.IReadingEnhancement;
++import vendor.pixelos.livedisplay.ISunlightEnhancement;
++import vendor.pixelos.touch.IGloveMode;
++import vendor.pixelos.touch.IHighTouchPollingRate;
++import vendor.pixelos.touch.IKeyDisabler;
++import vendor.pixelos.touch.IKeySwapper;
++import vendor.pixelos.touch.IStylusMode;
++import vendor.pixelos.touch.ITouchscreenGesture;
+ 
+ import java.io.UnsupportedEncodingException;
+ import java.lang.IllegalArgumentException;
+@@ -62,10 +62,10 @@ import java.util.List;
+  *  <p>
+  *  This manager requires the HARDWARE_ABSTRACTION_ACCESS permission.
+  *  <p>
+- *  To get the instance of this class, utilize LineageHardwareManager#getInstance(Context context)
++ *  To get the instance of this class, utilize PixelOSHardwareManager#getInstance(Context context)
+  */
+-public final class LineageHardwareManager {
+-    private static final String TAG = "LineageHardwareManager";
++public final class PixelOSHardwareManager {
++    private static final String TAG = "PixelOSHardwareManager";
+ 
+     // The VisibleForTesting annotation is to ensure Proguard doesn't remove these
+     // fields, as they might be used via reflection. When the @Keep annotation in
+@@ -175,8 +175,8 @@ public final class LineageHardwareManager {
+         FEATURE_READING_ENHANCEMENT
+     );
+ 
+-    private static ILineageHardwareService sService;
+-    private static LineageHardwareManager sLineageHardwareManagerInstance;
++    private static IPixelOSHardwareService sService;
++    private static PixelOSHardwareManager sPixelOSHardwareManagerInstance;
+ 
+     private Context mContext;
+ 
+@@ -188,7 +188,7 @@ public final class LineageHardwareManager {
+     /**
+      * @hide to prevent subclassing from outside of the framework
+      */
+-    private LineageHardwareManager(Context context) {
++    private PixelOSHardwareManager(Context context) {
+         Context appContext = context.getApplicationContext();
+         if (appContext != null) {
+             mContext = appContext;
+@@ -198,7 +198,7 @@ public final class LineageHardwareManager {
+         sService = getService();
+ 
+         if (!checkService()) {
+-            Log.wtf(TAG, "Unable to get LineageHardwareService. The service either" +
++            Log.wtf(TAG, "Unable to get PixelOSHardwareService. The service either" +
+                     " crashed, was not started, or the interface has been called to early in" +
+                     " SystemServer init");
+         }
+@@ -218,25 +218,25 @@ public final class LineageHardwareManager {
+     }
+ 
+     /**
+-     * Get or create an instance of the {@link com.android.internal.lineage.hardware.LineageHardwareManager}
++     * Get or create an instance of the {@link com.android.internal.pixelos.hardware.PixelOSHardwareManager}
+      * @param context
+-     * @return {@link LineageHardwareManager}
++     * @return {@link PixelOSHardwareManager}
+      */
+-    public static LineageHardwareManager getInstance(Context context) {
+-        if (sLineageHardwareManagerInstance == null) {
+-            sLineageHardwareManagerInstance = new LineageHardwareManager(context);
++    public static PixelOSHardwareManager getInstance(Context context) {
++        if (sPixelOSHardwareManagerInstance == null) {
++            sPixelOSHardwareManagerInstance = new PixelOSHardwareManager(context);
+         }
+-        return sLineageHardwareManagerInstance;
++        return sPixelOSHardwareManagerInstance;
+     }
+ 
+     /** @hide */
+-    public static ILineageHardwareService getService() {
++    public static IPixelOSHardwareService getService() {
+         if (sService != null) {
+             return sService;
+         }
+-        IBinder b = ServiceManager.getService(LineageContextConstants.LINEAGE_HARDWARE_SERVICE);
++        IBinder b = ServiceManager.getService(PixelOSContextConstants.PIXELOS_HARDWARE_SERVICE);
+         if (b != null) {
+-            sService = ILineageHardwareService.Stub.asInterface(b);
++            sService = IPixelOSHardwareService.Stub.asInterface(b);
+             return sService;
+         }
+         return null;
+@@ -846,7 +846,7 @@ public final class LineageHardwareManager {
+     private boolean checkService() {
+         sService = getService();
+         if (sService == null) {
+-            Log.w(TAG, "not connected to LineageHardwareManagerService");
++            Log.w(TAG, "not connected to PixelOSHardwareManagerService");
+             return false;
+         }
+         return true;
+diff --git a/core/java/com/android/internal/lineage/hardware/ReadingEnhancement.java b/core/java/com/android/internal/pixelos/hardware/ReadingEnhancement.java
+similarity index 97%
+rename from core/java/com/android/internal/lineage/hardware/ReadingEnhancement.java
+rename to core/java/com/android/internal/pixelos/hardware/ReadingEnhancement.java
+index 8f8adefcb..594277407 100644
+--- a/core/java/com/android/internal/lineage/hardware/ReadingEnhancement.java
++++ b/core/java/com/android/internal/pixelos/hardware/ReadingEnhancement.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import com.android.internal.util.custom.FileUtils;
+ 
+diff --git a/core/java/com/android/internal/lineage/hardware/SunlightEnhancement.java b/core/java/com/android/internal/pixelos/hardware/SunlightEnhancement.java
+similarity index 98%
+rename from core/java/com/android/internal/lineage/hardware/SunlightEnhancement.java
+rename to core/java/com/android/internal/pixelos/hardware/SunlightEnhancement.java
+index 70bc08f92..b8c2d8520 100644
+--- a/core/java/com/android/internal/lineage/hardware/SunlightEnhancement.java
++++ b/core/java/com/android/internal/pixelos/hardware/SunlightEnhancement.java
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import android.util.Log;
+ 
+diff --git a/core/java/com/android/internal/lineage/hardware/TouchscreenGesture.aidl b/core/java/com/android/internal/pixelos/hardware/TouchscreenGesture.aidl
+similarity index 93%
+rename from core/java/com/android/internal/lineage/hardware/TouchscreenGesture.aidl
+rename to core/java/com/android/internal/pixelos/hardware/TouchscreenGesture.aidl
+index 060686bcd..56d68318c 100644
+--- a/core/java/com/android/internal/lineage/hardware/TouchscreenGesture.aidl
++++ b/core/java/com/android/internal/pixelos/hardware/TouchscreenGesture.aidl
+@@ -15,6 +15,6 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ parcelable TouchscreenGesture;
+diff --git a/core/java/com/android/internal/lineage/hardware/TouchscreenGesture.java b/core/java/com/android/internal/pixelos/hardware/TouchscreenGesture.java
+similarity index 98%
+rename from core/java/com/android/internal/lineage/hardware/TouchscreenGesture.java
+rename to core/java/com/android/internal/pixelos/hardware/TouchscreenGesture.java
+index e7e6a3b68..394d90f46 100644
+--- a/core/java/com/android/internal/lineage/hardware/TouchscreenGesture.java
++++ b/core/java/com/android/internal/pixelos/hardware/TouchscreenGesture.java
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.hardware;
++package com.android.internal.pixelos.hardware;
+ 
+ import android.os.Parcel;
+ import android.os.Parcelable;
+diff --git a/core/java/com/android/internal/lineage/health/HealthInterface.java b/core/java/com/android/internal/pixelos/health/HealthInterface.java
+similarity index 96%
+rename from core/java/com/android/internal/lineage/health/HealthInterface.java
+rename to core/java/com/android/internal/pixelos/health/HealthInterface.java
+index 67ace1c89..05f0d4475 100644
+--- a/core/java/com/android/internal/lineage/health/HealthInterface.java
++++ b/core/java/com/android/internal/pixelos/health/HealthInterface.java
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.internal.lineage.health;
++package com.android.internal.pixelos.health;
+ 
+ import android.content.Context;
+ import android.os.IBinder;
+@@ -11,7 +11,7 @@ import android.os.RemoteException;
+ import android.os.ServiceManager;
+ import android.util.Log;
+ 
+-import com.android.internal.lineage.app.LineageContextConstants;
++import com.android.internal.pixelos.app.PixelOSContextConstants;
+ 
+ public class HealthInterface {
+     /**
+@@ -60,7 +60,7 @@ public class HealthInterface {
+         if (sService != null) {
+             return sService;
+         }
+-        IBinder b = ServiceManager.getService(LineageContextConstants.LINEAGE_HEALTH_INTERFACE);
++        IBinder b = ServiceManager.getService(PixelOSContextConstants.PIXELOS_HEALTH_INTERFACE);
+         sService = IHealthInterface.Stub.asInterface(b);
+         if (sService == null) {
+             Log.e(TAG, "null health service, SAD!");
+@@ -74,7 +74,7 @@ public class HealthInterface {
+      */
+     private boolean checkService() {
+         if (sService == null) {
+-            Log.w(TAG, "not connected to LineageHardwareManagerService");
++            Log.w(TAG, "not connected to PixelOSHardwareManagerService");
+             return false;
+         }
+         return true;
+diff --git a/core/java/com/android/internal/lineage/health/IHealthInterface.aidl b/core/java/com/android/internal/pixelos/health/IHealthInterface.aidl
+similarity index 96%
+rename from core/java/com/android/internal/lineage/health/IHealthInterface.aidl
+rename to core/java/com/android/internal/pixelos/health/IHealthInterface.aidl
+index a8581d995..d44cab052 100644
+--- a/core/java/com/android/internal/lineage/health/IHealthInterface.aidl
++++ b/core/java/com/android/internal/pixelos/health/IHealthInterface.aidl
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.health;
++package com.android.internal.pixelos.health;
+ 
+ /** @hide */
+ interface IHealthInterface {
+diff --git a/core/java/com/android/internal/lineage/util/ColorUtils.java b/core/java/com/android/internal/pixelos/util/ColorUtils.java
+similarity index 99%
+rename from core/java/com/android/internal/lineage/util/ColorUtils.java
+rename to core/java/com/android/internal/pixelos/util/ColorUtils.java
+index 4d3c9059c..1591603fc 100644
+--- a/core/java/com/android/internal/lineage/util/ColorUtils.java
++++ b/core/java/com/android/internal/pixelos/util/ColorUtils.java
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.internal.lineage.util;
++package com.android.internal.pixelos.util;
+ 
+ import android.app.ActivityThread;
+ 
+@@ -24,7 +24,7 @@ import android.graphics.drawable.BitmapDrawable;
+ import android.graphics.drawable.Drawable;
+ import android.util.MathUtils;
+ 
+-import com.android.internal.lineage.util.palette.Palette;
++import com.android.internal.pixelos.util.palette.Palette;
+ 
+ import java.util.Collections;
+ import java.util.Comparator;
+diff --git a/core/java/com/android/internal/lineage/util/Concierge.java b/core/java/com/android/internal/pixelos/util/Concierge.java
+similarity index 99%
+rename from core/java/com/android/internal/lineage/util/Concierge.java
+rename to core/java/com/android/internal/pixelos/util/Concierge.java
+index 4fffe7d51..a61ac100b 100644
+--- a/core/java/com/android/internal/lineage/util/Concierge.java
++++ b/core/java/com/android/internal/pixelos/util/Concierge.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.util;
++package com.android.internal.pixelos.util;
+ 
+ import android.os.Parcel;
+ 
+diff --git a/core/java/com/android/internal/lineage/util/MathUtils.java b/core/java/com/android/internal/pixelos/util/MathUtils.java
+similarity index 98%
+rename from core/java/com/android/internal/lineage/util/MathUtils.java
+rename to core/java/com/android/internal/pixelos/util/MathUtils.java
+index 6cab1063e..071416a6f 100644
+--- a/core/java/com/android/internal/lineage/util/MathUtils.java
++++ b/core/java/com/android/internal/pixelos/util/MathUtils.java
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.internal.lineage.util;
++package com.android.internal.pixelos.util;
+ 
+ public final class MathUtils {
+ 
+diff --git a/core/java/com/android/internal/lineage/util/palette/ColorCutQuantizer.java b/core/java/com/android/internal/pixelos/util/palette/ColorCutQuantizer.java
+similarity index 99%
+rename from core/java/com/android/internal/lineage/util/palette/ColorCutQuantizer.java
+rename to core/java/com/android/internal/pixelos/util/palette/ColorCutQuantizer.java
+index 308d455b4..4cb2824f3 100644
+--- a/core/java/com/android/internal/lineage/util/palette/ColorCutQuantizer.java
++++ b/core/java/com/android/internal/pixelos/util/palette/ColorCutQuantizer.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.util.palette;
++package com.android.internal.pixelos.util.palette;
+ 
+ import android.graphics.Color;
+ import android.util.TimingLogger;
+@@ -26,7 +26,7 @@ import java.util.Comparator;
+ import java.util.List;
+ import java.util.PriorityQueue;
+ 
+-import com.android.internal.lineage.util.palette.Palette.Swatch;
++import com.android.internal.pixelos.util.palette.Palette.Swatch;
+ 
+ /**
+  * An color quantizer based on the Median-cut algorithm, but optimized for picking out distinct
+diff --git a/core/java/com/android/internal/lineage/util/palette/ColorUtils.java b/core/java/com/android/internal/pixelos/util/palette/ColorUtils.java
+similarity index 99%
+rename from core/java/com/android/internal/lineage/util/palette/ColorUtils.java
+rename to core/java/com/android/internal/pixelos/util/palette/ColorUtils.java
+index 0b79e44c4..615ba32a9 100644
+--- a/core/java/com/android/internal/lineage/util/palette/ColorUtils.java
++++ b/core/java/com/android/internal/pixelos/util/palette/ColorUtils.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.util.palette;
++package com.android.internal.pixelos.util.palette;
+ 
+ import android.graphics.Color;
+ 
+diff --git a/core/java/com/android/internal/lineage/util/palette/DefaultGenerator.java b/core/java/com/android/internal/pixelos/util/palette/DefaultGenerator.java
+similarity index 98%
+rename from core/java/com/android/internal/lineage/util/palette/DefaultGenerator.java
+rename to core/java/com/android/internal/pixelos/util/palette/DefaultGenerator.java
+index a3b663a57..2040ac0d2 100644
+--- a/core/java/com/android/internal/lineage/util/palette/DefaultGenerator.java
++++ b/core/java/com/android/internal/pixelos/util/palette/DefaultGenerator.java
+@@ -14,11 +14,11 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.util.palette;
++package com.android.internal.pixelos.util.palette;
+ 
+ import java.util.List;
+ 
+-import com.android.internal.lineage.util.palette.Palette.Swatch;
++import com.android.internal.pixelos.util.palette.Palette.Swatch;
+ 
+ /**
+  * @hide
+diff --git a/core/java/com/android/internal/lineage/util/palette/Palette.java b/core/java/com/android/internal/pixelos/util/palette/Palette.java
+similarity index 99%
+rename from core/java/com/android/internal/lineage/util/palette/Palette.java
+rename to core/java/com/android/internal/pixelos/util/palette/Palette.java
+index 4d80ff7b5..5369ba82a 100644
+--- a/core/java/com/android/internal/lineage/util/palette/Palette.java
++++ b/core/java/com/android/internal/pixelos/util/palette/Palette.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.internal.lineage.util.palette;
++package com.android.internal.pixelos.util.palette;
+ 
+ import android.graphics.Bitmap;
+ import android.graphics.Color;
+diff --git a/core/res/AndroidManifest.xml b/core/res/AndroidManifest.xml
+index fc977e3c7..a7471a8b4 100644
+--- a/core/res/AndroidManifest.xml
++++ b/core/res/AndroidManifest.xml
+@@ -10612,7 +10612,7 @@
+     <attribution android:tag="GnssTimeUpdateService"
+                  android:label="@string/gnss_time_update_service"/>
+     <!-- LineageHealth -->
+-    <protected-broadcast android:name="lineageos.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE" />
++    <protected-broadcast android:name="pixelos.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE" />
+     <!-- Attribution for MusicRecognitionManagerService.
+          <p>Not for use by third-party applications.</p> -->
+     <attribution android:tag="MusicRecognitionManagerService"
+@@ -10621,19 +10621,19 @@
+     <attribution android:tag="DevicePolicyManagerService"
+         android:label="@string/device_policy_manager_service"/>
+ 
+-    <!-- LineageHardware -->
+-    <protected-broadcast android:name="lineageos.intent.action.INITIALIZE_LINEAGE_HARDWARE" />
++    <!-- PixelOSHardware -->
++    <protected-broadcast android:name="pixelos.intent.action.INITIALIZE_PIXELOS_HARDWARE" />
+ 
+     <!-- Live display -->
+-    <protected-broadcast android:name="lineageos.platform.intent.action.UPDATE_TWILIGHT_STATE" />
+-    <protected-broadcast android:name="lineageos.intent.action.INITIALIZE_LIVEDISPLAY" />
++    <protected-broadcast android:name="pixelos.platform.intent.action.UPDATE_TWILIGHT_STATE" />
++    <protected-broadcast android:name="pixelos.intent.action.INITIALIZE_LIVEDISPLAY" />
+ 
+     <!-- @hide -->
+-    <permission android:name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS"
++    <permission android:name="pixelos.permission.HARDWARE_ABSTRACTION_ACCESS"
+                 android:protectionLevel="signature|privileged" />
+ 
+     <!-- @hide  -->
+-    <permission android:name="lineageos.permission.MANAGE_LIVEDISPLAY"
++    <permission android:name="pixelos.permission.MANAGE_LIVEDISPLAY"
+                 android:protectionLevel="signature|privileged" />
+ 
+     <application android:process="system"
+diff --git a/packages/SystemUI/Android.bp b/packages/SystemUI/Android.bp
+index e1ac76ca2..32ac6a912 100644
+--- a/packages/SystemUI/Android.bp
++++ b/packages/SystemUI/Android.bp
+@@ -574,7 +574,7 @@ android_library {
+         "SurfaceEffectsComposeLib",
+         "uilatencystats_flags_core_java_lib",
+         "personalcontext_ace_visualizer",
+-        "vendor.lineage.powershare-V1-java",
++        "vendor.pixelos.powershare-V1-java",
+     ],
+     enable_ksp: true,
+     annotation_processor_flags: [
+@@ -785,7 +785,7 @@ android_library {
+         "displaylib",
+         "dynamiccolors",
+         "SurfaceEffectsComposeLib",
+-        "vendor.lineage.powershare-V1-java",
++        "vendor.pixelos.powershare-V1-java",
+     ],
+ }
+ 
+diff --git a/packages/SystemUI/CustomManifest.xml b/packages/SystemUI/CustomManifest.xml
+index 463b2ca27..ef3a075f7 100644
+--- a/packages/SystemUI/CustomManifest.xml
++++ b/packages/SystemUI/CustomManifest.xml
+@@ -23,7 +23,7 @@
+     <uses-permission android:name="android.permission.MAINLINE_NETWORK_STACK" />
+     <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+     <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
+-    <uses-permission android:name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
++    <uses-permission android:name="pixelos.permission.HARDWARE_ABSTRACTION_ACCESS" />
+ 
+     <!-- SystemUI Tuner -->
+     <application>
+diff --git a/packages/SystemUI/src/com/android/systemui/qs/tiles/PowerShareTile.java b/packages/SystemUI/src/com/android/systemui/qs/tiles/PowerShareTile.java
+index 0a74d1e5d..7b18edf0a 100644
+--- a/packages/SystemUI/src/com/android/systemui/qs/tiles/PowerShareTile.java
++++ b/packages/SystemUI/src/com/android/systemui/qs/tiles/PowerShareTile.java
+@@ -46,7 +46,7 @@ import com.android.systemui.statusbar.policy.BatteryController;
+ 
+ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
+ 
+-import vendor.lineage.powershare.IPowerShare;
++import vendor.pixelos.powershare.IPowerShare;
+ 
+ import javax.inject.Inject;
+ 
+diff --git a/packages/SystemUI/src/com/android/systemui/qs/tiles/ReadingModeTile.java b/packages/SystemUI/src/com/android/systemui/qs/tiles/ReadingModeTile.java
+index c430bd66f..e59fe95a2 100644
+--- a/packages/SystemUI/src/com/android/systemui/qs/tiles/ReadingModeTile.java
++++ b/packages/SystemUI/src/com/android/systemui/qs/tiles/ReadingModeTile.java
+@@ -39,7 +39,7 @@ import com.android.systemui.qs.logging.QSLogger;
+ import com.android.systemui.qs.tileimpl.QSTileImpl;
+ import com.android.systemui.res.R;
+ 
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
+ import com.android.internal.util.custom.PackageManagerUtils;
+ 
+ import javax.inject.Inject;
+@@ -53,7 +53,7 @@ public class ReadingModeTile extends QSTileImpl<BooleanState> {
+ 
+     private static final Intent DISPLAY_SETTINGS = new Intent("android.settings.DISPLAY_SETTINGS");
+ 
+-    private LineageHardwareManager mHardware;
++    private PixelOSHardwareManager mHardware;
+ 
+     @Inject
+     public ReadingModeTile(
+@@ -69,7 +69,7 @@ public class ReadingModeTile extends QSTileImpl<BooleanState> {
+     ) {
+         super(host, uiEventLogger, backgroundLooper, mainHandler, falsingManager, metricsLogger,
+                 statusBarStateController, activityStarter, qsLogger);
+-        mHardware = LineageHardwareManager.getInstance(mContext);
++        mHardware = PixelOSHardwareManager.getInstance(mContext);
+     }
+ 
+     @Override
+@@ -80,7 +80,7 @@ public class ReadingModeTile extends QSTileImpl<BooleanState> {
+     @Override
+     protected void handleClick(@Nullable Expandable expandable) {
+         boolean newStatus = !isReadingModeEnabled();
+-        mHardware.set(LineageHardwareManager.FEATURE_READING_ENHANCEMENT, newStatus);
++        mHardware.set(PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT, newStatus);
+         refreshState();
+     }
+ 
+@@ -91,7 +91,7 @@ public class ReadingModeTile extends QSTileImpl<BooleanState> {
+ 
+     @Override
+     public boolean isAvailable() {
+-        return mHardware.isSupported(LineageHardwareManager.FEATURE_READING_ENHANCEMENT);
++        return mHardware.isSupported(PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT);
+     }
+ 
+     @Override
+@@ -129,6 +129,6 @@ public class ReadingModeTile extends QSTileImpl<BooleanState> {
+     }
+ 
+     private boolean isReadingModeEnabled() {
+-        return mHardware.get(LineageHardwareManager.FEATURE_READING_ENHANCEMENT);
++        return mHardware.get(PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT);
+     }
+ }
+diff --git a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java
+index fe928c381..c74de52fb 100644
+--- a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java
++++ b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java
+@@ -68,7 +68,7 @@ public class ThemeOverlayApplier implements Dumpable {
+     static final String SYSUI_PACKAGE = "com.android.systemui";
+ 
+     static final String OVERLAY_BLACK_THEME =
+-            "org.lineageos.overlay.customization.blacktheme";
++            "org.pixelos.overlay.customization.blacktheme";
+ 
+     static final String OVERLAY_CATEGORY_DYNAMIC_COLOR =
+             "android.theme.customization.dynamic_color";
+diff --git a/services/core/java/com/android/server/inputmethod/InputMethodManagerService.java b/services/core/java/com/android/server/inputmethod/InputMethodManagerService.java
+index 9c79be238..cc1721e00 100644
+--- a/services/core/java/com/android/server/inputmethod/InputMethodManagerService.java
++++ b/services/core/java/com/android/server/inputmethod/InputMethodManagerService.java
+@@ -175,7 +175,7 @@ import com.android.internal.inputmethod.SoftInputShowHideReason;
+ import com.android.internal.inputmethod.StartInputFlags;
+ import com.android.internal.inputmethod.StartInputReason;
+ import com.android.internal.inputmethod.UnbindReason;
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
+ import com.android.internal.os.TransferPipe;
+ import com.android.internal.protolog.ProtoLog;
+ import com.android.internal.util.ArrayUtils;
+@@ -588,7 +588,7 @@ public final class InputMethodManagerService implements IInputMethodManagerImpl.
+     @SharedByAllUsersField
+     private IntArray mStylusIds;
+ 
+-    private LineageHardwareManager mLineageHardware;
++    private PixelOSHardwareManager mPixelOSHardware;
+ 
+     class SettingsObserver extends ContentObserver {
+         /**
+@@ -600,19 +600,19 @@ public final class InputMethodManagerService implements IInputMethodManagerImpl.
+ 
+         void registerContentObserverForAllUsers() {
+             ContentResolver resolver = mContext.getContentResolver();
+-            if (mLineageHardware.isSupported(
+-                    LineageHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE)) {
++            if (mPixelOSHardware.isSupported(
++                    PixelOSHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE)) {
+                 resolver.registerContentObserverAsUser(Settings.System.getUriFor(
+                         Settings.System.HIGH_TOUCH_POLLING_RATE_ENABLE),
+                         false, this, UserHandle.ALL);
+             }
+-            if (mLineageHardware.isSupported(
+-                    LineageHardwareManager.FEATURE_HIGH_TOUCH_SENSITIVITY)) {
++            if (mPixelOSHardware.isSupported(
++                    PixelOSHardwareManager.FEATURE_HIGH_TOUCH_SENSITIVITY)) {
+                 resolver.registerContentObserverAsUser(Settings.System.getUriFor(
+                         Settings.System.HIGH_TOUCH_SENSITIVITY_ENABLE),
+                         false, this, UserHandle.ALL);
+             }
+-            if (mLineageHardware.isSupported(LineageHardwareManager.FEATURE_TOUCH_HOVERING)) {
++            if (mPixelOSHardware.isSupported(PixelOSHardwareManager.FEATURE_TOUCH_HOVERING)) {
+                 resolver.registerContentObserverAsUser(Settings.Secure.getUriFor(
+                         Settings.Secure.FEATURE_TOUCH_HOVERING),
+                         false, this, UserHandle.ALL);
+@@ -1742,7 +1742,7 @@ public final class InputMethodManagerService implements IInputMethodManagerImpl.
+                 mSystemReady = true;
+ 
+                 // Must happen before registerContentObserverLocked
+-                mLineageHardware = LineageHardwareManager.getInstance(mContext);
++                mPixelOSHardware = PixelOSHardwareManager.getInstance(mContext);
+ 
+                 updateTouchHovering();
+                 updateTouchPollingRate();
+@@ -3233,36 +3233,36 @@ public final class InputMethodManagerService implements IInputMethodManagerImpl.
+     }
+ 
+     private void updateTouchPollingRate() {
+-        if (!mLineageHardware.isSupported(LineageHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE)) {
++        if (!mPixelOSHardware.isSupported(PixelOSHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE)) {
+             return;
+         }
+         // If user is a profile, use preference of its parent profile.
+         final int profileParentUserId = mUserManagerInternal.getProfileParentId(mCurrentImeUserId);
+         final boolean enabled = Settings.System.getIntForUser(mContext.getContentResolver(),
+                 Settings.System.HIGH_TOUCH_POLLING_RATE_ENABLE, 0, profileParentUserId) == 1;
+-        mLineageHardware.set(LineageHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE, enabled);
++        mPixelOSHardware.set(PixelOSHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE, enabled);
+     }
+ 
+     private void updateTouchSensitivity() {
+-        if (!mLineageHardware.isSupported(LineageHardwareManager.FEATURE_HIGH_TOUCH_SENSITIVITY)) {
++        if (!mPixelOSHardware.isSupported(PixelOSHardwareManager.FEATURE_HIGH_TOUCH_SENSITIVITY)) {
+             return;
+         }
+         // If user is a profile, use preference of its parent profile.
+         final int profileParentUserId = mUserManagerInternal.getProfileParentId(mCurrentImeUserId);
+         final boolean enabled = Settings.System.getIntForUser(mContext.getContentResolver(),
+                 Settings.System.HIGH_TOUCH_SENSITIVITY_ENABLE, 0, profileParentUserId) == 1;
+-        mLineageHardware.set(LineageHardwareManager.FEATURE_HIGH_TOUCH_SENSITIVITY, enabled);
++        mPixelOSHardware.set(PixelOSHardwareManager.FEATURE_HIGH_TOUCH_SENSITIVITY, enabled);
+     }
+ 
+     private void updateTouchHovering() {
+-        if (!mLineageHardware.isSupported(LineageHardwareManager.FEATURE_TOUCH_HOVERING)) {
++        if (!mPixelOSHardware.isSupported(PixelOSHardwareManager.FEATURE_TOUCH_HOVERING)) {
+             return;
+         }
+         // If user is a profile, use preference of its parent profile.
+         final int profileParentUserId = mUserManagerInternal.getProfileParentId(mCurrentImeUserId);
+         final boolean enabled = Settings.Secure.getIntForUser(mContext.getContentResolver(),
+                 Settings.Secure.FEATURE_TOUCH_HOVERING, 0, profileParentUserId) == 1;
+-        mLineageHardware.set(LineageHardwareManager.FEATURE_TOUCH_HOVERING, enabled);
++        mPixelOSHardware.set(PixelOSHardwareManager.FEATURE_TOUCH_HOVERING, enabled);
+     }
+ 
+     @GuardedBy("ImfLock.class")
+diff --git a/services/core/java/com/android/server/lineage/LineageBaseFeature.java b/services/core/java/com/android/server/pixelos/LineageBaseFeature.java
+similarity index 97%
+rename from services/core/java/com/android/server/lineage/LineageBaseFeature.java
+rename to services/core/java/com/android/server/pixelos/LineageBaseFeature.java
+index c8a915e1e..f079dc353 100644
+--- a/services/core/java/com/android/server/lineage/LineageBaseFeature.java
++++ b/services/core/java/com/android/server/pixelos/LineageBaseFeature.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.server.lineage;
++package com.android.server.pixelos;
+ 
+ import android.content.ContentResolver;
+ import android.content.Context;
+@@ -22,7 +22,7 @@ import android.net.Uri;
+ import android.os.Handler;
+ import android.os.UserHandle;
+ 
+-import com.android.server.lineage.common.UserContentObserver;
++import com.android.server.pixelos.common.UserContentObserver;
+ 
+ import java.io.PrintWriter;
+ 
+diff --git a/services/core/java/com/android/server/lineage/LineageHardwareService.java b/services/core/java/com/android/server/pixelos/PixelOSHardwareService.java
+similarity index 74%
+rename from services/core/java/com/android/server/lineage/LineageHardwareService.java
+rename to services/core/java/com/android/server/pixelos/PixelOSHardwareService.java
+index c5e8d03cb..ff430a5db 100644
+--- a/services/core/java/com/android/server/lineage/LineageHardwareService.java
++++ b/services/core/java/com/android/server/pixelos/PixelOSHardwareService.java
+@@ -14,7 +14,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.server.lineage;
++package com.android.server.pixelos;
+ 
+ import android.content.Context;
+ import android.content.Intent;
+@@ -29,39 +29,39 @@ import com.android.server.display.color.DisplayTransformManager;
+ import com.android.server.LocalServices;
+ import com.android.server.SystemService;
+ 
+-import com.android.internal.lineage.hardware.ILineageHardwareService;
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
+-import com.android.internal.lineage.hardware.DisplayMode;
+-import com.android.internal.lineage.hardware.HSIC;
++import com.android.internal.pixelos.hardware.IPixelOSHardwareService;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
++import com.android.internal.pixelos.hardware.DisplayMode;
++import com.android.internal.pixelos.hardware.HSIC;
+ import java.io.File;
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.List;
+ 
+-import com.android.internal.lineage.app.LineageContextConstants;
+-import com.android.internal.lineage.hardware.AdaptiveBacklight;
+-import com.android.internal.lineage.hardware.AutoContrast;
+-import com.android.internal.lineage.hardware.ColorBalance;
+-import com.android.internal.lineage.hardware.ColorEnhancement;
+-import com.android.internal.lineage.hardware.DisplayColorCalibration;
+-import com.android.internal.lineage.hardware.DisplayModeControl;
+-import com.android.internal.lineage.hardware.PictureAdjustment;
+-import com.android.internal.lineage.hardware.ReadingEnhancement;
+-import com.android.internal.lineage.hardware.SunlightEnhancement;
++import com.android.internal.pixelos.app.PixelOSContextConstants;
++import com.android.internal.pixelos.hardware.AdaptiveBacklight;
++import com.android.internal.pixelos.hardware.AutoContrast;
++import com.android.internal.pixelos.hardware.ColorBalance;
++import com.android.internal.pixelos.hardware.ColorEnhancement;
++import com.android.internal.pixelos.hardware.DisplayColorCalibration;
++import com.android.internal.pixelos.hardware.DisplayModeControl;
++import com.android.internal.pixelos.hardware.PictureAdjustment;
++import com.android.internal.pixelos.hardware.ReadingEnhancement;
++import com.android.internal.pixelos.hardware.SunlightEnhancement;
+ 
+ import static com.android.server.display.color.DisplayTransformManager.LEVEL_COLOR_MATRIX_NIGHT_DISPLAY;
+ import static com.android.server.display.color.DisplayTransformManager.LEVEL_COLOR_MATRIX_GRAYSCALE;
+ 
+ /** @hide */
+-public class LineageHardwareService extends SystemService {
++public class PixelOSHardwareService extends SystemService {
+ 
+     private static final boolean DEBUG = true;
+-    private static final String TAG = LineageHardwareService.class.getSimpleName();
++    private static final String TAG = PixelOSHardwareService.class.getSimpleName();
+ 
+     private final Context mContext;
+-    private final LineageHardwareInterface mLineageHwImpl;
++    private final PixelOSHardwareInterface mLineageHwImpl;
+ 
+-    private interface LineageHardwareInterface {
++    private interface PixelOSHardwareInterface {
+         public int getSupportedFeatures();
+         public boolean get(int feature);
+         public boolean set(int feature, boolean enable);
+@@ -88,7 +88,7 @@ public class LineageHardwareService extends SystemService {
+         public List<Range<Float>> getPictureAdjustmentRanges();
+     }
+ 
+-    private class LegacyLineageHardware implements LineageHardwareInterface {
++    private class LegacyPixelOSHardware implements PixelOSHardwareInterface {
+ 
+         private int mSupportedFeatures = 0;
+ 
+@@ -123,31 +123,31 @@ public class LineageHardwareService extends SystemService {
+         private int[] mCurColors = { MAX, MAX, MAX };
+         private boolean mReadingEnhancementEnabled;
+ 
+-        public LegacyLineageHardware() {
++        public LegacyPixelOSHardware() {
+             mAcceleratedTransform = mContext.getResources().getBoolean(
+                     com.android.internal.R.bool.config_setColorTransformAccelerated);
+             if (AdaptiveBacklight.isSupported())
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT;
+             if (ColorEnhancement.isSupported())
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_COLOR_ENHANCEMENT;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_COLOR_ENHANCEMENT;
+             if (DisplayColorCalibration.isSupported())
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION;
+             if (ReadingEnhancement.isSupported())
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_READING_ENHANCEMENT;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT;
+             if (SunlightEnhancement.isSupported())
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT;
+             if (AutoContrast.isSupported())
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_AUTO_CONTRAST;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_AUTO_CONTRAST;
+             if (DisplayModeControl.isSupported())
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_DISPLAY_MODES;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_DISPLAY_MODES;
+             if (ColorBalance.isSupported())
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_COLOR_BALANCE;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_COLOR_BALANCE;
+             if (PictureAdjustment.isSupported())
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_PICTURE_ADJUSTMENT;
+             if (mAcceleratedTransform) {
+                 mDTMService = LocalServices.getService(DisplayTransformManager.class);
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION;
+-                mSupportedFeatures |= LineageHardwareManager.FEATURE_READING_ENHANCEMENT;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION;
++                mSupportedFeatures |= PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT;
+             }
+         }
+ 
+@@ -157,17 +157,17 @@ public class LineageHardwareService extends SystemService {
+ 
+         public boolean get(int feature) {
+             switch(feature) {
+-                case LineageHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT:
++                case PixelOSHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT:
+                     return AdaptiveBacklight.isEnabled();
+-                case LineageHardwareManager.FEATURE_AUTO_CONTRAST:
++                case PixelOSHardwareManager.FEATURE_AUTO_CONTRAST:
+                     return AutoContrast.isEnabled();
+-                case LineageHardwareManager.FEATURE_COLOR_ENHANCEMENT:
++                case PixelOSHardwareManager.FEATURE_COLOR_ENHANCEMENT:
+                     return ColorEnhancement.isEnabled();
+-                case LineageHardwareManager.FEATURE_READING_ENHANCEMENT:
++                case PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT:
+                     if (mAcceleratedTransform)
+                         return mReadingEnhancementEnabled;
+                     return ReadingEnhancement.isEnabled();
+-                case LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT:
++                case PixelOSHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT:
+                     return SunlightEnhancement.isEnabled();
+                 default:
+                     Log.e(TAG, "feature " + feature + " is not a boolean feature");
+@@ -177,13 +177,13 @@ public class LineageHardwareService extends SystemService {
+ 
+         public boolean set(int feature, boolean enable) {
+             switch(feature) {
+-                case LineageHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT:
++                case PixelOSHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT:
+                     return AdaptiveBacklight.setEnabled(enable);
+-                case LineageHardwareManager.FEATURE_AUTO_CONTRAST:
++                case PixelOSHardwareManager.FEATURE_AUTO_CONTRAST:
+                     return AutoContrast.setEnabled(enable);
+-                case LineageHardwareManager.FEATURE_COLOR_ENHANCEMENT:
++                case PixelOSHardwareManager.FEATURE_COLOR_ENHANCEMENT:
+                     return ColorEnhancement.setEnabled(enable);
+-                case LineageHardwareManager.FEATURE_READING_ENHANCEMENT:
++                case PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT:
+                     if (mAcceleratedTransform) {
+                         mReadingEnhancementEnabled = enable;
+                         mDTMService.setColorMatrix(LEVEL_COLOR_MATRIX_READING,
+@@ -191,7 +191,7 @@ public class LineageHardwareService extends SystemService {
+                         return true;
+                     }
+                     return ReadingEnhancement.setEnabled(enable);
+-                case LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT:
++                case PixelOSHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT:
+                     return SunlightEnhancement.setEnabled(enable);
+                 default:
+                     Log.e(TAG, "feature " + feature + " is not a boolean feature");
+@@ -218,11 +218,11 @@ public class LineageHardwareService extends SystemService {
+ 
+         private String rgbToString(int[] rgb) {
+             StringBuilder builder = new StringBuilder();
+-            builder.append(rgb[LineageHardwareManager.COLOR_CALIBRATION_RED_INDEX]);
++            builder.append(rgb[PixelOSHardwareManager.COLOR_CALIBRATION_RED_INDEX]);
+             builder.append(" ");
+-            builder.append(rgb[LineageHardwareManager.COLOR_CALIBRATION_GREEN_INDEX]);
++            builder.append(rgb[PixelOSHardwareManager.COLOR_CALIBRATION_GREEN_INDEX]);
+             builder.append(" ");
+-            builder.append(rgb[LineageHardwareManager.COLOR_CALIBRATION_BLUE_INDEX]);
++            builder.append(rgb[PixelOSHardwareManager.COLOR_CALIBRATION_BLUE_INDEX]);
+             return builder.toString();
+         }
+ 
+@@ -251,12 +251,12 @@ public class LineageHardwareService extends SystemService {
+                 return null;
+             }
+             int[] currentCalibration = new int[5];
+-            currentCalibration[LineageHardwareManager.COLOR_CALIBRATION_RED_INDEX] = rgb[0];
+-            currentCalibration[LineageHardwareManager.COLOR_CALIBRATION_GREEN_INDEX] = rgb[1];
+-            currentCalibration[LineageHardwareManager.COLOR_CALIBRATION_BLUE_INDEX] = rgb[2];
+-            currentCalibration[LineageHardwareManager.COLOR_CALIBRATION_MIN_INDEX] =
++            currentCalibration[PixelOSHardwareManager.COLOR_CALIBRATION_RED_INDEX] = rgb[0];
++            currentCalibration[PixelOSHardwareManager.COLOR_CALIBRATION_GREEN_INDEX] = rgb[1];
++            currentCalibration[PixelOSHardwareManager.COLOR_CALIBRATION_BLUE_INDEX] = rgb[2];
++            currentCalibration[PixelOSHardwareManager.COLOR_CALIBRATION_MIN_INDEX] =
+                 mAcceleratedTransform ? MIN : DisplayColorCalibration.getMinValue();
+-            currentCalibration[LineageHardwareManager.COLOR_CALIBRATION_MAX_INDEX] =
++            currentCalibration[PixelOSHardwareManager.COLOR_CALIBRATION_MAX_INDEX] =
+                 mAcceleratedTransform ? MAX : DisplayColorCalibration.getMaxValue();
+             return currentCalibration;
+         }
+@@ -326,24 +326,24 @@ public class LineageHardwareService extends SystemService {
+         }
+     }
+ 
+-    private LineageHardwareInterface getImpl(Context context) {
+-        return new LegacyLineageHardware();
++    private PixelOSHardwareInterface getImpl(Context context) {
++        return new LegacyPixelOSHardware();
+     }
+ 
+-    public LineageHardwareService(Context context) {
++    public PixelOSHardwareService(Context context) {
+         super(context);
+         mContext = context;
+         mLineageHwImpl = getImpl(context);
+-        publishBinderService(LineageContextConstants.LINEAGE_HARDWARE_SERVICE, mService);
++        publishBinderService(PixelOSContextConstants.PIXELOS_HARDWARE_SERVICE, mService);
+     }
+ 
+     @Override
+     public void onBootPhase(int phase) {
+         if (phase == PHASE_BOOT_COMPLETED) {
+-            Intent intent = new Intent("lineageos.intent.action.INITIALIZE_LINEAGE_HARDWARE");
++            Intent intent = new Intent("pixelos.intent.action.INITIALIZE_PIXELOS_HARDWARE");
+             intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
+             mContext.sendBroadcastAsUser(intent, UserHandle.ALL,
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS");
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS");
+         }
+     }
+ 
+@@ -351,7 +351,7 @@ public class LineageHardwareService extends SystemService {
+     public void onStart() {
+     }
+ 
+-    private final IBinder mService = new ILineageHardwareService.Stub() {
++    private final IBinder mService = new IPixelOSHardwareService.Stub() {
+ 
+         private boolean isSupported(int feature) {
+             return (getSupportedFeatures() & feature) == feature;
+@@ -360,14 +360,14 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int getSupportedFeatures() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             return mLineageHwImpl.getSupportedFeatures();
+         }
+ 
+         @Override
+         public boolean get(int feature) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(feature)) {
+                 Log.e(TAG, "feature " + feature + " is not supported");
+                 return false;
+@@ -378,7 +378,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean set(int feature, boolean enable) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(feature)) {
+                 Log.e(TAG, "feature " + feature + " is not supported");
+                 return false;
+@@ -389,8 +389,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int[] getDisplayColorCalibration() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (!isSupported(PixelOSHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION)) {
+                 Log.e(TAG, "Display color calibration is not supported");
+                 return null;
+             }
+@@ -400,8 +400,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean setDisplayColorCalibration(int[] rgb) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (!isSupported(PixelOSHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION)) {
+                 Log.e(TAG, "Display color calibration is not supported");
+                 return false;
+             }
+@@ -415,8 +415,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean requireAdaptiveBacklightForSunlightEnhancement() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (!isSupported(LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (!isSupported(PixelOSHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT)) {
+                 Log.e(TAG, "Sunlight enhancement is not supported");
+                 return false;
+             }
+@@ -426,8 +426,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean isSunlightEnhancementSelfManaged() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (!isSupported(LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (!isSupported(PixelOSHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT)) {
+                 Log.e(TAG, "Sunlight enhancement is not supported");
+                 return false;
+             }
+@@ -437,8 +437,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public DisplayMode[] getDisplayModes() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (!isSupported(PixelOSHardwareManager.FEATURE_DISPLAY_MODES)) {
+                 Log.e(TAG, "Display modes are not supported");
+                 return null;
+             }
+@@ -448,8 +448,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public DisplayMode getCurrentDisplayMode() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (!isSupported(PixelOSHardwareManager.FEATURE_DISPLAY_MODES)) {
+                 Log.e(TAG, "Display modes are not supported");
+                 return null;
+             }
+@@ -459,8 +459,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public DisplayMode getDefaultDisplayMode() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (!isSupported(PixelOSHardwareManager.FEATURE_DISPLAY_MODES)) {
+                 Log.e(TAG, "Display modes are not supported");
+                 return null;
+             }
+@@ -470,8 +470,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean setDisplayMode(DisplayMode mode, boolean makeDefault) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (!isSupported(PixelOSHardwareManager.FEATURE_DISPLAY_MODES)) {
+                 Log.e(TAG, "Display modes are not supported");
+                 return false;
+             }
+@@ -481,8 +481,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int getColorBalanceMin() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (isSupported(LineageHardwareManager.FEATURE_COLOR_BALANCE)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (isSupported(PixelOSHardwareManager.FEATURE_COLOR_BALANCE)) {
+                 return mLineageHwImpl.getColorBalanceMin();
+             }
+             return 0;
+@@ -491,8 +491,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int getColorBalanceMax() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (isSupported(LineageHardwareManager.FEATURE_COLOR_BALANCE)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (isSupported(PixelOSHardwareManager.FEATURE_COLOR_BALANCE)) {
+                 return mLineageHwImpl.getColorBalanceMax();
+             }
+             return 0;
+@@ -501,8 +501,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int getColorBalance() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (isSupported(LineageHardwareManager.FEATURE_COLOR_BALANCE)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (isSupported(PixelOSHardwareManager.FEATURE_COLOR_BALANCE)) {
+                 return mLineageHwImpl.getColorBalance();
+             }
+             return 0;
+@@ -511,8 +511,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean setColorBalance(int value) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (isSupported(LineageHardwareManager.FEATURE_COLOR_BALANCE)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (isSupported(PixelOSHardwareManager.FEATURE_COLOR_BALANCE)) {
+                 return mLineageHwImpl.setColorBalance(value);
+             }
+             return false;
+@@ -521,8 +521,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public HSIC getPictureAdjustment() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (isSupported(LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (isSupported(PixelOSHardwareManager.FEATURE_PICTURE_ADJUSTMENT)) {
+                 return mLineageHwImpl.getPictureAdjustment();
+             }
+             return new HSIC(0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+@@ -531,8 +531,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public HSIC getDefaultPictureAdjustment() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (isSupported(LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (isSupported(PixelOSHardwareManager.FEATURE_PICTURE_ADJUSTMENT)) {
+                 return mLineageHwImpl.getDefaultPictureAdjustment();
+             }
+             return new HSIC(0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+@@ -541,8 +541,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean setPictureAdjustment(HSIC hsic) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (isSupported(LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT) && hsic != null) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (isSupported(PixelOSHardwareManager.FEATURE_PICTURE_ADJUSTMENT) && hsic != null) {
+                 return mLineageHwImpl.setPictureAdjustment(hsic);
+             }
+             return false;
+@@ -551,8 +551,8 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public float[] getPictureAdjustmentRanges() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+-            if (isSupported(LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT)) {
++                    "pixelos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++            if (isSupported(PixelOSHardwareManager.FEATURE_PICTURE_ADJUSTMENT)) {
+                 final List<Range<Float>> r = mLineageHwImpl.getPictureAdjustmentRanges();
+                 return new float[] {
+                         r.get(0).getLower(), r.get(0).getUpper(),
+diff --git a/services/core/java/com/android/server/lineage/common/UserContentObserver.java b/services/core/java/com/android/server/pixelos/common/UserContentObserver.java
+similarity index 98%
+rename from services/core/java/com/android/server/lineage/common/UserContentObserver.java
+rename to services/core/java/com/android/server/pixelos/common/UserContentObserver.java
+index c33b1fb95..300ace3e7 100644
+--- a/services/core/java/com/android/server/lineage/common/UserContentObserver.java
++++ b/services/core/java/com/android/server/pixelos/common/UserContentObserver.java
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License
+  */
+-package com.android.server.lineage.common;
++package com.android.server.pixelos.common;
+ 
+ import android.app.ActivityManagerNative;
+ import android.app.IUserSwitchObserver;
+diff --git a/services/core/java/com/android/server/lineage/display/AmbientLuxObserver.java b/services/core/java/com/android/server/pixelos/display/AmbientLuxObserver.java
+similarity index 99%
+rename from services/core/java/com/android/server/lineage/display/AmbientLuxObserver.java
+rename to services/core/java/com/android/server/pixelos/display/AmbientLuxObserver.java
+index 604f8c36c..9e04f939e 100644
+--- a/services/core/java/com/android/server/lineage/display/AmbientLuxObserver.java
++++ b/services/core/java/com/android/server/pixelos/display/AmbientLuxObserver.java
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.server.lineage.display;
++package com.android.server.pixelos.display;
+ 
+ import android.content.Context;
+ import android.hardware.Sensor;
+diff --git a/services/core/java/com/android/server/lineage/display/ColorTemperatureController.java b/services/core/java/com/android/server/pixelos/display/ColorTemperatureController.java
+similarity index 93%
+rename from services/core/java/com/android/server/lineage/display/ColorTemperatureController.java
+rename to services/core/java/com/android/server/pixelos/display/ColorTemperatureController.java
+index 1dbcd025e..1949a67f4 100644
+--- a/services/core/java/com/android/server/lineage/display/ColorTemperatureController.java
++++ b/services/core/java/com/android/server/pixelos/display/ColorTemperatureController.java
+@@ -14,7 +14,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.server.lineage.display;
++package com.android.server.pixelos.display;
+ 
+ import android.animation.ValueAnimator;
+ import android.animation.ValueAnimator.AnimatorUpdateListener;
+@@ -27,20 +27,20 @@ import android.util.Range;
+ import android.util.Slog;
+ import android.view.animation.AccelerateDecelerateInterpolator;
+ 
+-import com.android.server.lineage.display.TwilightTracker.TwilightState;
++import com.android.server.pixelos.display.TwilightTracker.TwilightState;
+ 
+ import java.io.PrintWriter;
+ import java.util.BitSet;
+ 
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
+-import com.android.internal.lineage.hardware.LiveDisplayManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
++import com.android.internal.pixelos.hardware.LiveDisplayManager;
+ import android.provider.Settings;
+-import com.android.internal.lineage.util.ColorUtils;
++import com.android.internal.pixelos.util.ColorUtils;
+ 
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_AUTO;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_DAY;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_NIGHT;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_OFF;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_AUTO;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_DAY;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_NIGHT;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_OFF;
+ 
+ public class ColorTemperatureController extends LiveDisplayFeature {
+ 
+@@ -62,7 +62,7 @@ public class ColorTemperatureController extends LiveDisplayFeature {
+     private AccelerateDecelerateInterpolator mInterpolator;
+     private ValueAnimator mAnimator;
+ 
+-    private final LineageHardwareManager mHardware;
++    private final PixelOSHardwareManager mHardware;
+ 
+     private static final long TWILIGHT_ADJUSTMENT_TIME = DateUtils.HOUR_IN_MILLIS / 2;
+ 
+@@ -75,10 +75,10 @@ public class ColorTemperatureController extends LiveDisplayFeature {
+             Handler handler, DisplayHardwareController displayHardware) {
+         super(context, handler);
+         mDisplayHardware = displayHardware;
+-        mHardware = LineageHardwareManager.getInstance(mContext);
++        mHardware = PixelOSHardwareManager.getInstance(mContext);
+ 
+         mUseColorBalance = mHardware
+-                .isSupported(LineageHardwareManager.FEATURE_COLOR_BALANCE);
++                .isSupported(PixelOSHardwareManager.FEATURE_COLOR_BALANCE);
+         mColorBalanceRange = mHardware.getColorBalanceRange();
+ 
+         mUseTemperatureAdjustment = !mNightDisplayAvailable &&
+@@ -95,7 +95,7 @@ public class ColorTemperatureController extends LiveDisplayFeature {
+                 mContext.getResources().getInteger(
+                         com.android.internal.R.integer.config_maxColorTemperature));
+ 
+-        mColorBalanceCurve = com.android.internal.lineage.util.MathUtils.powerCurve(
++        mColorBalanceCurve = com.android.internal.pixelos.util.MathUtils.powerCurve(
+                 mColorTemperatureRange.getLower(),
+                 mDefaultDayTemperature,
+                 mColorTemperatureRange.getUpper());
+@@ -258,7 +258,7 @@ public class ColorTemperatureController extends LiveDisplayFeature {
+      * correct configuration at the device level!
+      */
+     private int mapColorTemperatureToBalance(int temperature) {
+-        double z = com.android.internal.lineage.util.MathUtils.powerCurveToLinear(mColorBalanceCurve, temperature);
++        double z = com.android.internal.pixelos.util.MathUtils.powerCurveToLinear(mColorBalanceCurve, temperature);
+         return Math.round(MathUtils.lerp((float)mColorBalanceRange.getLower(),
+                 (float)mColorBalanceRange.getUpper(), (float)z));
+     }
+diff --git a/services/core/java/com/android/server/lineage/display/DisplayHardwareController.java b/services/core/java/com/android/server/pixelos/display/DisplayHardwareController.java
+similarity index 94%
+rename from services/core/java/com/android/server/lineage/display/DisplayHardwareController.java
+rename to services/core/java/com/android/server/pixelos/display/DisplayHardwareController.java
+index 830a37f33..726e8bb18 100644
+--- a/services/core/java/com/android/server/lineage/display/DisplayHardwareController.java
++++ b/services/core/java/com/android/server/pixelos/display/DisplayHardwareController.java
+@@ -14,7 +14,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.server.lineage.display;
++package com.android.server.pixelos.display;
+ 
+ import android.animation.FloatArrayEvaluator;
+ import android.animation.ValueAnimator;
+@@ -35,13 +35,13 @@ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.BitSet;
+ 
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
+-import com.android.internal.lineage.hardware.LiveDisplayManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
++import com.android.internal.pixelos.hardware.LiveDisplayManager;
+ import android.provider.Settings;
+ 
+ public class DisplayHardwareController extends LiveDisplayFeature {
+ 
+-    private final LineageHardwareManager mHardware;
++    private final PixelOSHardwareManager mHardware;
+ 
+     // hardware capabilities
+     private final boolean mUseAutoContrast;
+@@ -83,33 +83,33 @@ public class DisplayHardwareController extends LiveDisplayFeature {
+     public DisplayHardwareController(Context context, Handler handler) {
+         super(context, handler);
+ 
+-        mHardware = LineageHardwareManager.getInstance(mContext);
++        mHardware = PixelOSHardwareManager.getInstance(mContext);
+         mUseCABC = mHardware
+-                .isSupported(LineageHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT);
++                .isSupported(PixelOSHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT);
+         mDefaultCABC = mContext.getResources().getBoolean(
+                 com.android.internal.R.bool.config_defaultCABC);
+ 
+         mUseColorEnhancement = mHardware
+-                .isSupported(LineageHardwareManager.FEATURE_COLOR_ENHANCEMENT);
++                .isSupported(PixelOSHardwareManager.FEATURE_COLOR_ENHANCEMENT);
+         mDefaultColorEnhancement = mContext.getResources().getBoolean(
+                 com.android.internal.R.bool.config_defaultColorEnhancement);
+ 
+         mUseAutoContrast = mHardware
+-                .isSupported(LineageHardwareManager.FEATURE_AUTO_CONTRAST);
++                .isSupported(PixelOSHardwareManager.FEATURE_AUTO_CONTRAST);
+         mDefaultAutoContrast = mContext.getResources().getBoolean(
+                 com.android.internal.R.bool.config_defaultAutoContrast);
+ 
+         mUseColorAdjustment = mHardware
+-                .isSupported(LineageHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION);
++                .isSupported(PixelOSHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION);
+ 
+         mUseDisplayModes = mHardware
+-                .isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES);
++                .isSupported(PixelOSHardwareManager.FEATURE_DISPLAY_MODES);
+ 
+         mUseReaderMode = mHardware
+-                .isSupported(LineageHardwareManager.FEATURE_READING_ENHANCEMENT);
++                .isSupported(PixelOSHardwareManager.FEATURE_READING_ENHANCEMENT);
+ 
+         mUseAntiFlicker = mHardware
+-                .isSupported(LineageHardwareManager.FEATURE_ANTI_FLICKER);
++                .isSupported(PixelOSHardwareManager.FEATURE_ANTI_FLICKER);
+         mDefaultAntiFlicker = mContext.getResources().getBoolean(
+                 com.android.internal.R.bool.config_defaultAntiFlicker);
+ 
+@@ -251,7 +251,7 @@ public class DisplayHardwareController extends LiveDisplayFeature {
+         if (!mUseAutoContrast) {
+             return;
+         }
+-        mHardware.set(LineageHardwareManager.FEATURE_AUTO_CONTRAST, isAutoContrastEnabled());
++        mHardware.set(PixelOSHardwareManager.FEATURE_AUTO_CONTRAST, isAutoContrastEnabled());
+     }
+ 
+     /**
+@@ -261,7 +261,7 @@ public class DisplayHardwareController extends LiveDisplayFeature {
+         if (!mUseColorEnhancement) {
+             return;
+         }
+-        mHardware.set(LineageHardwareManager.FEATURE_COLOR_ENHANCEMENT,
++        mHardware.set(PixelOSHardwareManager.FEATURE_COLOR_ENHANCEMENT,
+                 (!isLowPowerMode() || mDefaultColorEnhancement) && isColorEnhancementEnabled());
+     }
+ 
+@@ -272,7 +272,7 @@ public class DisplayHardwareController extends LiveDisplayFeature {
+         if (!mUseCABC) {
+             return;
+         }
+-        mHardware.set(LineageHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT, isCABCEnabled());
++        mHardware.set(PixelOSHardwareManager.FEATURE_ADAPTIVE_BACKLIGHT, isCABCEnabled());
+     }
+ 
+     private synchronized void updateColorAdjustment() {
+@@ -303,7 +303,7 @@ public class DisplayHardwareController extends LiveDisplayFeature {
+         if (!mUseAntiFlicker) {
+             return;
+         }
+-        mHardware.set(LineageHardwareManager.FEATURE_ANTI_FLICKER, isAntiFlickerEnabled());
++        mHardware.set(PixelOSHardwareManager.FEATURE_ANTI_FLICKER, isAntiFlickerEnabled());
+     }
+ 
+     /**
+diff --git a/services/core/java/com/android/server/lineage/display/LiveDisplayFeature.java b/services/core/java/com/android/server/pixelos/display/LiveDisplayFeature.java
+similarity index 91%
+rename from services/core/java/com/android/server/lineage/display/LiveDisplayFeature.java
+rename to services/core/java/com/android/server/pixelos/display/LiveDisplayFeature.java
+index 226ac8017..72851cb55 100644
+--- a/services/core/java/com/android/server/lineage/display/LiveDisplayFeature.java
++++ b/services/core/java/com/android/server/pixelos/display/LiveDisplayFeature.java
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.server.lineage.display;
++package com.android.server.pixelos.display;
+ 
+ import android.content.ContentResolver;
+ import android.content.Context;
+@@ -23,19 +23,19 @@ import android.os.Handler;
+ import android.os.UserHandle;
+ import android.util.Log;
+ 
+-import com.android.server.lineage.common.UserContentObserver;
+-import com.android.server.lineage.display.LiveDisplayService.State;
+-import com.android.server.lineage.display.TwilightTracker.TwilightState;
++import com.android.server.pixelos.common.UserContentObserver;
++import com.android.server.pixelos.display.LiveDisplayService.State;
++import com.android.server.pixelos.display.TwilightTracker.TwilightState;
+ 
+ import java.io.PrintWriter;
+ import java.util.BitSet;
+ 
+ import android.provider.Settings;
+ 
+-import static com.android.server.lineage.display.LiveDisplayService.ALL_CHANGED;
+-import static com.android.server.lineage.display.LiveDisplayService.DISPLAY_CHANGED;
+-import static com.android.server.lineage.display.LiveDisplayService.MODE_CHANGED;
+-import static com.android.server.lineage.display.LiveDisplayService.TWILIGHT_CHANGED;
++import static com.android.server.pixelos.display.LiveDisplayService.ALL_CHANGED;
++import static com.android.server.pixelos.display.LiveDisplayService.DISPLAY_CHANGED;
++import static com.android.server.pixelos.display.LiveDisplayService.MODE_CHANGED;
++import static com.android.server.pixelos.display.LiveDisplayService.TWILIGHT_CHANGED;
+ 
+ public abstract class LiveDisplayFeature {
+ 
+diff --git a/services/core/java/com/android/server/lineage/display/LiveDisplayService.java b/services/core/java/com/android/server/pixelos/display/LiveDisplayService.java
+similarity index 91%
+rename from services/core/java/com/android/server/lineage/display/LiveDisplayService.java
+rename to services/core/java/com/android/server/pixelos/display/LiveDisplayService.java
+index 1b611406d..8079835e9 100644
+--- a/services/core/java/com/android/server/lineage/display/LiveDisplayService.java
++++ b/services/core/java/com/android/server/pixelos/display/LiveDisplayService.java
+@@ -14,7 +14,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.server.lineage.display;
++package com.android.server.pixelos.display;
+ 
+ import android.app.Notification;
+ import android.app.NotificationManager;
+@@ -38,9 +38,9 @@ import com.android.server.LocalServices;
+ import com.android.server.ServiceThread;
+ import com.android.server.SystemService;
+ 
+-import com.android.server.lineage.common.UserContentObserver;
+-import com.android.server.lineage.display.TwilightTracker.TwilightListener;
+-import com.android.server.lineage.display.TwilightTracker.TwilightState;
++import com.android.server.pixelos.common.UserContentObserver;
++import com.android.server.pixelos.display.TwilightTracker.TwilightListener;
++import com.android.server.pixelos.display.TwilightTracker.TwilightState;
+ 
+ import java.io.FileDescriptor;
+ import java.io.PrintWriter;
+@@ -50,18 +50,18 @@ import java.util.Iterator;
+ import java.util.List;
+ import java.util.Locale;
+ 
+-import com.android.internal.lineage.app.LineageContextConstants;
+-import com.android.internal.lineage.hardware.HSIC;
+-import com.android.internal.lineage.hardware.ILiveDisplayService;
+-import com.android.internal.lineage.hardware.LiveDisplayConfig;
++import com.android.internal.pixelos.app.PixelOSContextConstants;
++import com.android.internal.pixelos.hardware.HSIC;
++import com.android.internal.pixelos.hardware.ILiveDisplayService;
++import com.android.internal.pixelos.hardware.LiveDisplayConfig;
+ import android.provider.Settings;
+ 
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.FEATURE_MANAGED_OUTDOOR_MODE;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_DAY;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_FIRST;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_LAST;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_OFF;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_OUTDOOR;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.FEATURE_MANAGED_OUTDOOR_MODE;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_DAY;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_FIRST;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_LAST;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_OFF;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_OUTDOOR;
+ 
+ /**
+  * LiveDisplay is an advanced set of features for improving
+@@ -69,7 +69,7 @@ import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_OUTD
+  *
+  * The service is constructed with a set of LiveDisplayFeatures
+  * which provide capabilities such as outdoor mode, night mode,
+- * and calibration. It interacts with LineageHardwareService to relay
++ * and calibration. It interacts with PixelOSHardwareService to relay
+  * changes down to the lower layers.
+  */
+ public class LiveDisplayService extends SystemService {
+@@ -137,7 +137,7 @@ public class LiveDisplayService extends SystemService {
+ 
+     @Override
+     public void onStart() {
+-        publishBinderService(LineageContextConstants.LINEAGE_LIVEDISPLAY_SERVICE, mBinder);
++        publishBinderService(PixelOSContextConstants.PIXELOS_LIVEDISPLAY_SERVICE, mBinder);
+     }
+ 
+     @Override
+@@ -208,7 +208,7 @@ public class LiveDisplayService extends SystemService {
+ 
+             updateFeatures(ALL_CHANGED);
+ 
+-            Intent intent = new Intent("lineageos.intent.action.INITIALIZE_LIVEDISPLAY");
++            Intent intent = new Intent("pixelos.intent.action.INITIALIZE_LIVEDISPLAY");
+             intent.setPackage("com.android.systemui");
+             mContext.sendBroadcastAsUser(intent, UserHandle.SYSTEM);
+         }
+@@ -244,7 +244,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setMode(int mode) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "pixelos.permission.MANAGE_LIVEDISPLAY", null);
+             if (!mConfig.hasModeSupport()) {
+                 return false;
+             }
+@@ -259,7 +259,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setColorAdjustment(float[] adj) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "pixelos.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setColorAdjustment(adj);
+         }
+ 
+@@ -271,7 +271,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public  boolean setAutoContrastEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "pixelos.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setAutoContrastEnabled(enabled);
+         }
+ 
+@@ -283,7 +283,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setCABCEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "pixelos.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setCABCEnabled(enabled);
+         }
+ 
+@@ -295,7 +295,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setColorEnhancementEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "pixelos.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setColorEnhancementEnabled(enabled);
+         }
+ 
+@@ -307,7 +307,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setAutomaticOutdoorModeEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "pixelos.permission.MANAGE_LIVEDISPLAY", null);
+             return mOMC.setAutomaticOutdoorModeEnabled(enabled);
+         }
+ 
+@@ -319,7 +319,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setDayColorTemperature(int temperature) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "pixelos.permission.MANAGE_LIVEDISPLAY", null);
+             mCTC.setDayColorTemperature(temperature);
+             return true;
+         }
+@@ -332,7 +332,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setNightColorTemperature(int temperature) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "pixelos.permission.MANAGE_LIVEDISPLAY", null);
+             mCTC.setNightColorTemperature(temperature);
+             return true;
+         }
+@@ -380,7 +380,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setAntiFlickerEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "pixelos.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setAntiFlickerEnabled(enabled);
+         }
+     };
+diff --git a/services/core/java/com/android/server/lineage/display/OutdoorModeController.java b/services/core/java/com/android/server/pixelos/display/OutdoorModeController.java
+similarity index 92%
+rename from services/core/java/com/android/server/lineage/display/OutdoorModeController.java
+rename to services/core/java/com/android/server/pixelos/display/OutdoorModeController.java
+index 6c97e949f..626eda071 100644
+--- a/services/core/java/com/android/server/lineage/display/OutdoorModeController.java
++++ b/services/core/java/com/android/server/pixelos/display/OutdoorModeController.java
+@@ -14,11 +14,11 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.server.lineage.display;
++package com.android.server.pixelos.display;
+ 
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_AUTO;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_DAY;
+-import static com.android.internal.lineage.hardware.LiveDisplayManager.MODE_OUTDOOR;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_AUTO;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_DAY;
++import static com.android.internal.pixelos.hardware.LiveDisplayManager.MODE_OUTDOOR;
+ 
+ import android.content.Context;
+ import android.net.Uri;
+@@ -27,13 +27,13 @@ import android.os.Handler;
+ import java.io.PrintWriter;
+ import java.util.BitSet;
+ 
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
+-import com.android.internal.lineage.hardware.LiveDisplayManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
++import com.android.internal.pixelos.hardware.LiveDisplayManager;
+ import android.provider.Settings;
+ 
+ public class OutdoorModeController extends LiveDisplayFeature {
+ 
+-    private final LineageHardwareManager mHardware;
++    private final PixelOSHardwareManager mHardware;
+     private AmbientLuxObserver mLuxObserver;
+ 
+     // hardware capabilities
+@@ -55,8 +55,8 @@ public class OutdoorModeController extends LiveDisplayFeature {
+     public OutdoorModeController(Context context, Handler handler) {
+         super(context, handler);
+ 
+-        mHardware = LineageHardwareManager.getInstance(mContext);
+-        mUseOutdoorMode = mHardware.isSupported(LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT);
++        mHardware = PixelOSHardwareManager.getInstance(mContext);
++        mUseOutdoorMode = mHardware.isSupported(PixelOSHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT);
+         mSelfManaged = mUseOutdoorMode && mHardware.isSunlightEnhancementSelfManaged();
+ 
+         mDefaultOutdoorLux = mContext.getResources().getInteger(
+@@ -117,7 +117,7 @@ public class OutdoorModeController extends LiveDisplayFeature {
+         // face if they turn it back on in normal conditions
+         if (!isScreenOn() && !mSelfManaged && getMode() != MODE_OUTDOOR) {
+             mIsOutdoor = false;
+-            mHardware.set(LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT, false);
++            mHardware.set(PixelOSHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT, false);
+         }
+     }
+ 
+@@ -140,7 +140,7 @@ public class OutdoorModeController extends LiveDisplayFeature {
+             pw.println("    mIsOutdoor=" + mIsOutdoor);
+             pw.println("    mIsNight=" + isNight());
+             pw.println("    hardware state=" +
+-                    mHardware.get(LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT));
++                    mHardware.get(PixelOSHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT));
+         }
+         mLuxObserver.dump(pw);
+     }
+@@ -220,7 +220,7 @@ public class OutdoorModeController extends LiveDisplayFeature {
+                     }
+                 }
+             }
+-            mHardware.set(LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT, enabled);
++            mHardware.set(PixelOSHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT, enabled);
+         }
+     }
+ 
+diff --git a/services/core/java/com/android/server/lineage/display/PictureAdjustmentController.java b/services/core/java/com/android/server/pixelos/display/PictureAdjustmentController.java
+similarity index 93%
+rename from services/core/java/com/android/server/lineage/display/PictureAdjustmentController.java
+rename to services/core/java/com/android/server/pixelos/display/PictureAdjustmentController.java
+index d698d5861..e5fb46ea1 100644
+--- a/services/core/java/com/android/server/lineage/display/PictureAdjustmentController.java
++++ b/services/core/java/com/android/server/pixelos/display/PictureAdjustmentController.java
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package com.android.server.lineage.display;
++package com.android.server.pixelos.display;
+ 
+ import android.content.Context;
+ import android.net.Uri;
+@@ -29,17 +29,17 @@ import java.util.ArrayList;
+ import java.util.BitSet;
+ import java.util.List;
+ 
+-import com.android.internal.lineage.hardware.LineageHardwareManager;
+-import com.android.internal.lineage.hardware.DisplayMode;
+-import com.android.internal.lineage.hardware.HSIC;
+-import com.android.internal.lineage.hardware.LiveDisplayManager;
++import com.android.internal.pixelos.hardware.PixelOSHardwareManager;
++import com.android.internal.pixelos.hardware.DisplayMode;
++import com.android.internal.pixelos.hardware.HSIC;
++import com.android.internal.pixelos.hardware.LiveDisplayManager;
+ import android.provider.Settings;
+ 
+ public class PictureAdjustmentController extends LiveDisplayFeature {
+ 
+     private static final String TAG = "LiveDisplay-PAC";
+ 
+-    private final LineageHardwareManager mHardware;
++    private final PixelOSHardwareManager mHardware;
+     private final boolean mUsePictureAdjustment;
+     private final boolean mHasDisplayModes;
+ 
+@@ -47,10 +47,10 @@ public class PictureAdjustmentController extends LiveDisplayFeature {
+ 
+     public PictureAdjustmentController(Context context, Handler handler) {
+         super(context, handler);
+-        mHardware = LineageHardwareManager.getInstance(context);
+-        mHasDisplayModes = mHardware.isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES);
++        mHardware = PixelOSHardwareManager.getInstance(context);
++        mHasDisplayModes = mHardware.isSupported(PixelOSHardwareManager.FEATURE_DISPLAY_MODES);
+ 
+-        boolean usePA = mHardware.isSupported(LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT);
++        boolean usePA = mHardware.isSupported(PixelOSHardwareManager.FEATURE_PICTURE_ADJUSTMENT);
+         if (usePA) {
+             mRanges.addAll(mHardware.getPictureAdjustmentRanges());
+             if (mRanges.size() < 4) {
+diff --git a/services/core/java/com/android/server/lineage/display/TwilightCalculator.java b/services/core/java/com/android/server/pixelos/display/TwilightCalculator.java
+similarity index 98%
+rename from services/core/java/com/android/server/lineage/display/TwilightCalculator.java
+rename to services/core/java/com/android/server/pixelos/display/TwilightCalculator.java
+index 8c5ab22ea..4f227698b 100644
+--- a/services/core/java/com/android/server/lineage/display/TwilightCalculator.java
++++ b/services/core/java/com/android/server/pixelos/display/TwilightCalculator.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.server.lineage.display;
++package com.android.server.pixelos.display;
+ 
+ import android.text.format.DateUtils;
+ import android.util.FloatMath;
+diff --git a/services/core/java/com/android/server/lineage/display/TwilightTracker.java b/services/core/java/com/android/server/pixelos/display/TwilightTracker.java
+similarity index 99%
+rename from services/core/java/com/android/server/lineage/display/TwilightTracker.java
+rename to services/core/java/com/android/server/pixelos/display/TwilightTracker.java
+index e710ccd3d..11ab4933c 100644
+--- a/services/core/java/com/android/server/lineage/display/TwilightTracker.java
++++ b/services/core/java/com/android/server/pixelos/display/TwilightTracker.java
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.server.lineage.display;
++package com.android.server.pixelos.display;
+ 
+ import android.app.AlarmManager;
+ import android.app.PendingIntent;
+@@ -50,7 +50,7 @@ public final class TwilightTracker {
+     private static final String TAG = "TwilightTracker";
+     private static final boolean DEBUG = false;
+     private static final String ACTION_UPDATE_TWILIGHT_STATE =
+-            "lineageos.platform.intent.action.UPDATE_TWILIGHT_STATE";
++            "pixelos.platform.intent.action.UPDATE_TWILIGHT_STATE";
+ 
+     private final Object mLock = new Object();
+ 
+diff --git a/services/core/java/com/android/server/lineage/health/ChargingControlController.java b/services/core/java/com/android/server/pixelos/health/ChargingControlController.java
+similarity index 96%
+rename from services/core/java/com/android/server/lineage/health/ChargingControlController.java
+rename to services/core/java/com/android/server/pixelos/health/ChargingControlController.java
+index bb198beab..f99ff66ba 100644
+--- a/services/core/java/com/android/server/lineage/health/ChargingControlController.java
++++ b/services/core/java/com/android/server/pixelos/health/ChargingControlController.java
+@@ -3,10 +3,10 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.server.lineage.health;
++package com.android.server.pixelos.health;
+ 
+-import static com.android.server.lineage.health.Util.getTimeMillisFromSecondOfDay;
+-import static com.android.server.lineage.health.Util.msToString;
++import static com.android.server.pixelos.health.Util.getTimeMillisFromSecondOfDay;
++import static com.android.server.pixelos.health.Util.msToString;
+ 
+ import android.app.AlarmManager;
+ import android.content.BroadcastReceiver;
+@@ -23,21 +23,21 @@ import android.text.format.DateUtils;
+ import android.util.Log;
+ 
+ import com.android.internal.R;
+-import com.android.server.lineage.health.ccprovider.ChargingControlProvider;
+-import com.android.server.lineage.health.ccprovider.Deadline;
+-import com.android.server.lineage.health.ccprovider.Limit;
+-import com.android.server.lineage.health.ccprovider.Toggle;
++import com.android.server.pixelos.health.ccprovider.ChargingControlProvider;
++import com.android.server.pixelos.health.ccprovider.Deadline;
++import com.android.server.pixelos.health.ccprovider.Limit;
++import com.android.server.pixelos.health.ccprovider.Toggle;
+ 
+ import java.io.PrintWriter;
+ 
+ import android.provider.Settings;
+ 
+-import vendor.lineage.health.IChargingControl;
++import vendor.pixelos.health.IChargingControl;
+ 
+-import static com.android.internal.lineage.health.HealthInterface.MODE_NONE;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_AUTO;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_MANUAL;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_LIMIT;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_NONE;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_AUTO;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_MANUAL;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_LIMIT;
+ 
+ public class ChargingControlController extends LineageHealthFeature {
+     private final IChargingControl mChargingControl;
+diff --git a/services/core/java/com/android/server/lineage/health/ChargingControlNotification.java b/services/core/java/com/android/server/pixelos/health/ChargingControlNotification.java
+similarity index 97%
+rename from services/core/java/com/android/server/lineage/health/ChargingControlNotification.java
+rename to services/core/java/com/android/server/pixelos/health/ChargingControlNotification.java
+index 19dd1f0d5..f4ff210b0 100644
+--- a/services/core/java/com/android/server/lineage/health/ChargingControlNotification.java
++++ b/services/core/java/com/android/server/pixelos/health/ChargingControlNotification.java
+@@ -3,9 +3,9 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.server.lineage.health;
++package com.android.server.pixelos.health;
+ 
+-import static com.android.server.lineage.health.Util.msToString;
++import static com.android.server.pixelos.health.Util.msToString;
+ 
+ import android.app.ActivityOptions;
+ import android.app.Notification;
+@@ -27,7 +27,7 @@ public class ChargingControlNotification {
+             "com.android.settings.lineage.health.CHARGING_CONTROL_SETTINGS";
+     private static final int CHARGING_CONTROL_NOTIFICATION_ID = 1000;
+     private static final String ACTION_CHARGING_CONTROL_CANCEL_ONCE =
+-            "lineageos.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE";
++            "pixelos.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE";
+     private static final String CHARGING_CONTROL_CHANNEL_ID = "LineageHealthChargingControl";
+ 
+     private final ChargingControlController mChargingControlController;
+diff --git a/services/core/java/com/android/server/lineage/health/FastChargeController.java b/services/core/java/com/android/server/pixelos/health/FastChargeController.java
+similarity index 94%
+rename from services/core/java/com/android/server/lineage/health/FastChargeController.java
+rename to services/core/java/com/android/server/pixelos/health/FastChargeController.java
+index ff0b3a007..0ebf86a5e 100644
+--- a/services/core/java/com/android/server/lineage/health/FastChargeController.java
++++ b/services/core/java/com/android/server/pixelos/health/FastChargeController.java
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.server.lineage.health;
++package com.android.server.pixelos.health;
+ 
+ import android.content.res.Resources;
+ import android.content.ContentResolver;
+@@ -18,10 +18,10 @@ import android.util.Log;
+ import com.android.internal.util.ArrayUtils;
+ import com.android.internal.R;
+ 
+-import com.android.server.lineage.health.LineageHealthFeature;
++import com.android.server.pixelos.health.LineageHealthFeature;
+ 
+-import vendor.lineage.health.FastChargeMode;
+-import vendor.lineage.health.IFastCharge;
++import vendor.pixelos.health.FastChargeMode;
++import vendor.pixelos.health.IFastCharge;
+ 
+ import java.io.PrintWriter;
+ import java.util.stream.IntStream;
+diff --git a/services/core/java/com/android/server/lineage/health/HealthInterfaceService.java b/services/core/java/com/android/server/pixelos/health/HealthInterfaceService.java
+similarity index 94%
+rename from services/core/java/com/android/server/lineage/health/HealthInterfaceService.java
+rename to services/core/java/com/android/server/pixelos/health/HealthInterfaceService.java
+index 6289b5c61..2ccbfbccc 100644
+--- a/services/core/java/com/android/server/lineage/health/HealthInterfaceService.java
++++ b/services/core/java/com/android/server/pixelos/health/HealthInterfaceService.java
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.server.lineage.health;
++package com.android.server.pixelos.health;
+ 
+ import android.Manifest;
+ import android.content.Context;
+@@ -16,9 +16,9 @@ import com.android.server.ServiceThread;
+ 
+ import com.android.server.SystemService;
+ 
+-import com.android.internal.lineage.app.LineageContextConstants;
+-import com.android.internal.lineage.health.IHealthInterface;
+-import vendor.lineage.health.ChargingControlSupportedMode;
++import com.android.internal.pixelos.app.PixelOSContextConstants;
++import com.android.internal.pixelos.health.IHealthInterface;
++import vendor.pixelos.health.ChargingControlSupportedMode;
+ 
+ import java.io.FileDescriptor;
+ import java.io.PrintWriter;
+@@ -59,7 +59,7 @@ public class HealthInterfaceService extends SystemService {
+         }
+ 
+         if (!mFeatures.isEmpty()) {
+-            publishBinderService(LineageContextConstants.LINEAGE_HEALTH_INTERFACE, mService);
++            publishBinderService(PixelOSContextConstants.PIXELOS_HEALTH_INTERFACE, mService);
+         }
+     }
+ 
+diff --git a/services/core/java/com/android/server/lineage/health/LineageHealthFeature.java b/services/core/java/com/android/server/pixelos/health/LineageHealthFeature.java
+similarity index 90%
+rename from services/core/java/com/android/server/lineage/health/LineageHealthFeature.java
+rename to services/core/java/com/android/server/pixelos/health/LineageHealthFeature.java
+index efc5df131..5ea0ff86e 100644
+--- a/services/core/java/com/android/server/lineage/health/LineageHealthFeature.java
++++ b/services/core/java/com/android/server/pixelos/health/LineageHealthFeature.java
+@@ -15,12 +15,12 @@
+  * limitations under the License.
+  */
+ 
+-package com.android.server.lineage.health;
++package com.android.server.pixelos.health;
+ 
+ import android.content.Context;
+ import android.os.Handler;
+ 
+-import com.android.server.lineage.LineageBaseFeature;
++import com.android.server.pixelos.LineageBaseFeature;
+ 
+ public abstract class LineageHealthFeature extends LineageBaseFeature {
+     protected static final String TAG = "LineageHealth";
+diff --git a/services/core/java/com/android/server/lineage/health/Util.java b/services/core/java/com/android/server/pixelos/health/Util.java
+similarity index 98%
+rename from services/core/java/com/android/server/lineage/health/Util.java
+rename to services/core/java/com/android/server/pixelos/health/Util.java
+index c63ef83d2..62064895a 100644
+--- a/services/core/java/com/android/server/lineage/health/Util.java
++++ b/services/core/java/com/android/server/pixelos/health/Util.java
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.server.lineage.health;
++package com.android.server.pixelos.health;
+ 
+ import android.content.Context;
+ import android.text.format.DateFormat;
+diff --git a/services/core/java/com/android/server/lineage/health/ccprovider/ChargingControlProvider.java b/services/core/java/com/android/server/pixelos/health/ccprovider/ChargingControlProvider.java
+similarity index 85%
+rename from services/core/java/com/android/server/lineage/health/ccprovider/ChargingControlProvider.java
+rename to services/core/java/com/android/server/pixelos/health/ccprovider/ChargingControlProvider.java
+index 5f9cde944..1f42e43ea 100644
+--- a/services/core/java/com/android/server/lineage/health/ccprovider/ChargingControlProvider.java
++++ b/services/core/java/com/android/server/pixelos/health/ccprovider/ChargingControlProvider.java
+@@ -3,13 +3,13 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.server.lineage.health.ccprovider;
++package com.android.server.pixelos.health.ccprovider;
+ 
+ import android.content.Context;
+ import android.os.RemoteException;
+ import android.util.Log;
+ 
+-import vendor.lineage.health.IChargingControl;
++import vendor.pixelos.health.IChargingControl;
+ 
+ import java.io.PrintWriter;
+ 
+@@ -78,7 +78,7 @@ public abstract class ChargingControlProvider {
+     }
+ 
+     /**
+-     * Called when the mode is {@link com.android.internal.lineage.health.HealthInterface#MODE_LIMIT} and
++     * Called when the mode is {@link com.android.internal.pixelos.health.HealthInterface#MODE_LIMIT} and
+      * the {@link android.content.Intent#ACTION_BATTERY_CHANGED} is received.
+      *
+      * @param currentPct Current battery percentage
+@@ -90,16 +90,16 @@ public abstract class ChargingControlProvider {
+     }
+ 
+     /**
+-     * Called when the mode is {@link com.android.internal.lineage.health.HealthInterface#MODE_AUTO} or
+-     * {@link com.android.internal.lineage.health.HealthInterface#MODE_MANUAL} and the
++     * Called when the mode is {@link com.android.internal.pixelos.health.HealthInterface#MODE_AUTO} or
++     * {@link com.android.internal.pixelos.health.HealthInterface#MODE_MANUAL} and the
+      * {@link android.content.Intent#ACTION_BATTERY_CHANGED} is received.
+      *
+      * @param batteryPct Current battery percentage
+      * @param startTime  The time when the charging control should start
+      * @param targetTime The expected time when the battery should be full
+      * @param configMode The current charging control mode, either
+-     *                   {@link com.android.internal.lineage.health.HealthInterface#MODE_AUTO} or
+-     *                   {@link com.android.internal.lineage.health.HealthInterface#MODE_MANUAL}
++     *                   {@link com.android.internal.pixelos.health.HealthInterface#MODE_AUTO} or
++     *                   {@link com.android.internal.pixelos.health.HealthInterface#MODE_MANUAL}
+      * @return Whether a notification should be posted
+      */
+     protected boolean onBatteryChanged(float batteryPct, long startTime, long targetTime,
+@@ -142,16 +142,16 @@ public abstract class ChargingControlProvider {
+     /**
+      * Whether this provider supports the mode.
+      * Available modes:
+-     *     - ${@link com.android.internal.lineage.health.HealthInterface#MODE_AUTO}
+-     *     - ${@link com.android.internal.lineage.health.HealthInterface#MODE_MANUAL}
+-     *     - ${@link com.android.internal.lineage.health.HealthInterface#MODE_LIMIT}
++     *     - ${@link com.android.internal.pixelos.health.HealthInterface#MODE_AUTO}
++     *     - ${@link com.android.internal.pixelos.health.HealthInterface#MODE_MANUAL}
++     *     - ${@link com.android.internal.pixelos.health.HealthInterface#MODE_LIMIT}
+      */
+     public abstract boolean isChargingControlModeSupported(int mode);
+ 
+     /**
+      * Whether the HAL supports the mode or modes
+      *
+-     * @param mode One or more {@link vendor.lineage.health.ChargingControlSupportedMode}
++     * @param mode One or more {@link vendor.pixelos.health.ChargingControlSupportedMode}
+      * @return Whether the provider supports the modes
+      */
+     public final boolean isHALModeSupported(int mode) {
+diff --git a/services/core/java/com/android/server/lineage/health/ccprovider/Deadline.java b/services/core/java/com/android/server/pixelos/health/ccprovider/Deadline.java
+similarity index 85%
+rename from services/core/java/com/android/server/lineage/health/ccprovider/Deadline.java
+rename to services/core/java/com/android/server/pixelos/health/ccprovider/Deadline.java
+index b6c076ccd..17e2ca307 100644
+--- a/services/core/java/com/android/server/lineage/health/ccprovider/Deadline.java
++++ b/services/core/java/com/android/server/pixelos/health/ccprovider/Deadline.java
+@@ -3,18 +3,18 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.server.lineage.health.ccprovider;
++package com.android.server.pixelos.health.ccprovider;
+ 
+-import static com.android.internal.lineage.health.HealthInterface.MODE_AUTO;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_MANUAL;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_AUTO;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_MANUAL;
+ 
+-import static com.android.server.lineage.health.Util.msToString;
++import static com.android.server.pixelos.health.Util.msToString;
+ 
+ import android.content.Context;
+ import android.util.Log;
+ 
+-import vendor.lineage.health.ChargingControlSupportedMode;
+-import vendor.lineage.health.IChargingControl;
++import vendor.pixelos.health.ChargingControlSupportedMode;
++import vendor.pixelos.health.IChargingControl;
+ 
+ import java.io.PrintWriter;
+ 
+diff --git a/services/core/java/com/android/server/lineage/health/ccprovider/Limit.java b/services/core/java/com/android/server/pixelos/health/ccprovider/Limit.java
+similarity index 86%
+rename from services/core/java/com/android/server/lineage/health/ccprovider/Limit.java
+rename to services/core/java/com/android/server/pixelos/health/ccprovider/Limit.java
+index 964f2dc86..0dbe20b89 100644
+--- a/services/core/java/com/android/server/lineage/health/ccprovider/Limit.java
++++ b/services/core/java/com/android/server/pixelos/health/ccprovider/Limit.java
+@@ -3,20 +3,20 @@
+ * SPDX-License-Identifier: Apache-2.0
+ */
+ 
+-package com.android.server.lineage.health.ccprovider;
++package com.android.server.pixelos.health.ccprovider;
+ 
+-import static com.android.internal.lineage.health.HealthInterface.MODE_AUTO;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_LIMIT;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_MANUAL;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_AUTO;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_LIMIT;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_MANUAL;
+ 
+ import android.content.Context;
+ import android.util.Log;
+ 
+ import com.android.internal.R;
+ 
+-import vendor.lineage.health.ChargingControlSupportedMode;
+-import vendor.lineage.health.ChargingLimitInfo;
+-import vendor.lineage.health.IChargingControl;
++import vendor.pixelos.health.ChargingControlSupportedMode;
++import vendor.pixelos.health.ChargingLimitInfo;
++import vendor.pixelos.health.IChargingControl;
+ 
+ import java.io.PrintWriter;
+ 
+diff --git a/services/core/java/com/android/server/lineage/health/ccprovider/Toggle.java b/services/core/java/com/android/server/pixelos/health/ccprovider/Toggle.java
+similarity index 94%
+rename from services/core/java/com/android/server/lineage/health/ccprovider/Toggle.java
+rename to services/core/java/com/android/server/pixelos/health/ccprovider/Toggle.java
+index a1bd36be9..99a63771a 100644
+--- a/services/core/java/com/android/server/lineage/health/ccprovider/Toggle.java
++++ b/services/core/java/com/android/server/pixelos/health/ccprovider/Toggle.java
+@@ -3,14 +3,14 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package com.android.server.lineage.health.ccprovider;
++package com.android.server.pixelos.health.ccprovider;
+ 
+-import static com.android.internal.lineage.health.HealthInterface.MODE_AUTO;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_LIMIT;
+-import static com.android.internal.lineage.health.HealthInterface.MODE_MANUAL;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_AUTO;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_LIMIT;
++import static com.android.internal.pixelos.health.HealthInterface.MODE_MANUAL;
+ 
+-import static com.android.server.lineage.health.Util.msToString;
+-import static com.android.server.lineage.health.Util.msToHMSString;
++import static com.android.server.pixelos.health.Util.msToString;
++import static com.android.server.pixelos.health.Util.msToHMSString;
+ 
+ import android.content.Context;
+ import android.content.Intent;
+@@ -22,8 +22,8 @@ import android.util.Log;
+ 
+ import com.android.internal.R;
+ 
+-import vendor.lineage.health.ChargingControlSupportedMode;
+-import vendor.lineage.health.IChargingControl;
++import vendor.pixelos.health.ChargingControlSupportedMode;
++import vendor.pixelos.health.IChargingControl;
+ 
+ import java.io.PrintWriter;
+ import java.util.Objects;
+diff --git a/services/java/com/android/server/SystemServer.java b/services/java/com/android/server/SystemServer.java
+index 561e1d34f..5870e0dd8 100644
+--- a/services/java/com/android/server/SystemServer.java
++++ b/services/java/com/android/server/SystemServer.java
+@@ -192,8 +192,8 @@ import com.android.server.inputmethod.InputMethodManagerService;
+ import com.android.server.integrity.AppIntegrityManagerService;
+ import com.android.server.job.JobSchedulerService;
+ import com.android.server.lights.LightsService;
+-import com.android.server.lineage.display.LiveDisplayService;
+-import com.android.server.lineage.LineageHardwareService;
++import com.android.server.pixelos.display.LiveDisplayService;
++import com.android.server.pixelos.PixelOSHardwareService;
+ import com.android.server.locales.LocaleManagerService;
+ import com.android.server.location.LocationManagerService;
+ import com.android.server.location.altitude.AltitudeService;
+@@ -327,7 +327,7 @@ import com.android.server.webkit.WebViewUpdateService;
+ import com.android.server.wm.ActivityTaskManagerService;
+ import com.android.server.wm.WindowManagerGlobalLock;
+ import com.android.server.wm.WindowManagerService;
+-import com.android.server.lineage.health.HealthInterfaceService;
++import com.android.server.pixelos.health.HealthInterfaceService;
+ 
+ import dalvik.system.VMDebug;
+ import dalvik.system.VMRuntime;
+@@ -2898,9 +2898,9 @@ public final class SystemServer implements Dumpable {
+             mSystemServiceManager.startService(MediaMetricsManagerService.class);
+             t.traceEnd();
+ 
+-            // LineageHardware
+-            t.traceBegin("StartLineageHardwareService");
+-            mSystemServiceManager.startService(LineageHardwareService.class);
++            // PixelOSHardware
++            t.traceBegin("StartPixelOSHardwareService");
++            mSystemServiceManager.startService(PixelOSHardwareService.class);
+             t.traceEnd();
+ 
+             // LiveDisplay

@@ -1,0 +1,26 @@
+diff --git a/Android.bp b/Android.bp
+index 7d52419..71830ae 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -4,7 +4,7 @@
+ //
+ 
+ android_library {
+-    name: "org.lineageos.settings.resources",
++    name: "org.pixelos.settings.resources",
+     defaults: [
+         "SettingsLibDefaults",
+     ],
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 08350ee..c53eb6d 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -4,7 +4,7 @@
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:tools="http://schemas.android.com/tools"
+-    package="org.lineageos.settings.resources">
++    package="org.pixelos.settings.resources">
+ 
+     <application android:hasCode="false" />
+ </manifest>

@@ -36,3 +36,146 @@ index 0000000..843b225
 +PRODUCT_BUILD_PROP_OVERRIDES += \
 +    BuildDesc="umi-user 13 RKQ1.211001.001 V14.0.5.0.TJBMIXM release-keys" \
 +    BuildFingerprint=Xiaomi/umi_global/umi:13/RKQ1.211001.001/V14.0.5.0.TJBMIXM:user/release-keys
+diff --git a/device.mk b/device.mk
+index 56e0007..d98f86b 100644
+--- a/device.mk
++++ b/device.mk
+@@ -39,9 +39,8 @@ $(call soong_config_set,xiaomi_kona,variant_lib,//$(LOCAL_PATH):libvariant_xiaom
+ PRODUCT_PACKAGES += \
+     ApertureOverlayDevice \
+     FrameworkResOverlayDevice \
+-    LineageSettingsOverlayDevice \
+-    LineageSDKOverlayDevice \
+-    LineageSystemUIOverlayDevice \
++    PixelOSSettingsOverlayDevice \
++    PixelOSSystemUIOverlayDevice \
+     SystemUIOverlayDevice
+ 
+ # Permissions
+@@ -53,7 +52,7 @@ PRODUCT_SHIPPING_API_LEVEL := 29
+ 
+ # PowerShare
+ PRODUCT_PACKAGES += \
+-    vendor.lineage.powershare-service.default
++    vendor.pixelos.powershare-service.default
+ 
+ $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/power_supply/wireless/reverse_chg_mode)
+ 
+diff --git a/rro_overlays/ApertureOverlayDevice/AndroidManifest.xml b/rro_overlays/ApertureOverlayDevice/AndroidManifest.xml
+index 1d00c9a..4bddc64 100644
+--- a/rro_overlays/ApertureOverlayDevice/AndroidManifest.xml
++++ b/rro_overlays/ApertureOverlayDevice/AndroidManifest.xml
+@@ -4,11 +4,11 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    package="org.lineageos.aperture.overlay.device">
++    package="org.pixelos.aperture.overlay.device">
+ 
+     <overlay
+         android:isStatic="true"
+         android:priority="200"
+-        android:targetPackage="org.lineageos.aperture" />
++        android:targetPackage="org.pixelos.aperture" />
+ 
+ </manifest>
+diff --git a/rro_overlays/FrameworkResOverlayDevice/res/values/config.xml b/rro_overlays/FrameworkResOverlayDevice/res/values/config.xml
+index 6fb247c..c43f2b3 100644
+--- a/rro_overlays/FrameworkResOverlayDevice/res/values/config.xml
++++ b/rro_overlays/FrameworkResOverlayDevice/res/values/config.xml
+@@ -17,6 +17,9 @@
+ <!-- These resources are around just to allow their values to be customized
+      for different hardware and product builds.  Do not translate. -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
++    <!-- Start with Circle to Search off until the user enables it in Settings. -->
++    <bool name="config_searchAllEntrypointsEnabledDefault">false</bool>
++
+     <!-- Flag indicating whether the we should enable the automatic brightness in Settings.
+          Software implementation will be used if config_hardware_auto_brightness_available is not set -->
+     <bool name="config_automatic_brightness_available">true</bool>
+diff --git a/rro_overlays/LineageSettingsOverlayDevice/Android.bp b/rro_overlays/PixelOSSettingsOverlayDevice/Android.bp
+similarity index 77%
+rename from rro_overlays/LineageSettingsOverlayDevice/Android.bp
+rename to rro_overlays/PixelOSSettingsOverlayDevice/Android.bp
+index ec75032..6ef4240 100644
+--- a/rro_overlays/LineageSettingsOverlayDevice/Android.bp
++++ b/rro_overlays/PixelOSSettingsOverlayDevice/Android.bp
+@@ -4,6 +4,6 @@
+ //
+ 
+ runtime_resource_overlay {
+-    name: "LineageSettingsOverlayDevice",
++    name: "PixelOSSettingsOverlayDevice",
+     vendor: true,
+ }
+diff --git a/rro_overlays/LineageSettingsOverlayDevice/AndroidManifest.xml b/rro_overlays/PixelOSSettingsOverlayDevice/AndroidManifest.xml
+similarity index 85%
+rename from rro_overlays/LineageSettingsOverlayDevice/AndroidManifest.xml
+rename to rro_overlays/PixelOSSettingsOverlayDevice/AndroidManifest.xml
+index b8f34d3..cc64d6b 100644
+--- a/rro_overlays/LineageSettingsOverlayDevice/AndroidManifest.xml
++++ b/rro_overlays/PixelOSSettingsOverlayDevice/AndroidManifest.xml
+@@ -4,7 +4,7 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    package="com.android.settings.overlay.lineage.device">
++    package="com.android.settings.overlay.pixelos.device">
+ 
+     <overlay
+         android:isStatic="true"
+diff --git a/rro_overlays/LineageSettingsOverlayDevice/res/values/config.xml b/rro_overlays/PixelOSSettingsOverlayDevice/res/values/config.xml
+similarity index 100%
+rename from rro_overlays/LineageSettingsOverlayDevice/res/values/config.xml
+rename to rro_overlays/PixelOSSettingsOverlayDevice/res/values/config.xml
+diff --git a/rro_overlays/LineageSystemUIOverlayDevice/Android.bp b/rro_overlays/PixelOSSystemUIOverlayDevice/Android.bp
+similarity index 77%
+rename from rro_overlays/LineageSystemUIOverlayDevice/Android.bp
+rename to rro_overlays/PixelOSSystemUIOverlayDevice/Android.bp
+index a170e7a..119616b 100644
+--- a/rro_overlays/LineageSystemUIOverlayDevice/Android.bp
++++ b/rro_overlays/PixelOSSystemUIOverlayDevice/Android.bp
+@@ -4,6 +4,6 @@
+ //
+ 
+ runtime_resource_overlay {
+-    name: "LineageSystemUIOverlayDevice",
++    name: "PixelOSSystemUIOverlayDevice",
+     vendor: true,
+ }
+diff --git a/rro_overlays/LineageSystemUIOverlayDevice/AndroidManifest.xml b/rro_overlays/PixelOSSystemUIOverlayDevice/AndroidManifest.xml
+similarity index 85%
+rename from rro_overlays/LineageSystemUIOverlayDevice/AndroidManifest.xml
+rename to rro_overlays/PixelOSSystemUIOverlayDevice/AndroidManifest.xml
+index 080eb27..9c3dab5 100644
+--- a/rro_overlays/LineageSystemUIOverlayDevice/AndroidManifest.xml
++++ b/rro_overlays/PixelOSSystemUIOverlayDevice/AndroidManifest.xml
+@@ -4,7 +4,7 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    package="com.android.systemui.overlay.lineage.device">
++    package="com.android.systemui.overlay.pixelos.device">
+ 
+     <overlay
+         android:isStatic="true"
+diff --git a/rro_overlays/LineageSystemUIOverlayDevice/res/values/config.xml b/rro_overlays/PixelOSSystemUIOverlayDevice/res/values/config.xml
+similarity index 100%
+rename from rro_overlays/LineageSystemUIOverlayDevice/res/values/config.xml
+rename to rro_overlays/PixelOSSystemUIOverlayDevice/res/values/config.xml
+diff --git a/sepolicy/vendor/hal_lineage_powershare_default.te b/sepolicy/vendor/hal_lineage_powershare_default.te
+deleted file mode 100644
+index a9be635..0000000
+--- a/sepolicy/vendor/hal_lineage_powershare_default.te
++++ /dev/null
+@@ -1,2 +0,0 @@
+-allow hal_lineage_powershare_default sysfs_battery_supply:dir r_dir_perms;
+-allow hal_lineage_powershare_default sysfs_battery_supply:file rw_file_perms;
+diff --git a/sepolicy/vendor/hal_pixelos_powershare_default.te b/sepolicy/vendor/hal_pixelos_powershare_default.te
+new file mode 100644
+index 0000000..bcb66d0
+--- /dev/null
++++ b/sepolicy/vendor/hal_pixelos_powershare_default.te
+@@ -0,0 +1,2 @@
++allow hal_pixelos_powershare_default sysfs_battery_supply:dir r_dir_perms;
++allow hal_pixelos_powershare_default sysfs_battery_supply:file rw_file_perms;

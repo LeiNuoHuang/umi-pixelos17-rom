@@ -1,0 +1,6 @@
+id=umi_lockscreen_shade_guard
+name=Lock Screen Shade Guard for Xiaomi Mi 10 (umi)
+version=1.2
+versionCode=3
+author=LeiNuoHuang × GPT-6.2 Sol
+description=Blocks pulling down notifications and Quick Settings while locked. Toggle in Settings > Display > Lock screen. For PixelOS 17.0 20261211-2207 (build 1797026855) on Xiaomi Mi 10 (umi).

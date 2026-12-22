@@ -1,3 +1,15 @@
+diff --git a/scripts/check_boot_jars/package_allowed_list.txt b/scripts/check_boot_jars/package_allowed_list.txt
+index 37428d2..4432edb 100644
+--- a/scripts/check_boot_jars/package_allowed_list.txt
++++ b/scripts/check_boot_jars/package_allowed_list.txt
+@@ -256,6 +256,7 @@ org\.ifaa\.android\.manager.*
+ 
+ # Lineage HALs
+ vendor\.lineage\..*
++vendor\.pixelos\.(health|livedisplay|powershare|touch)
+ 
+ # Lineage adds
+ lineageos\.platform
 diff --git a/ui/build/soong.go b/ui/build/soong.go
 index 4521b4a..7689c8e 100644
 --- a/ui/build/soong.go

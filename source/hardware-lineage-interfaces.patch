@@ -1,0 +1,2983 @@
+diff --git a/biometrics/fingerprint/aidl/Android.bp b/biometrics/fingerprint/aidl/Android.bp
+index b44bde2..05311f2 100644
+--- a/biometrics/fingerprint/aidl/Android.bp
++++ b/biometrics/fingerprint/aidl/Android.bp
+@@ -29,11 +29,11 @@ lineage_hardware_biometrics_config_default {
+ }
+ 
+ cc_binary {
+-    name: "android.hardware.biometrics.fingerprint-service.lineage",
++    name: "android.hardware.biometrics.fingerprint-service.pixelos",
+     defaults: ["lineage_hardware_biometrics_config_default"],
+     relative_install_path: "hw",
+-    init_rc: ["android.hardware.biometrics.fingerprint-service.lineage.rc"],
+-    vintf_fragments: ["android.hardware.biometrics.fingerprint-service.lineage.xml"],
++    init_rc: ["android.hardware.biometrics.fingerprint-service.pixelos.rc"],
++    vintf_fragments: ["android.hardware.biometrics.fingerprint-service.pixelos.xml"],
+     srcs: [
+         "CancellationSignal.cpp",
+         "Fingerprint.cpp",
+diff --git a/biometrics/fingerprint/aidl/Session.h b/biometrics/fingerprint/aidl/Session.h
+index ee51c0d..4ba084e 100644
+--- a/biometrics/fingerprint/aidl/Session.h
++++ b/biometrics/fingerprint/aidl/Session.h
+@@ -5,7 +5,7 @@
+  */
+ 
+ #pragma once
+-#define LOG_TAG "android.hardware.biometrics.fingerprint-service.lineage"
++#define LOG_TAG "android.hardware.biometrics.fingerprint-service.pixelos"
+ 
+ #include <aidl/android/hardware/biometrics/fingerprint/BnSession.h>
+ #include <aidl/android/hardware/biometrics/fingerprint/ISessionCallback.h>
+diff --git a/biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.lineage.rc b/biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.pixelos.rc
+similarity index 88%
+rename from biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.lineage.rc
+rename to biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.pixelos.rc
+index 8c2bd70..f710afa 100644
+--- a/biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.lineage.rc
++++ b/biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.pixelos.rc
+@@ -1,4 +1,4 @@
+-service vendor.fingerprint-default /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.lineage
++service vendor.fingerprint-default /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.pixelos
+     # "class hal" causes a race condition on some devices due to files created
+     # in /data. As a workaround, postpone startup until later in boot once
+     # /data is mounted.
+diff --git a/biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.lineage.xml b/biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.pixelos.xml
+similarity index 100%
+rename from biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.lineage.xml
+rename to biometrics/fingerprint/aidl/android.hardware.biometrics.fingerprint-service.pixelos.xml
+diff --git a/camera/aidl/provider/Android.bp b/camera/aidl/provider/Android.bp
+index 5487af5..17387f5 100644
+--- a/camera/aidl/provider/Android.bp
++++ b/camera/aidl/provider/Android.bp
+@@ -6,7 +6,7 @@
+ 
+ cc_defaults {
+     name: "camera_service_aidl_defaults.lineage",
+-    vintf_fragments: ["android.hardware.camera.provider-service.lineage.xml"],
++    vintf_fragments: ["android.hardware.camera.provider-service.pixelos.xml"],
+     vendor: true,
+     relative_install_path: "hw",
+     srcs: [
+@@ -42,7 +42,7 @@ cc_binary {
+ }
+ 
+ cc_binary {
+-    name: "android.hardware.camera.provider-service.lineage",
++    name: "android.hardware.camera.provider-service.pixelos",
+     defaults: ["camera_service_aidl_defaults.lineage"],
+-    init_rc: ["android.hardware.camera.provider-service.lineage.rc"],
++    init_rc: ["android.hardware.camera.provider-service.pixelos.rc"],
+ }
+diff --git a/camera/aidl/provider/android.hardware.camera.provider-service.lineage.rc b/camera/aidl/provider/android.hardware.camera.provider-service.pixelos.rc
+similarity index 91%
+rename from camera/aidl/provider/android.hardware.camera.provider-service.lineage.rc
+rename to camera/aidl/provider/android.hardware.camera.provider-service.pixelos.rc
+index e5fbce6..f2f5412 100644
+--- a/camera/aidl/provider/android.hardware.camera.provider-service.lineage.rc
++++ b/camera/aidl/provider/android.hardware.camera.provider-service.pixelos.rc
+@@ -1,4 +1,4 @@
+-service vendor.camera.provider /vendor/bin/hw/android.hardware.camera.provider-service.lineage
++service vendor.camera.provider /vendor/bin/hw/android.hardware.camera.provider-service.pixelos
+     interface aidl android.hardware.camera.provider.ICameraProvider/internal/0
+     class hal
+     user cameraserver
+diff --git a/camera/aidl/provider/android.hardware.camera.provider-service.lineage.xml b/camera/aidl/provider/android.hardware.camera.provider-service.pixelos.xml
+similarity index 100%
+rename from camera/aidl/provider/android.hardware.camera.provider-service.lineage.xml
+rename to camera/aidl/provider/android.hardware.camera.provider-service.pixelos.xml
+diff --git a/camera/aidl/provider/service.cpp b/camera/aidl/provider/service.cpp
+index ff4d53f..48ab8c9 100644
+--- a/camera/aidl/provider/service.cpp
++++ b/camera/aidl/provider/service.cpp
+@@ -15,7 +15,7 @@
+  * limitations under the License.
+  */
+ 
+-#define LOG_TAG "android.hardware.camera.provider-service.lineage"
++#define LOG_TAG "android.hardware.camera.provider-service.pixelos"
+ 
+ #include "CameraProvider.h"
+ 
+diff --git a/compatibility_matrices/Android.bp b/compatibility_matrices/Android.bp
+index 3ed4681..e9a6b91 100644
+--- a/compatibility_matrices/Android.bp
++++ b/compatibility_matrices/Android.bp
+@@ -4,10 +4,10 @@
+ //
+ 
+ vintf_compatibility_matrix {
+-    name: "framework_compatibility_matrix.lineage.xml",
+-    stem: "compatibility_matrix.lineage.xml",
++    name: "framework_compatibility_matrix.pixelos.xml",
++    stem: "compatibility_matrix.pixelos.xml",
+     srcs: [
+-        "compatibility_matrix.lineage.xml",
++        "compatibility_matrix.pixelos.xml",
+     ],
+     product_specific: true,
+ }
+diff --git a/compatibility_matrices/compatibility_matrix.lineage.xml b/compatibility_matrices/compatibility_matrix.pixelos.xml
+similarity index 86%
+rename from compatibility_matrices/compatibility_matrix.lineage.xml
+rename to compatibility_matrices/compatibility_matrix.pixelos.xml
+index a040337..228f252 100644
+--- a/compatibility_matrices/compatibility_matrix.lineage.xml
++++ b/compatibility_matrices/compatibility_matrix.pixelos.xml
+@@ -3,18 +3,9 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <compatibility-matrix version="2.0" type="framework">
+-    <!-- Radio Config (backend) -->
+-    <hal format="hidl" optional="true">
+-        <name>lineage.hardware.radio.config</name>
+-        <version>1.0-1</version>
+-        <interface>
+-            <name>IRadioConfig</name>
+-            <instance>default</instance>
+-        </interface>
+-    </hal>
+     <!-- Charging -->
+     <hal format="aidl" optional="true">
+-        <name>vendor.lineage.health</name>
++        <name>vendor.pixelos.health</name>
+         <version>1-2</version>
+         <interface>
+             <name>IChargingControl</name>
+@@ -26,7 +17,7 @@
+         </interface>
+     </hal>
+     <hal format="aidl" optional="true">
+-        <name>vendor.lineage.powershare</name>
++        <name>vendor.pixelos.powershare</name>
+         <version>1</version>
+         <interface>
+             <name>IPowerShare</name>
+@@ -35,7 +26,7 @@
+     </hal>
+     <!-- Display -->
+     <hal format="aidl" optional="true">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <interface>
+             <name>IAdaptiveBacklight</name>
+@@ -80,7 +71,7 @@
+     </hal>
+     <!-- Touch -->
+     <hal format="aidl" optional="true">
+-        <name>vendor.lineage.touch</name>
++        <name>vendor.pixelos.touch</name>
+         <version>1</version>
+         <interface>
+             <name>IGloveMode</name>
+diff --git a/health/aidl/Android.bp b/health/aidl/Android.bp
+index ac4af0f..fc3ee49 100644
+--- a/health/aidl/Android.bp
++++ b/health/aidl/Android.bp
+@@ -5,9 +5,9 @@
+  */
+ 
+ aidl_interface {
+-    name: "vendor.lineage.health",
++    name: "vendor.pixelos.health",
+     vendor_available: true,
+-    srcs: ["vendor/lineage/health/*.aidl"],
++    srcs: ["vendor/pixelos/health/*.aidl"],
+     stability: "vintf",
+     owner: "lineage",
+ 
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/1/.hash b/health/aidl/aidl_api/vendor.lineage.health/1/.hash
+deleted file mode 100644
+index 79798d8..0000000
+--- a/health/aidl/aidl_api/vendor.lineage.health/1/.hash
++++ /dev/null
+@@ -1 +0,0 @@
+-33fe8d162b07b2c4b66feccb70a5e45628e9e241
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/2/.hash b/health/aidl/aidl_api/vendor.lineage.health/2/.hash
+deleted file mode 100644
+index 0285399..0000000
+--- a/health/aidl/aidl_api/vendor.lineage.health/2/.hash
++++ /dev/null
+@@ -1 +0,0 @@
+-745393651c0a97dde18e89afa9d77409b4896bc2
+diff --git a/health/aidl/aidl_api/vendor.pixelos.health/1/.hash b/health/aidl/aidl_api/vendor.pixelos.health/1/.hash
+new file mode 100644
+index 0000000..495f44a
+--- /dev/null
++++ b/health/aidl/aidl_api/vendor.pixelos.health/1/.hash
+@@ -0,0 +1 @@
++89b637ed9adec1b48ea50c9bd5d775fae69e943f
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/1/vendor/lineage/health/ChargingControlSupportedMode.aidl b/health/aidl/aidl_api/vendor.pixelos.health/1/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+similarity index 97%
+rename from health/aidl/aidl_api/vendor.lineage.health/1/vendor/lineage/health/ChargingControlSupportedMode.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/1/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+index b19e2cd..be89358 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/1/vendor/lineage/health/ChargingControlSupportedMode.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/1/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @Backing(type="int") @VintfStability
+ enum ChargingControlSupportedMode {
+   TOGGLE = 1,
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/1/vendor/lineage/health/IChargingControl.aidl b/health/aidl/aidl_api/vendor.pixelos.health/1/vendor/pixelos/health/IChargingControl.aidl
+similarity index 97%
+rename from health/aidl/aidl_api/vendor.lineage.health/1/vendor/lineage/health/IChargingControl.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/1/vendor/pixelos/health/IChargingControl.aidl
+index 4ea51ab..c5cea8d 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/1/vendor/lineage/health/IChargingControl.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/1/vendor/pixelos/health/IChargingControl.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @VintfStability
+ interface IChargingControl {
+   boolean getChargingEnabled();
+diff --git a/health/aidl/aidl_api/vendor.pixelos.health/2/.hash b/health/aidl/aidl_api/vendor.pixelos.health/2/.hash
+new file mode 100644
+index 0000000..b99947b
+--- /dev/null
++++ b/health/aidl/aidl_api/vendor.pixelos.health/2/.hash
+@@ -0,0 +1 @@
++3477db760ed5b1b25d91d940cf2acc1a6b83cfd4
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/ChargingControlSupportedMode.aidl b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+similarity index 97%
+rename from health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/ChargingControlSupportedMode.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+index 3d7dfe2..cfbac05 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/ChargingControlSupportedMode.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @Backing(type="int") @VintfStability
+ enum ChargingControlSupportedMode {
+   TOGGLE = (1 << 0) /* 1 */,
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/ChargingLimitInfo.aidl b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/ChargingLimitInfo.aidl
+similarity index 97%
+rename from health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/ChargingLimitInfo.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/ChargingLimitInfo.aidl
+index 63d9568..67e640c 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/ChargingLimitInfo.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/ChargingLimitInfo.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable ChargingLimitInfo {
+   int max;
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/FastChargeMode.aidl b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/FastChargeMode.aidl
+similarity index 97%
+rename from health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/FastChargeMode.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/FastChargeMode.aidl
+index 89fdbd5..52983a4 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/FastChargeMode.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/FastChargeMode.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @Backing(type="int") @VintfStability
+ enum FastChargeMode {
+   NONE = (1 << 0) /* 1 */,
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/IChargingControl.aidl b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/IChargingControl.aidl
+similarity index 90%
+rename from health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/IChargingControl.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/IChargingControl.aidl
+index 3c124a3..93cb012 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/IChargingControl.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/IChargingControl.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @VintfStability
+ interface IChargingControl {
+   boolean getChargingEnabled();
+@@ -29,6 +29,6 @@ interface IChargingControl {
+   void setChargingDeadline(in long deadline);
+   int getSupportedMode();
+   long getChargingDeadline();
+-  vendor.lineage.health.ChargingLimitInfo getChargingLimit();
+-  void setChargingLimit(in vendor.lineage.health.ChargingLimitInfo limit);
++  vendor.pixelos.health.ChargingLimitInfo getChargingLimit();
++  void setChargingLimit(in vendor.pixelos.health.ChargingLimitInfo limit);
+ }
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/IFastCharge.aidl b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/IFastCharge.aidl
+similarity index 86%
+rename from health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/IFastCharge.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/IFastCharge.aidl
+index 72d7977..fb255cc 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/IFastCharge.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/2/vendor/pixelos/health/IFastCharge.aidl
+@@ -21,10 +21,10 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @VintfStability
+ interface IFastCharge {
+   long getSupportedFastChargeModes();
+-  vendor.lineage.health.FastChargeMode getFastChargeMode();
+-  vendor.lineage.health.FastChargeMode setFastChargeMode(vendor.lineage.health.FastChargeMode mode);
++  vendor.pixelos.health.FastChargeMode getFastChargeMode();
++  vendor.pixelos.health.FastChargeMode setFastChargeMode(vendor.pixelos.health.FastChargeMode mode);
+ }
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/ChargingControlSupportedMode.aidl b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+similarity index 97%
+rename from health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/ChargingControlSupportedMode.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+index 3d7dfe2..cfbac05 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/ChargingControlSupportedMode.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @Backing(type="int") @VintfStability
+ enum ChargingControlSupportedMode {
+   TOGGLE = (1 << 0) /* 1 */,
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/ChargingLimitInfo.aidl b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/ChargingLimitInfo.aidl
+similarity index 97%
+rename from health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/ChargingLimitInfo.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/ChargingLimitInfo.aidl
+index 63d9568..67e640c 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/ChargingLimitInfo.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/ChargingLimitInfo.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable ChargingLimitInfo {
+   int max;
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/FastChargeMode.aidl b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/FastChargeMode.aidl
+similarity index 97%
+rename from health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/FastChargeMode.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/FastChargeMode.aidl
+index 89fdbd5..52983a4 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/FastChargeMode.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/FastChargeMode.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @Backing(type="int") @VintfStability
+ enum FastChargeMode {
+   NONE = (1 << 0) /* 1 */,
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/IChargingControl.aidl b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/IChargingControl.aidl
+similarity index 90%
+rename from health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/IChargingControl.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/IChargingControl.aidl
+index 3c124a3..93cb012 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/current/vendor/lineage/health/IChargingControl.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/IChargingControl.aidl
+@@ -21,7 +21,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @VintfStability
+ interface IChargingControl {
+   boolean getChargingEnabled();
+@@ -29,6 +29,6 @@ interface IChargingControl {
+   void setChargingDeadline(in long deadline);
+   int getSupportedMode();
+   long getChargingDeadline();
+-  vendor.lineage.health.ChargingLimitInfo getChargingLimit();
+-  void setChargingLimit(in vendor.lineage.health.ChargingLimitInfo limit);
++  vendor.pixelos.health.ChargingLimitInfo getChargingLimit();
++  void setChargingLimit(in vendor.pixelos.health.ChargingLimitInfo limit);
+ }
+diff --git a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/IFastCharge.aidl b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/IFastCharge.aidl
+similarity index 86%
+rename from health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/IFastCharge.aidl
+rename to health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/IFastCharge.aidl
+index 72d7977..fb255cc 100644
+--- a/health/aidl/aidl_api/vendor.lineage.health/2/vendor/lineage/health/IFastCharge.aidl
++++ b/health/aidl/aidl_api/vendor.pixelos.health/current/vendor/pixelos/health/IFastCharge.aidl
+@@ -21,10 +21,10 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ @VintfStability
+ interface IFastCharge {
+   long getSupportedFastChargeModes();
+-  vendor.lineage.health.FastChargeMode getFastChargeMode();
+-  vendor.lineage.health.FastChargeMode setFastChargeMode(vendor.lineage.health.FastChargeMode mode);
++  vendor.pixelos.health.FastChargeMode getFastChargeMode();
++  vendor.pixelos.health.FastChargeMode setFastChargeMode(vendor.pixelos.health.FastChargeMode mode);
+ }
+diff --git a/health/aidl/default/Android.bp b/health/aidl/default/Android.bp
+index 420a196..08b9140 100644
+--- a/health/aidl/default/Android.bp
++++ b/health/aidl/default/Android.bp
+@@ -54,11 +54,11 @@ cc_binary {
+ }
+ 
+ cc_binary {
+-    name: "vendor.lineage.health-service.default",
++    name: "vendor.pixelos.health-service.default",
+     vendor: true,
+     relative_install_path: "hw",
+-    init_rc: ["vendor.lineage.health-service.default.rc"],
+-    vintf_fragments: ["vendor.lineage.health-service.default.xml"],
++    init_rc: ["vendor.pixelos.health-service.default.rc"],
++    vintf_fragments: ["vendor.pixelos.health-service.default.xml"],
+     cflags: select(soong_config_variable("lineage_health", "charging_control_charging_path"), {
+         any @ flag_val: ["-DHEALTH_CHARGING_CONTROL_CHARGING_PATH=\"" + flag_val + "\""],
+         default: [],
+@@ -114,6 +114,6 @@ cc_binary {
+     shared_libs: [
+         "libbase",
+         "libbinder_ndk",
+-        "vendor.lineage.health-V2-ndk",
++        "vendor.pixelos.health-V2-ndk",
+     ],
+ }
+diff --git a/health/aidl/default/ChargingControl.cpp b/health/aidl/default/ChargingControl.cpp
+index 6865376..833cc52 100644
+--- a/health/aidl/default/ChargingControl.cpp
++++ b/health/aidl/default/ChargingControl.cpp
+@@ -11,11 +11,11 @@
+ #include <android-base/strings.h>
+ #include <fstream>
+ 
+-#define LOG_TAG "vendor.lineage.health-service.default"
++#define LOG_TAG "vendor.pixelos.health-service.default"
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace health {
+ 
+ #ifdef HEALTH_CHARGING_CONTROL_SUPPORTS_TOGGLE
+@@ -308,6 +308,6 @@ binder_status_t ChargingControl::dump(int fd, const char** /* args */, uint32_t
+ }
+ 
+ }  // namespace health
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/health/aidl/default/ChargingControl.h b/health/aidl/default/ChargingControl.h
+index ca2dabf..9d6aadf 100644
+--- a/health/aidl/default/ChargingControl.h
++++ b/health/aidl/default/ChargingControl.h
+@@ -6,16 +6,16 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/health/BnChargingControl.h>
+-#include <aidl/vendor/lineage/health/ChargingControlSupportedMode.h>
+-#include <aidl/vendor/lineage/health/ChargingLimitInfo.h>
++#include <aidl/vendor/pixelos/health/BnChargingControl.h>
++#include <aidl/vendor/pixelos/health/ChargingControlSupportedMode.h>
++#include <aidl/vendor/pixelos/health/ChargingLimitInfo.h>
+ #include <android/binder_auto_utils.h>
+ #include <android/binder_status.h>
+ #include <string>
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace health {
+ 
+ struct ChargingEnabledNode {
+@@ -50,6 +50,6 @@ struct ChargingControl : public BnChargingControl {
+ };
+ 
+ }  // namespace health
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/health/aidl/default/FastCharge.cpp b/health/aidl/default/FastCharge.cpp
+index 7b97f7a..81fc19e 100644
+--- a/health/aidl/default/FastCharge.cpp
++++ b/health/aidl/default/FastCharge.cpp
+@@ -11,11 +11,11 @@
+ #include <android-base/strings.h>
+ #include <map>
+ 
+-#define LOG_TAG "vendor.lineage.health-service.default"
++#define LOG_TAG "vendor.pixelos.health-service.default"
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace health {
+ 
+ ndk::ScopedAStatus FastCharge::getSupportedFastChargeModes(int64_t* _aidl_return) {
+@@ -78,6 +78,6 @@ binder_status_t FastCharge::dump(int fd, const char** args, uint32_t numArgs) {
+ }
+ 
+ }  // namespace health
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/health/aidl/default/FastCharge.h b/health/aidl/default/FastCharge.h
+index de8bf7b..b75d9b1 100644
+--- a/health/aidl/default/FastCharge.h
++++ b/health/aidl/default/FastCharge.h
+@@ -6,11 +6,11 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/health/BnFastCharge.h>
++#include <aidl/vendor/pixelos/health/BnFastCharge.h>
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace health {
+ 
+ class FastChargeConfig {
+@@ -71,6 +71,6 @@ class FastCharge : public BnFastCharge {
+ };
+ 
+ }  // namespace health
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/health/aidl/default/service.cpp b/health/aidl/default/service.cpp
+index a3df8f7..7f6bc60 100644
+--- a/health/aidl/default/service.cpp
++++ b/health/aidl/default/service.cpp
+@@ -11,8 +11,8 @@
+ #include <android/binder_manager.h>
+ #include <android/binder_process.h>
+ 
+-using ::aidl::vendor::lineage::health::ChargingControl;
+-using ::aidl::vendor::lineage::health::FastCharge;
++using ::aidl::vendor::pixelos::health::ChargingControl;
++using ::aidl::vendor::pixelos::health::FastCharge;
+ 
+ int main() {
+     ABinderProcess_setThreadPoolMaxThreadCount(0);
+diff --git a/health/aidl/default/vendor.lineage.health-service.default.rc b/health/aidl/default/vendor.pixelos.health-service.default.rc
+similarity index 50%
+rename from health/aidl/default/vendor.lineage.health-service.default.rc
+rename to health/aidl/default/vendor.pixelos.health-service.default.rc
+index 77bd83f..e9b3618 100644
+--- a/health/aidl/default/vendor.lineage.health-service.default.rc
++++ b/health/aidl/default/vendor.pixelos.health-service.default.rc
+@@ -1,4 +1,4 @@
+-service vendor.lineage_health /vendor/bin/hw/vendor.lineage.health-service.default
++service vendor.lineage_health /vendor/bin/hw/vendor.pixelos.health-service.default
+     class hal
+     user system
+     group system
+diff --git a/health/aidl/default/vendor.lineage.health-service.default.xml b/health/aidl/default/vendor.pixelos.health-service.default.xml
+similarity index 83%
+rename from health/aidl/default/vendor.lineage.health-service.default.xml
+rename to health/aidl/default/vendor.pixelos.health-service.default.xml
+index 148385b..b046234 100644
+--- a/health/aidl/default/vendor.lineage.health-service.default.xml
++++ b/health/aidl/default/vendor.pixelos.health-service.default.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.health</name>
++        <name>vendor.pixelos.health</name>
+         <version>2</version>
+         <fqname>IChargingControl/default</fqname>
+         <fqname>IFastCharge/default</fqname>
+diff --git a/health/aidl/vendor/lineage/health/ChargingControlSupportedMode.aidl b/health/aidl/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+similarity index 95%
+rename from health/aidl/vendor/lineage/health/ChargingControlSupportedMode.aidl
+rename to health/aidl/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+index 0b8b56f..9db4d1b 100644
+--- a/health/aidl/vendor/lineage/health/ChargingControlSupportedMode.aidl
++++ b/health/aidl/vendor/pixelos/health/ChargingControlSupportedMode.aidl
+@@ -4,7 +4,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ 
+ @Backing(type="int") @VintfStability
+ enum ChargingControlSupportedMode {
+diff --git a/health/aidl/vendor/lineage/health/ChargingLimitInfo.aidl b/health/aidl/vendor/pixelos/health/ChargingLimitInfo.aidl
+similarity index 86%
+rename from health/aidl/vendor/lineage/health/ChargingLimitInfo.aidl
+rename to health/aidl/vendor/pixelos/health/ChargingLimitInfo.aidl
+index d40c34d..5e14e1e 100644
+--- a/health/aidl/vendor/lineage/health/ChargingLimitInfo.aidl
++++ b/health/aidl/vendor/pixelos/health/ChargingLimitInfo.aidl
+@@ -4,7 +4,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ 
+ @JavaDerive(toString=true) @VintfStability
+ parcelable ChargingLimitInfo {
+diff --git a/health/aidl/vendor/lineage/health/FastChargeMode.aidl b/health/aidl/vendor/pixelos/health/FastChargeMode.aidl
+similarity index 93%
+rename from health/aidl/vendor/lineage/health/FastChargeMode.aidl
+rename to health/aidl/vendor/pixelos/health/FastChargeMode.aidl
+index 80bb726..fbc7402 100644
+--- a/health/aidl/vendor/lineage/health/FastChargeMode.aidl
++++ b/health/aidl/vendor/pixelos/health/FastChargeMode.aidl
+@@ -4,7 +4,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ 
+ @Backing(type="int") @VintfStability
+ enum FastChargeMode {
+diff --git a/health/aidl/vendor/lineage/health/IChargingControl.aidl b/health/aidl/vendor/pixelos/health/IChargingControl.aidl
+similarity index 97%
+rename from health/aidl/vendor/lineage/health/IChargingControl.aidl
+rename to health/aidl/vendor/pixelos/health/IChargingControl.aidl
+index 669a3de..f7da551 100644
+--- a/health/aidl/vendor/lineage/health/IChargingControl.aidl
++++ b/health/aidl/vendor/pixelos/health/IChargingControl.aidl
+@@ -4,9 +4,9 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ 
+-import vendor.lineage.health.ChargingLimitInfo;
++import vendor.pixelos.health.ChargingLimitInfo;
+ 
+ @VintfStability
+ interface IChargingControl {
+diff --git a/health/aidl/vendor/lineage/health/IFastCharge.aidl b/health/aidl/vendor/pixelos/health/IFastCharge.aidl
+similarity index 93%
+rename from health/aidl/vendor/lineage/health/IFastCharge.aidl
+rename to health/aidl/vendor/pixelos/health/IFastCharge.aidl
+index 6629231..fcf908e 100644
+--- a/health/aidl/vendor/lineage/health/IFastCharge.aidl
++++ b/health/aidl/vendor/pixelos/health/IFastCharge.aidl
+@@ -4,9 +4,9 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.health;
++package vendor.pixelos.health;
+ 
+-import vendor.lineage.health.FastChargeMode;
++import vendor.pixelos.health.FastChargeMode;
+ 
+ @VintfStability
+ interface IFastCharge {
+diff --git a/ir/Android.bp b/ir/Android.bp
+index 218df73..cef8ac2 100644
+--- a/ir/Android.bp
++++ b/ir/Android.bp
+@@ -4,11 +4,11 @@
+ //
+ 
+ cc_binary {
+-    name: "android.hardware.ir-service.lineage",
++    name: "android.hardware.ir-service.pixelos",
+     relative_install_path: "hw",
+     vendor: true,
+-    init_rc: ["android.hardware.ir-service.lineage.rc"],
+-    vintf_fragments: ["android.hardware.ir-service.lineage.xml"],
++    init_rc: ["android.hardware.ir-service.pixelos.rc"],
++    vintf_fragments: ["android.hardware.ir-service.pixelos.xml"],
+     srcs: [
+         "ConsumerIr.cpp",
+         "service.cpp",
+diff --git a/ir/android.hardware.ir-service.lineage.rc b/ir/android.hardware.ir-service.pixelos.rc
+similarity index 95%
+rename from ir/android.hardware.ir-service.lineage.rc
+rename to ir/android.hardware.ir-service.pixelos.rc
+index 8768700..9f1273e 100644
+--- a/ir/android.hardware.ir-service.lineage.rc
++++ b/ir/android.hardware.ir-service.pixelos.rc
+@@ -7,7 +7,7 @@ on early-boot
+     # IR device
+     chown system system /dev/lirc0
+ 
+-service vendor.ir-default /vendor/bin/hw/android.hardware.ir-service.lineage
++service vendor.ir-default /vendor/bin/hw/android.hardware.ir-service.pixelos
+     class hal
+     user system
+     group system
+diff --git a/ir/android.hardware.ir-service.lineage.xml b/ir/android.hardware.ir-service.pixelos.xml
+similarity index 100%
+rename from ir/android.hardware.ir-service.lineage.xml
+rename to ir/android.hardware.ir-service.pixelos.xml
+diff --git a/light/Android.bp b/light/Android.bp
+index e87b791..1e8c431 100644
+--- a/light/Android.bp
++++ b/light/Android.bp
+@@ -4,12 +4,12 @@
+ //
+ 
+ cc_binary {
+-    name: "android.hardware.light-service.lineage",
++    name: "android.hardware.light-service.pixelos",
+     defaults: ["hidl_defaults"],
+     vendor: true,
+     relative_install_path: "hw",
+-    init_rc: ["android.hardware.light-service.lineage.rc"],
+-    vintf_fragments: ["android.hardware.light-service.lineage.xml"],
++    init_rc: ["android.hardware.light-service.pixelos.rc"],
++    vintf_fragments: ["android.hardware.light-service.pixelos.xml"],
+     cflags: select(soong_config_variable("lineagelight", "scan_for_backlight_devices"), {
+         true: ["-DSCAN_FOR_BACKLIGHT_DEVICES"],
+         default: [],
+diff --git a/light/android.hardware.light-service.lineage.rc b/light/android.hardware.light-service.pixelos.rc
+similarity index 99%
+rename from light/android.hardware.light-service.lineage.rc
+rename to light/android.hardware.light-service.pixelos.rc
+index ea06db4..2d302ea 100644
+--- a/light/android.hardware.light-service.lineage.rc
++++ b/light/android.hardware.light-service.pixelos.rc
+@@ -256,7 +256,7 @@ on early-boot
+     chown system system /sys/class/leds/white:status/start_idx
+     chown system system /sys/class/leds/white:status/trigger
+ 
+-service vendor.light-default /vendor/bin/hw/android.hardware.light-service.lineage
++service vendor.light-default /vendor/bin/hw/android.hardware.light-service.pixelos
+     class hal
+     user system
+     group system
+diff --git a/light/android.hardware.light-service.lineage.xml b/light/android.hardware.light-service.pixelos.xml
+similarity index 100%
+rename from light/android.hardware.light-service.lineage.xml
+rename to light/android.hardware.light-service.pixelos.xml
+diff --git a/light/service.cpp b/light/service.cpp
+index 80c1a06..ce88449 100644
+--- a/light/service.cpp
++++ b/light/service.cpp
+@@ -5,7 +5,7 @@
+ 
+ #include "Lights.h"
+ 
+-#define LOG_TAG "android.hardware.light-service.lineage"
++#define LOG_TAG "android.hardware.light-service.pixelos"
+ 
+ #include <android-base/logging.h>
+ #include <android/binder_manager.h>
+diff --git a/livedisplay/aidl/Android.bp b/livedisplay/aidl/Android.bp
+index f418f68..0c988fa 100644
+--- a/livedisplay/aidl/Android.bp
++++ b/livedisplay/aidl/Android.bp
+@@ -4,9 +4,9 @@
+  */
+ 
+ aidl_interface {
+-    name: "vendor.lineage.livedisplay",
++    name: "vendor.pixelos.livedisplay",
+     vendor_available: true,
+-    srcs: ["vendor/lineage/livedisplay/*.aidl"],
++    srcs: ["vendor/pixelos/livedisplay/*.aidl"],
+     stability: "vintf",
+     owner: "lineage",
+ 
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/.hash b/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/.hash
+deleted file mode 100644
+index 62db989..0000000
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/.hash
++++ /dev/null
+@@ -1 +0,0 @@
+-1cf17f6e8d1bc4b3fe962ea0144d00e414201811
+diff --git a/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/.hash b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/.hash
+new file mode 100644
+index 0000000..899ea96
+--- /dev/null
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/.hash
+@@ -0,0 +1 @@
++956e631c52e7960836c2bf032b21a4ae4b03cf91
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/DisplayMode.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/DisplayMode.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/DisplayMode.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/DisplayMode.aidl
+index a4160ac..4af7bcd 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/DisplayMode.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/DisplayMode.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable DisplayMode {
+   int id;
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/FloatRange.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/FloatRange.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/FloatRange.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/FloatRange.aidl
+index 32f53be..2ec5f64 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/FloatRange.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/FloatRange.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable FloatRange {
+   float max;
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/HSIC.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/HSIC.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/HSIC.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/HSIC.aidl
+index 51cedd2..4c5a9c0 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/HSIC.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/HSIC.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable HSIC {
+   float hue;
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IAdaptiveBacklight.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IAdaptiveBacklight.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IAdaptiveBacklight.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IAdaptiveBacklight.aidl
+index ade77d9..3718250 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IAdaptiveBacklight.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IAdaptiveBacklight.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IAdaptiveBacklight {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IAntiFlicker.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IAntiFlicker.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IAntiFlicker.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IAntiFlicker.aidl
+index c2d07c2..1223d71 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IAntiFlicker.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IAntiFlicker.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IAntiFlicker {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IAutoContrast.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IAutoContrast.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IAutoContrast.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IAutoContrast.aidl
+index aba2469..a2b282e 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IAutoContrast.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IAutoContrast.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IAutoContrast {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IColorBalance.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IColorBalance.aidl
+similarity index 93%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IColorBalance.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IColorBalance.aidl
+index e4ff365..28a40a0 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IColorBalance.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IColorBalance.aidl
+@@ -20,10 +20,10 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IColorBalance {
+-  vendor.lineage.livedisplay.Range getColorBalanceRange();
++  vendor.pixelos.livedisplay.Range getColorBalanceRange();
+   int getColorBalance();
+   void setColorBalance(in int value);
+ }
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IColorEnhancement.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IColorEnhancement.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IColorEnhancement.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IColorEnhancement.aidl
+index 8eaa91e..fde73ce 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IColorEnhancement.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IColorEnhancement.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IColorEnhancement {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IDisplayColorCalibration.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IDisplayColorCalibration.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IDisplayColorCalibration.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IDisplayColorCalibration.aidl
+index 8acdcb7..daf64e3 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IDisplayColorCalibration.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IDisplayColorCalibration.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IDisplayColorCalibration {
+   int getMaxValue();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IDisplayModes.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IDisplayModes.aidl
+similarity index 85%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IDisplayModes.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IDisplayModes.aidl
+index ac0374d..9631d2c 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IDisplayModes.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IDisplayModes.aidl
+@@ -20,11 +20,11 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IDisplayModes {
+-  vendor.lineage.livedisplay.DisplayMode[] getDisplayModes();
+-  vendor.lineage.livedisplay.DisplayMode getCurrentDisplayMode();
+-  vendor.lineage.livedisplay.DisplayMode getDefaultDisplayMode();
++  vendor.pixelos.livedisplay.DisplayMode[] getDisplayModes();
++  vendor.pixelos.livedisplay.DisplayMode getCurrentDisplayMode();
++  vendor.pixelos.livedisplay.DisplayMode getDefaultDisplayMode();
+   void setDisplayMode(in int modeID, in boolean makeDefault);
+ }
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IPictureAdjustment.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IPictureAdjustment.aidl
+similarity index 70%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IPictureAdjustment.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IPictureAdjustment.aidl
+index a673dd0..fb3abc5 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IPictureAdjustment.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IPictureAdjustment.aidl
+@@ -20,15 +20,15 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IPictureAdjustment {
+-  vendor.lineage.livedisplay.FloatRange getHueRange();
+-  vendor.lineage.livedisplay.FloatRange getSaturationRange();
+-  vendor.lineage.livedisplay.FloatRange getIntensityRange();
+-  vendor.lineage.livedisplay.FloatRange getContrastRange();
+-  vendor.lineage.livedisplay.FloatRange getSaturationThresholdRange();
+-  vendor.lineage.livedisplay.HSIC getPictureAdjustment();
+-  vendor.lineage.livedisplay.HSIC getDefaultPictureAdjustment();
+-  void setPictureAdjustment(in vendor.lineage.livedisplay.HSIC hsic);
++  vendor.pixelos.livedisplay.FloatRange getHueRange();
++  vendor.pixelos.livedisplay.FloatRange getSaturationRange();
++  vendor.pixelos.livedisplay.FloatRange getIntensityRange();
++  vendor.pixelos.livedisplay.FloatRange getContrastRange();
++  vendor.pixelos.livedisplay.FloatRange getSaturationThresholdRange();
++  vendor.pixelos.livedisplay.HSIC getPictureAdjustment();
++  vendor.pixelos.livedisplay.HSIC getDefaultPictureAdjustment();
++  void setPictureAdjustment(in vendor.pixelos.livedisplay.HSIC hsic);
+ }
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IReadingEnhancement.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IReadingEnhancement.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IReadingEnhancement.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IReadingEnhancement.aidl
+index 4add619..77f5fff 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IReadingEnhancement.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/IReadingEnhancement.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IReadingEnhancement {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/ISunlightEnhancement.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/ISunlightEnhancement.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/ISunlightEnhancement.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/ISunlightEnhancement.aidl
+index 81ae804..20254a5 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/ISunlightEnhancement.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/ISunlightEnhancement.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface ISunlightEnhancement {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/Range.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/Range.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/Range.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/Range.aidl
+index 1fd5d78..684dffc 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/Range.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/1/vendor/pixelos/livedisplay/Range.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable Range {
+   int max;
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/DisplayMode.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/DisplayMode.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/DisplayMode.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/DisplayMode.aidl
+index a4160ac..4af7bcd 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/DisplayMode.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/DisplayMode.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable DisplayMode {
+   int id;
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/FloatRange.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/FloatRange.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/FloatRange.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/FloatRange.aidl
+index 32f53be..2ec5f64 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/FloatRange.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/FloatRange.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable FloatRange {
+   float max;
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/HSIC.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/HSIC.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/HSIC.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/HSIC.aidl
+index 51cedd2..4c5a9c0 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/HSIC.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/HSIC.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable HSIC {
+   float hue;
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IAdaptiveBacklight.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IAdaptiveBacklight.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IAdaptiveBacklight.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IAdaptiveBacklight.aidl
+index ade77d9..3718250 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IAdaptiveBacklight.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IAdaptiveBacklight.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IAdaptiveBacklight {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IAntiFlicker.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IAntiFlicker.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IAntiFlicker.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IAntiFlicker.aidl
+index c2d07c2..1223d71 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IAntiFlicker.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IAntiFlicker.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IAntiFlicker {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IAutoContrast.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IAutoContrast.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IAutoContrast.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IAutoContrast.aidl
+index aba2469..a2b282e 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IAutoContrast.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IAutoContrast.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IAutoContrast {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IColorBalance.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IColorBalance.aidl
+similarity index 93%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IColorBalance.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IColorBalance.aidl
+index e4ff365..28a40a0 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IColorBalance.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IColorBalance.aidl
+@@ -20,10 +20,10 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IColorBalance {
+-  vendor.lineage.livedisplay.Range getColorBalanceRange();
++  vendor.pixelos.livedisplay.Range getColorBalanceRange();
+   int getColorBalance();
+   void setColorBalance(in int value);
+ }
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IColorEnhancement.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IColorEnhancement.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IColorEnhancement.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IColorEnhancement.aidl
+index 8eaa91e..fde73ce 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/IColorEnhancement.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IColorEnhancement.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IColorEnhancement {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IDisplayColorCalibration.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IDisplayColorCalibration.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IDisplayColorCalibration.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IDisplayColorCalibration.aidl
+index 8acdcb7..daf64e3 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IDisplayColorCalibration.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IDisplayColorCalibration.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IDisplayColorCalibration {
+   int getMaxValue();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IDisplayModes.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IDisplayModes.aidl
+similarity index 85%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IDisplayModes.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IDisplayModes.aidl
+index ac0374d..9631d2c 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IDisplayModes.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IDisplayModes.aidl
+@@ -20,11 +20,11 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IDisplayModes {
+-  vendor.lineage.livedisplay.DisplayMode[] getDisplayModes();
+-  vendor.lineage.livedisplay.DisplayMode getCurrentDisplayMode();
+-  vendor.lineage.livedisplay.DisplayMode getDefaultDisplayMode();
++  vendor.pixelos.livedisplay.DisplayMode[] getDisplayModes();
++  vendor.pixelos.livedisplay.DisplayMode getCurrentDisplayMode();
++  vendor.pixelos.livedisplay.DisplayMode getDefaultDisplayMode();
+   void setDisplayMode(in int modeID, in boolean makeDefault);
+ }
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IPictureAdjustment.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IPictureAdjustment.aidl
+similarity index 70%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IPictureAdjustment.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IPictureAdjustment.aidl
+index a673dd0..fb3abc5 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IPictureAdjustment.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IPictureAdjustment.aidl
+@@ -20,15 +20,15 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IPictureAdjustment {
+-  vendor.lineage.livedisplay.FloatRange getHueRange();
+-  vendor.lineage.livedisplay.FloatRange getSaturationRange();
+-  vendor.lineage.livedisplay.FloatRange getIntensityRange();
+-  vendor.lineage.livedisplay.FloatRange getContrastRange();
+-  vendor.lineage.livedisplay.FloatRange getSaturationThresholdRange();
+-  vendor.lineage.livedisplay.HSIC getPictureAdjustment();
+-  vendor.lineage.livedisplay.HSIC getDefaultPictureAdjustment();
+-  void setPictureAdjustment(in vendor.lineage.livedisplay.HSIC hsic);
++  vendor.pixelos.livedisplay.FloatRange getHueRange();
++  vendor.pixelos.livedisplay.FloatRange getSaturationRange();
++  vendor.pixelos.livedisplay.FloatRange getIntensityRange();
++  vendor.pixelos.livedisplay.FloatRange getContrastRange();
++  vendor.pixelos.livedisplay.FloatRange getSaturationThresholdRange();
++  vendor.pixelos.livedisplay.HSIC getPictureAdjustment();
++  vendor.pixelos.livedisplay.HSIC getDefaultPictureAdjustment();
++  void setPictureAdjustment(in vendor.pixelos.livedisplay.HSIC hsic);
+ }
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IReadingEnhancement.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IReadingEnhancement.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IReadingEnhancement.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IReadingEnhancement.aidl
+index 4add619..77f5fff 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/IReadingEnhancement.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/IReadingEnhancement.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface IReadingEnhancement {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/ISunlightEnhancement.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/ISunlightEnhancement.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/ISunlightEnhancement.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/ISunlightEnhancement.aidl
+index 81ae804..20254a5 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/current/vendor/lineage/livedisplay/ISunlightEnhancement.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/ISunlightEnhancement.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @VintfStability
+ interface ISunlightEnhancement {
+   boolean getEnabled();
+diff --git a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/Range.aidl b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/Range.aidl
+similarity index 97%
+rename from livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/Range.aidl
+rename to livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/Range.aidl
+index 1fd5d78..684dffc 100644
+--- a/livedisplay/aidl/aidl_api/vendor.lineage.livedisplay/1/vendor/lineage/livedisplay/Range.aidl
++++ b/livedisplay/aidl/aidl_api/vendor.pixelos.livedisplay/current/vendor/pixelos/livedisplay/Range.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ @JavaDerive(toString=true) @VintfStability
+ parcelable Range {
+   int max;
+diff --git a/livedisplay/aidl/sdm/Android.bp b/livedisplay/aidl/sdm/Android.bp
+index 02446b7..f122534 100644
+--- a/livedisplay/aidl/sdm/Android.bp
++++ b/livedisplay/aidl/sdm/Android.bp
+@@ -4,21 +4,21 @@
+  */
+ 
+ filegroup {
+-    name: "vendor.lineage.livedisplay-sdm-dm",
++    name: "vendor.pixelos.livedisplay-sdm-dm",
+     srcs: [
+         "DisplayModes.cpp",
+     ],
+ }
+ 
+ filegroup {
+-    name: "vendor.lineage.livedisplay-sdm-pa",
++    name: "vendor.pixelos.livedisplay-sdm-pa",
+     srcs: [
+         "PictureAdjustment.cpp",
+     ],
+ }
+ 
+ filegroup {
+-    name: "vendor.lineage.livedisplay-sdm-utils",
++    name: "vendor.pixelos.livedisplay-sdm-utils",
+     srcs: [
+         "SDMController.cpp",
+         "Utils.cpp",
+@@ -26,22 +26,22 @@ filegroup {
+ }
+ 
+ cc_library_headers {
+-    name: "vendor.lineage.livedisplay-sdm-headers",
++    name: "vendor.pixelos.livedisplay-sdm-headers",
+     vendor_available: true,
+     export_include_dirs: ["include"],
+ }
+ 
+ cc_binary {
+-    name: "vendor.lineage.livedisplay-service.sdm",
++    name: "vendor.pixelos.livedisplay-service.sdm",
+     vendor: true,
+     relative_install_path: "hw",
+-    init_rc: ["vendor.lineage.livedisplay-service.sdm.rc"],
++    init_rc: ["vendor.pixelos.livedisplay-service.sdm.rc"],
+     vintf_fragments: select(soong_config_variable("livedisplay_sdm", "enable_dm"), {
+         false: [],
+-        default: ["vendor.lineage.livedisplay-service.sdm-dm.xml"],
++        default: ["vendor.pixelos.livedisplay-service.sdm-dm.xml"],
+     }) + select(soong_config_variable("livedisplay_sdm", "enable_pa"), {
+         false: [],
+-        default: ["vendor.lineage.livedisplay-service.sdm-pa.xml"],
++        default: ["vendor.pixelos.livedisplay-service.sdm-pa.xml"],
+     }),
+     cflags: select(soong_config_variable("livedisplay_sdm", "enable_dm"), {
+         false: ["-DENABLE_DM=false"],
+@@ -51,9 +51,9 @@ cc_binary {
+         default: ["-DENABLE_PA=true"],
+     }),
+     srcs: [
+-        ":vendor.lineage.livedisplay-sdm-dm",
+-        ":vendor.lineage.livedisplay-sdm-pa",
+-        ":vendor.lineage.livedisplay-sdm-utils",
++        ":vendor.pixelos.livedisplay-sdm-dm",
++        ":vendor.pixelos.livedisplay-sdm-pa",
++        ":vendor.pixelos.livedisplay-sdm-utils",
+         "service.cpp",
+     ],
+     shared_libs: [
+@@ -61,9 +61,9 @@ cc_binary {
+         "libbinder",
+         "libbinder_ndk",
+         "libutils",
+-        "vendor.lineage.livedisplay-V1-ndk",
++        "vendor.pixelos.livedisplay-V1-ndk",
+     ],
+     header_libs: [
+-        "vendor.lineage.livedisplay-sdm-headers",
++        "vendor.pixelos.livedisplay-sdm-headers",
+     ],
+ }
+diff --git a/livedisplay/aidl/sdm/DisplayModes.cpp b/livedisplay/aidl/sdm/DisplayModes.cpp
+index 0970102..457f211 100644
+--- a/livedisplay/aidl/sdm/DisplayModes.cpp
++++ b/livedisplay/aidl/sdm/DisplayModes.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.livedisplay-impl-sdm"
++#define LOG_TAG "vendor.pixelos.livedisplay-impl-sdm"
+ 
+ #include "livedisplay/sdm/DisplayModes.h"
+ #include "livedisplay/sdm/Utils.h"
+@@ -12,7 +12,7 @@
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sdm {
+ 
+@@ -89,7 +89,7 @@ std::optional<DisplayMode> DisplayModes::getDefaultDisplayModeInternal() {
+     return {};
+ }
+ 
+-// Methods from ::aidl::vendor::lineage::livedisplay::BnDisplayModes follow.
++// Methods from ::aidl::vendor::pixelos::livedisplay::BnDisplayModes follow.
+ ndk::ScopedAStatus DisplayModes::getDisplayModes(std::vector<DisplayMode>* _aidl_return) {
+     *_aidl_return = getDisplayModesInternal();
+     return ndk::ScopedAStatus::ok();
+@@ -146,6 +146,6 @@ void DisplayModes::registerDisplayModeSetCallback(DisplayModeSetCallback callbac
+ 
+ }  // namespace sdm
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sdm/PictureAdjustment.cpp b/livedisplay/aidl/sdm/PictureAdjustment.cpp
+index 77d731f..1942a5c 100644
+--- a/livedisplay/aidl/sdm/PictureAdjustment.cpp
++++ b/livedisplay/aidl/sdm/PictureAdjustment.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.livedisplay-impl-sdm"
++#define LOG_TAG "vendor.pixelos.livedisplay-impl-sdm"
+ 
+ #include "livedisplay/sdm/PictureAdjustment.h"
+ #include "livedisplay/sdm/Utils.h"
+@@ -12,7 +12,7 @@
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sdm {
+ 
+@@ -56,7 +56,7 @@ void PictureAdjustment::updateDefaultPictureAdjustment() {
+     }
+ }
+ 
+-// Methods from ::aidl::vendor::lineage::livedisplay::BnPictureAdjustment follow.
++// Methods from ::aidl::vendor::pixelos::livedisplay::BnPictureAdjustment follow.
+ ndk::ScopedAStatus PictureAdjustment::getHueRange(FloatRange* _aidl_return) {
+     HsicRanges r{};
+     if (controller_->getGlobalPaRange(&r) != OK) {
+@@ -159,6 +159,6 @@ ndk::ScopedAStatus PictureAdjustment::setPictureAdjustment(const HSIC& hsic) {
+ 
+ }  // namespace sdm
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sdm/SDMController.cpp b/livedisplay/aidl/sdm/SDMController.cpp
+index 35f1f17..3e0aec4 100644
+--- a/livedisplay/aidl/sdm/SDMController.cpp
++++ b/livedisplay/aidl/sdm/SDMController.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.livedisplay-impl-sdm"
++#define LOG_TAG "vendor.pixelos.livedisplay-impl-sdm"
+ 
+ #include "livedisplay/sdm/SDMController.h"
+ 
+@@ -66,7 +66,7 @@ Function LoadFunction(void* handle, const char* name) {
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sdm {
+ 
+@@ -155,6 +155,6 @@ status_t SDMController::getFeatureVersion(uint32_t feature_id, SdmFeatureVersion
+ 
+ }  // namespace sdm
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sdm/Utils.cpp b/livedisplay/aidl/sdm/Utils.cpp
+index 97c3fa8..013b400 100644
+--- a/livedisplay/aidl/sdm/Utils.cpp
++++ b/livedisplay/aidl/sdm/Utils.cpp
+@@ -8,7 +8,7 @@
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sdm {
+ namespace utils {
+@@ -31,6 +31,6 @@ status_t CheckFeatureVersion(const std::shared_ptr<SDMController>& controller,
+ }  // namespace utils
+ }  // namespace sdm
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sdm/include/livedisplay/sdm/DisplayModes.h b/livedisplay/aidl/sdm/include/livedisplay/sdm/DisplayModes.h
+index 289d4ca..b2b742b 100644
+--- a/livedisplay/aidl/sdm/include/livedisplay/sdm/DisplayModes.h
++++ b/livedisplay/aidl/sdm/include/livedisplay/sdm/DisplayModes.h
+@@ -5,7 +5,7 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/livedisplay/BnDisplayModes.h>
++#include <aidl/vendor/pixelos/livedisplay/BnDisplayModes.h>
+ #include <android-base/macros.h>
+ 
+ #include <functional>
+@@ -14,7 +14,7 @@
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sdm {
+ 
+@@ -25,7 +25,7 @@ class DisplayModes : public BnDisplayModes {
+     using DisplayModeSetCallback = std::function<void()>;
+     void registerDisplayModeSetCallback(DisplayModeSetCallback callback);
+ 
+-    // Methods from ::aidl::vendor::lineage::livedisplay::BnDisplayModes follow.
++    // Methods from ::aidl::vendor::pixelos::livedisplay::BnDisplayModes follow.
+     ndk::ScopedAStatus getDisplayModes(std::vector<DisplayMode>* _aidl_return) override;
+     ndk::ScopedAStatus getCurrentDisplayMode(DisplayMode* _aidl_return) override;
+     ndk::ScopedAStatus getDefaultDisplayMode(DisplayMode* _aidl_return) override;
+@@ -47,6 +47,6 @@ class DisplayModes : public BnDisplayModes {
+ 
+ }  // namespace sdm
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sdm/include/livedisplay/sdm/PictureAdjustment.h b/livedisplay/aidl/sdm/include/livedisplay/sdm/PictureAdjustment.h
+index 5ad3ad0..949d63d 100644
+--- a/livedisplay/aidl/sdm/include/livedisplay/sdm/PictureAdjustment.h
++++ b/livedisplay/aidl/sdm/include/livedisplay/sdm/PictureAdjustment.h
+@@ -5,14 +5,14 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/livedisplay/BnPictureAdjustment.h>
++#include <aidl/vendor/pixelos/livedisplay/BnPictureAdjustment.h>
+ #include <android-base/macros.h>
+ 
+ #include "SDMController.h"
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sdm {
+ 
+@@ -22,7 +22,7 @@ class PictureAdjustment : public BnPictureAdjustment {
+ 
+     void updateDefaultPictureAdjustment();
+ 
+-    // Methods from ::aidl::vendor::lineage::livedisplay::BnPictureAdjustment follow.
++    // Methods from ::aidl::vendor::pixelos::livedisplay::BnPictureAdjustment follow.
+     ndk::ScopedAStatus getHueRange(FloatRange* _aidl_return) override;
+     ndk::ScopedAStatus getSaturationRange(FloatRange* _aidl_return) override;
+     ndk::ScopedAStatus getIntensityRange(FloatRange* _aidl_return) override;
+@@ -44,6 +44,6 @@ class PictureAdjustment : public BnPictureAdjustment {
+ 
+ }  // namespace sdm
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sdm/include/livedisplay/sdm/SDMController.h b/livedisplay/aidl/sdm/include/livedisplay/sdm/SDMController.h
+index d4d689a..0d21090 100644
+--- a/livedisplay/aidl/sdm/include/livedisplay/sdm/SDMController.h
++++ b/livedisplay/aidl/sdm/include/livedisplay/sdm/SDMController.h
+@@ -13,7 +13,7 @@
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sdm {
+ 
+@@ -144,6 +144,6 @@ class SDMController {
+ 
+ }  // namespace sdm
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sdm/include/livedisplay/sdm/Utils.h b/livedisplay/aidl/sdm/include/livedisplay/sdm/Utils.h
+index d9d20c6..7bfabc5 100644
+--- a/livedisplay/aidl/sdm/include/livedisplay/sdm/Utils.h
++++ b/livedisplay/aidl/sdm/include/livedisplay/sdm/Utils.h
+@@ -10,7 +10,7 @@
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sdm {
+ namespace utils {
+@@ -34,6 +34,6 @@ status_t CheckFeatureVersion(const std::shared_ptr<SDMController>& controller,
+ }  // namespace utils
+ }  // namespace sdm
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sdm/service.cpp b/livedisplay/aidl/sdm/service.cpp
+index d627e66..0e12441 100644
+--- a/livedisplay/aidl/sdm/service.cpp
++++ b/livedisplay/aidl/sdm/service.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.livedisplay-service.sdm"
++#define LOG_TAG "vendor.pixelos.livedisplay-service.sdm"
+ 
+ #include <android-base/logging.h>
+ #include <android/binder_manager.h>
+@@ -13,9 +13,9 @@
+ #include <livedisplay/sdm/PictureAdjustment.h>
+ #include <livedisplay/sdm/SDMController.h>
+ 
+-using ::aidl::vendor::lineage::livedisplay::sdm::DisplayModes;
+-using ::aidl::vendor::lineage::livedisplay::sdm::PictureAdjustment;
+-using ::aidl::vendor::lineage::livedisplay::sdm::SDMController;
++using ::aidl::vendor::pixelos::livedisplay::sdm::DisplayModes;
++using ::aidl::vendor::pixelos::livedisplay::sdm::PictureAdjustment;
++using ::aidl::vendor::pixelos::livedisplay::sdm::SDMController;
+ 
+ int main() {
+     android::ProcessState::self()->setThreadPoolMaxThreadCount(1);
+diff --git a/livedisplay/aidl/sdm/vendor.lineage.livedisplay-service.sdm-dm.xml b/livedisplay/aidl/sdm/vendor.pixelos.livedisplay-service.sdm-dm.xml
+similarity index 77%
+rename from livedisplay/aidl/sdm/vendor.lineage.livedisplay-service.sdm-dm.xml
+rename to livedisplay/aidl/sdm/vendor.pixelos.livedisplay-service.sdm-dm.xml
+index 36f744a..9512c86 100644
+--- a/livedisplay/aidl/sdm/vendor.lineage.livedisplay-service.sdm-dm.xml
++++ b/livedisplay/aidl/sdm/vendor.pixelos.livedisplay-service.sdm-dm.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <fqname>IDisplayModes/default</fqname>
+     </hal>
+diff --git a/livedisplay/aidl/sdm/vendor.lineage.livedisplay-service.sdm-pa.xml b/livedisplay/aidl/sdm/vendor.pixelos.livedisplay-service.sdm-pa.xml
+similarity index 77%
+rename from livedisplay/aidl/sdm/vendor.lineage.livedisplay-service.sdm-pa.xml
+rename to livedisplay/aidl/sdm/vendor.pixelos.livedisplay-service.sdm-pa.xml
+index 8f0bcd5..c2fd69a 100644
+--- a/livedisplay/aidl/sdm/vendor.lineage.livedisplay-service.sdm-pa.xml
++++ b/livedisplay/aidl/sdm/vendor.pixelos.livedisplay-service.sdm-pa.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <fqname>IPictureAdjustment/default</fqname>
+     </hal>
+diff --git a/livedisplay/aidl/sdm/vendor.lineage.livedisplay-service.sdm.rc b/livedisplay/aidl/sdm/vendor.pixelos.livedisplay-service.sdm.rc
+similarity index 53%
+rename from livedisplay/aidl/sdm/vendor.lineage.livedisplay-service.sdm.rc
+rename to livedisplay/aidl/sdm/vendor.pixelos.livedisplay-service.sdm.rc
+index 7d15c22..27089c4 100644
+--- a/livedisplay/aidl/sdm/vendor.lineage.livedisplay-service.sdm.rc
++++ b/livedisplay/aidl/sdm/vendor.pixelos.livedisplay-service.sdm.rc
+@@ -1,4 +1,4 @@
+-service vendor.livedisplay-sdm /vendor/bin/hw/vendor.lineage.livedisplay-service.sdm
++service vendor.livedisplay-sdm /vendor/bin/hw/vendor.pixelos.livedisplay-service.sdm
+     class late_start
+     user system
+     group system
+diff --git a/livedisplay/aidl/sysfs/Android.bp b/livedisplay/aidl/sysfs/Android.bp
+index 8fe151f..8021aad 100644
+--- a/livedisplay/aidl/sysfs/Android.bp
++++ b/livedisplay/aidl/sysfs/Android.bp
+@@ -4,50 +4,50 @@
+ //
+ 
+ filegroup {
+-    name: "vendor.lineage.livedisplay-sysfs-dcc",
++    name: "vendor.pixelos.livedisplay-sysfs-dcc",
+     srcs: [
+         "DisplayColorCalibration.cpp",
+     ],
+ }
+ 
+ filegroup {
+-    name: "vendor.lineage.livedisplay-sysfs-se",
++    name: "vendor.pixelos.livedisplay-sysfs-se",
+     srcs: [
+         "SunlightEnhancement.cpp",
+     ],
+ }
+ 
+ cc_library_headers {
+-    name: "vendor.lineage.livedisplay-sysfs-headers",
++    name: "vendor.pixelos.livedisplay-sysfs-headers",
+     vendor_available: true,
+     export_include_dirs: ["include"],
+ }
+ 
+ cc_binary {
+-    name: "vendor.lineage.livedisplay-service.sysfs",
++    name: "vendor.pixelos.livedisplay-service.sysfs",
+     vendor: true,
+     relative_install_path: "hw",
+-    init_rc: ["vendor.lineage.livedisplay-service.sysfs.rc"],
++    init_rc: ["vendor.pixelos.livedisplay-service.sysfs.rc"],
+     vintf_fragments: select(soong_config_variable("livedisplay_sysfs", "enable_ab"), {
+-        true: ["vendor.lineage.livedisplay-service.sysfs-ab.xml"],
++        true: ["vendor.pixelos.livedisplay-service.sysfs-ab.xml"],
+         default: [],
+     }) + select(soong_config_variable("livedisplay_sysfs", "enable_ac"), {
+-        true: ["vendor.lineage.livedisplay-service.sysfs-ac.xml"],
++        true: ["vendor.pixelos.livedisplay-service.sysfs-ac.xml"],
+         default: [],
+     }) + select(soong_config_variable("livedisplay_sysfs", "enable_af"), {
+-        true: ["vendor.lineage.livedisplay-service.sysfs-af.xml"],
++        true: ["vendor.pixelos.livedisplay-service.sysfs-af.xml"],
+         default: [],
+     }) + select(soong_config_variable("livedisplay_sysfs", "enable_ce"), {
+-        true: ["vendor.lineage.livedisplay-service.sysfs-ce.xml"],
++        true: ["vendor.pixelos.livedisplay-service.sysfs-ce.xml"],
+         default: [],
+     }) + select(soong_config_variable("livedisplay_sysfs", "enable_dcc"), {
+-        true: ["vendor.lineage.livedisplay-service.sysfs-dcc.xml"],
++        true: ["vendor.pixelos.livedisplay-service.sysfs-dcc.xml"],
+         default: [],
+     }) + select(soong_config_variable("livedisplay_sysfs", "enable_re"), {
+-        true: ["vendor.lineage.livedisplay-service.sysfs-re.xml"],
++        true: ["vendor.pixelos.livedisplay-service.sysfs-re.xml"],
+         default: [],
+     }) + select(soong_config_variable("livedisplay_sysfs", "enable_se"), {
+-        true: ["vendor.lineage.livedisplay-service.sysfs-se.xml"],
++        true: ["vendor.pixelos.livedisplay-service.sysfs-se.xml"],
+         default: [],
+     }),
+     cflags: select(soong_config_variable("livedisplay_sysfs", "enable_ab"), {
+@@ -79,17 +79,17 @@ cc_binary {
+         default: [],
+     }),
+     srcs: [
+-        ":vendor.lineage.livedisplay-sysfs-dcc",
+-        ":vendor.lineage.livedisplay-sysfs-se",
++        ":vendor.pixelos.livedisplay-sysfs-dcc",
++        ":vendor.pixelos.livedisplay-sysfs-se",
+         "service.cpp",
+     ],
+     shared_libs: [
+         "libbase",
+         "libbinder_ndk",
+         "libutils",
+-        "vendor.lineage.livedisplay-V1-ndk",
++        "vendor.pixelos.livedisplay-V1-ndk",
+     ],
+     header_libs: [
+-        "vendor.lineage.livedisplay-sysfs-headers",
++        "vendor.pixelos.livedisplay-sysfs-headers",
+     ],
+ }
+diff --git a/livedisplay/aidl/sysfs/DisplayColorCalibration.cpp b/livedisplay/aidl/sysfs/DisplayColorCalibration.cpp
+index d2ed153..669f613 100644
+--- a/livedisplay/aidl/sysfs/DisplayColorCalibration.cpp
++++ b/livedisplay/aidl/sysfs/DisplayColorCalibration.cpp
+@@ -20,7 +20,7 @@ using ::android::base::WriteStringToFile;
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sysfs {
+ 
+@@ -65,6 +65,6 @@ ndk::ScopedAStatus DisplayColorCalibration::setCalibration(const std::vector<int
+ 
+ }  // namespace sysfs
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sysfs/SunlightEnhancement.cpp b/livedisplay/aidl/sysfs/SunlightEnhancement.cpp
+index 84eb888..276f187 100644
+--- a/livedisplay/aidl/sysfs/SunlightEnhancement.cpp
++++ b/livedisplay/aidl/sysfs/SunlightEnhancement.cpp
+@@ -17,7 +17,7 @@ using ::android::base::WriteStringToFile;
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sysfs {
+ 
+@@ -79,6 +79,6 @@ ndk::ScopedAStatus SunlightEnhancement::setEnabled(bool enabled) {
+ 
+ }  // namespace sysfs
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sysfs/include/livedisplay/sysfs/DisplayColorCalibration.h b/livedisplay/aidl/sysfs/include/livedisplay/sysfs/DisplayColorCalibration.h
+index 50df271..2fb492d 100644
+--- a/livedisplay/aidl/sysfs/include/livedisplay/sysfs/DisplayColorCalibration.h
++++ b/livedisplay/aidl/sysfs/include/livedisplay/sysfs/DisplayColorCalibration.h
+@@ -5,20 +5,20 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/livedisplay/BnDisplayColorCalibration.h>
++#include <aidl/vendor/pixelos/livedisplay/BnDisplayColorCalibration.h>
+ 
+ #include <livedisplay/sysfs/DualStateMode.h>
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sysfs {
+ 
+ class DisplayColorCalibration : public BnDisplayColorCalibration,
+                                 public PathManager<DisplayColorCalibration> {
+   public:
+-    // Methods from ::aidl::vendor::lineage::livedisplay::BnDisplayColorCalibration follow.
++    // Methods from ::aidl::vendor::pixelos::livedisplay::BnDisplayColorCalibration follow.
+     ndk::ScopedAStatus getMaxValue(int32_t* _aidl_return) override;
+     ndk::ScopedAStatus getMinValue(int32_t* _aidl_return) override;
+     ndk::ScopedAStatus getCalibration(std::vector<int32_t>* _aidl_return) override;
+@@ -33,6 +33,6 @@ struct ModeTrait<DisplayColorCalibration> {
+ 
+ }  // namespace sysfs
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sysfs/include/livedisplay/sysfs/DualStateMode.h b/livedisplay/aidl/sysfs/include/livedisplay/sysfs/DualStateMode.h
+index bedd280..a11789b 100644
+--- a/livedisplay/aidl/sysfs/include/livedisplay/sysfs/DualStateMode.h
++++ b/livedisplay/aidl/sysfs/include/livedisplay/sysfs/DualStateMode.h
+@@ -5,11 +5,11 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/livedisplay/BnAdaptiveBacklight.h>
+-#include <aidl/vendor/lineage/livedisplay/BnAntiFlicker.h>
+-#include <aidl/vendor/lineage/livedisplay/BnAutoContrast.h>
+-#include <aidl/vendor/lineage/livedisplay/BnColorEnhancement.h>
+-#include <aidl/vendor/lineage/livedisplay/BnReadingEnhancement.h>
++#include <aidl/vendor/pixelos/livedisplay/BnAdaptiveBacklight.h>
++#include <aidl/vendor/pixelos/livedisplay/BnAntiFlicker.h>
++#include <aidl/vendor/pixelos/livedisplay/BnAutoContrast.h>
++#include <aidl/vendor/pixelos/livedisplay/BnColorEnhancement.h>
++#include <aidl/vendor/pixelos/livedisplay/BnReadingEnhancement.h>
+ 
+ #include <android-base/file.h>
+ #include <android-base/logging.h>
+@@ -21,7 +21,7 @@ using ::android::base::WriteStringToFile;
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sysfs {
+ 
+@@ -97,6 +97,6 @@ DEFINE_DUAL_STATE_MODE(ReadingEnhancement, "/sys/class/graphics/fb0/reading_mode
+ 
+ }  // namespace sysfs
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sysfs/include/livedisplay/sysfs/SunlightEnhancement.h b/livedisplay/aidl/sysfs/include/livedisplay/sysfs/SunlightEnhancement.h
+index 74f6410..b86d46c 100644
+--- a/livedisplay/aidl/sysfs/include/livedisplay/sysfs/SunlightEnhancement.h
++++ b/livedisplay/aidl/sysfs/include/livedisplay/sysfs/SunlightEnhancement.h
+@@ -5,11 +5,11 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/livedisplay/BnSunlightEnhancement.h>
++#include <aidl/vendor/pixelos/livedisplay/BnSunlightEnhancement.h>
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace livedisplay {
+ namespace sysfs {
+ 
+@@ -17,7 +17,7 @@ class SunlightEnhancement : public BnSunlightEnhancement {
+   public:
+     SunlightEnhancement();
+ 
+-    // Methods from ::aidl::vendor::lineage::livedisplay::BnSunlightEnhancement follow.
++    // Methods from ::aidl::vendor::pixelos::livedisplay::BnSunlightEnhancement follow.
+     ndk::ScopedAStatus getEnabled(bool* _aidl_return) override;
+     ndk::ScopedAStatus setEnabled(bool enabled) override;
+ 
+@@ -36,6 +36,6 @@ class SunlightEnhancement : public BnSunlightEnhancement {
+ 
+ }  // namespace sysfs
+ }  // namespace livedisplay
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/livedisplay/aidl/sysfs/service.cpp b/livedisplay/aidl/sysfs/service.cpp
+index 9d774cc..f18ef46 100644
+--- a/livedisplay/aidl/sysfs/service.cpp
++++ b/livedisplay/aidl/sysfs/service.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.livedisplay-service-sysfs"
++#define LOG_TAG "vendor.pixelos.livedisplay-service-sysfs"
+ 
+ #include <android-base/logging.h>
+ #include <android/binder_manager.h>
+@@ -13,13 +13,13 @@
+ #include <livedisplay/sysfs/DualStateMode.h>
+ #include <livedisplay/sysfs/SunlightEnhancement.h>
+ 
+-using ::aidl::vendor::lineage::livedisplay::sysfs::AdaptiveBacklight;
+-using ::aidl::vendor::lineage::livedisplay::sysfs::AntiFlicker;
+-using ::aidl::vendor::lineage::livedisplay::sysfs::AutoContrast;
+-using ::aidl::vendor::lineage::livedisplay::sysfs::ColorEnhancement;
+-using ::aidl::vendor::lineage::livedisplay::sysfs::DisplayColorCalibration;
+-using ::aidl::vendor::lineage::livedisplay::sysfs::ReadingEnhancement;
+-using ::aidl::vendor::lineage::livedisplay::sysfs::SunlightEnhancement;
++using ::aidl::vendor::pixelos::livedisplay::sysfs::AdaptiveBacklight;
++using ::aidl::vendor::pixelos::livedisplay::sysfs::AntiFlicker;
++using ::aidl::vendor::pixelos::livedisplay::sysfs::AutoContrast;
++using ::aidl::vendor::pixelos::livedisplay::sysfs::ColorEnhancement;
++using ::aidl::vendor::pixelos::livedisplay::sysfs::DisplayColorCalibration;
++using ::aidl::vendor::pixelos::livedisplay::sysfs::ReadingEnhancement;
++using ::aidl::vendor::pixelos::livedisplay::sysfs::SunlightEnhancement;
+ 
+ int main() {
+     ABinderProcess_setThreadPoolMaxThreadCount(0);
+diff --git a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-ab.xml b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-ab.xml
+similarity index 77%
+rename from livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-ab.xml
+rename to livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-ab.xml
+index 0e6a94a..a195b5d 100644
+--- a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-ab.xml
++++ b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-ab.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <fqname>IAdaptiveBacklight/default</fqname>
+     </hal>
+diff --git a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-ac.xml b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-ac.xml
+similarity index 77%
+rename from livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-ac.xml
+rename to livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-ac.xml
+index 1db168f..edce41c 100644
+--- a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-ac.xml
++++ b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-ac.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <fqname>IAutoContrast/default</fqname>
+     </hal>
+diff --git a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-af.xml b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-af.xml
+similarity index 77%
+rename from livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-af.xml
+rename to livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-af.xml
+index 8ca794a..2d23949 100644
+--- a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-af.xml
++++ b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-af.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <fqname>IAntiFlicker/default</fqname>
+     </hal>
+diff --git a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-ce.xml b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-ce.xml
+similarity index 77%
+rename from livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-ce.xml
+rename to livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-ce.xml
+index 07f7829..eff9b71 100644
+--- a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-ce.xml
++++ b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-ce.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <fqname>IColorEnhancement/default</fqname>
+     </hal>
+diff --git a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-dcc.xml b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-dcc.xml
+similarity index 78%
+rename from livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-dcc.xml
+rename to livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-dcc.xml
+index f995190..2de861b 100644
+--- a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-dcc.xml
++++ b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-dcc.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <fqname>IDisplayColorCalibration/default</fqname>
+     </hal>
+diff --git a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-re.xml b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-re.xml
+similarity index 77%
+rename from livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-re.xml
+rename to livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-re.xml
+index c0ac654..31ba958 100644
+--- a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-re.xml
++++ b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-re.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <fqname>IReadingEnhancement/default</fqname>
+     </hal>
+diff --git a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-se.xml b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-se.xml
+similarity index 77%
+rename from livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-se.xml
+rename to livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-se.xml
+index b004522..d13c1f3 100644
+--- a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs-se.xml
++++ b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs-se.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.livedisplay</name>
++        <name>vendor.pixelos.livedisplay</name>
+         <version>1</version>
+         <fqname>ISunlightEnhancement/default</fqname>
+     </hal>
+diff --git a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs.rc b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs.rc
+similarity index 94%
+rename from livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs.rc
+rename to livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs.rc
+index 63a7179..1c90f8d 100644
+--- a/livedisplay/aidl/sysfs/vendor.lineage.livedisplay-service.sysfs.rc
++++ b/livedisplay/aidl/sysfs/vendor.pixelos.livedisplay-service.sysfs.rc
+@@ -19,7 +19,7 @@ on set-lineage-sysfs-perms
+     chown system system /sys/devices/virtual/graphics/fb0/color_enhance
+     chown system system /sys/devices/virtual/graphics/fb0/reading_mode
+ 
+-service vendor.livedisplay-sysfs /vendor/bin/hw/vendor.lineage.livedisplay-service.sysfs
++service vendor.livedisplay-sysfs /vendor/bin/hw/vendor.pixelos.livedisplay-service.sysfs
+     class hal
+     user system
+     group system
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/DisplayMode.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/DisplayMode.aidl
+similarity index 84%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/DisplayMode.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/DisplayMode.aidl
+index c89904d..56e6516 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/DisplayMode.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/DisplayMode.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @JavaDerive(toString=true) @VintfStability
+ parcelable DisplayMode {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/FloatRange.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/FloatRange.aidl
+similarity index 85%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/FloatRange.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/FloatRange.aidl
+index 04094a2..5caca3c 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/FloatRange.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/FloatRange.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @JavaDerive(toString=true) @VintfStability
+ parcelable FloatRange {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/HSIC.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/HSIC.aidl
+similarity index 88%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/HSIC.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/HSIC.aidl
+index 1d2cb2f..ef6f0b3 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/HSIC.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/HSIC.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @JavaDerive(toString=true) @VintfStability
+ parcelable HSIC {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/IAdaptiveBacklight.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/IAdaptiveBacklight.aidl
+similarity index 85%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/IAdaptiveBacklight.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/IAdaptiveBacklight.aidl
+index f1f6b5b..d3c526f 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/IAdaptiveBacklight.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/IAdaptiveBacklight.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @VintfStability
+ interface IAdaptiveBacklight {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/IAntiFlicker.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/IAntiFlicker.aidl
+similarity index 85%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/IAntiFlicker.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/IAntiFlicker.aidl
+index 98123fd..f06292a 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/IAntiFlicker.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/IAntiFlicker.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @VintfStability
+ interface IAntiFlicker {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/IAutoContrast.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/IAutoContrast.aidl
+similarity index 85%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/IAutoContrast.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/IAutoContrast.aidl
+index 5f6e1bb..9303936 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/IAutoContrast.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/IAutoContrast.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @VintfStability
+ interface IAutoContrast {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/IColorBalance.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/IColorBalance.aidl
+similarity index 76%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/IColorBalance.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/IColorBalance.aidl
+index 030b9ca..1877792 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/IColorBalance.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/IColorBalance.aidl
+@@ -3,9 +3,9 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+-import vendor.lineage.livedisplay.Range;
++import vendor.pixelos.livedisplay.Range;
+ 
+ @VintfStability
+ interface IColorBalance {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/IColorEnhancement.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/IColorEnhancement.aidl
+similarity index 85%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/IColorEnhancement.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/IColorEnhancement.aidl
+index 9da4d79..e114e63 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/IColorEnhancement.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/IColorEnhancement.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @VintfStability
+ interface IColorEnhancement {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/IDisplayColorCalibration.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/IDisplayColorCalibration.aidl
+similarity index 88%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/IDisplayColorCalibration.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/IDisplayColorCalibration.aidl
+index 1c2c7f6..7a87db6 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/IDisplayColorCalibration.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/IDisplayColorCalibration.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @VintfStability
+ interface IDisplayColorCalibration {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/IDisplayModes.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/IDisplayModes.aidl
+similarity index 79%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/IDisplayModes.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/IDisplayModes.aidl
+index aa4c136..2daa55c 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/IDisplayModes.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/IDisplayModes.aidl
+@@ -3,9 +3,9 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+-import vendor.lineage.livedisplay.DisplayMode;
++import vendor.pixelos.livedisplay.DisplayMode;
+ 
+ @VintfStability
+ interface IDisplayModes {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/IPictureAdjustment.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/IPictureAdjustment.aidl
+similarity index 78%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/IPictureAdjustment.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/IPictureAdjustment.aidl
+index 07287df..08cca19 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/IPictureAdjustment.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/IPictureAdjustment.aidl
+@@ -3,10 +3,10 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+-import vendor.lineage.livedisplay.FloatRange;
+-import vendor.lineage.livedisplay.HSIC;
++import vendor.pixelos.livedisplay.FloatRange;
++import vendor.pixelos.livedisplay.HSIC;
+ 
+ @VintfStability
+ interface IPictureAdjustment {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/IReadingEnhancement.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/IReadingEnhancement.aidl
+similarity index 85%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/IReadingEnhancement.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/IReadingEnhancement.aidl
+index 3e99aea..1a98e70 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/IReadingEnhancement.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/IReadingEnhancement.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @VintfStability
+ interface IReadingEnhancement {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/ISunlightEnhancement.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/ISunlightEnhancement.aidl
+similarity index 85%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/ISunlightEnhancement.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/ISunlightEnhancement.aidl
+index bd0ed29..bd2a977 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/ISunlightEnhancement.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/ISunlightEnhancement.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @VintfStability
+ interface ISunlightEnhancement {
+diff --git a/livedisplay/aidl/vendor/lineage/livedisplay/Range.aidl b/livedisplay/aidl/vendor/pixelos/livedisplay/Range.aidl
+similarity index 85%
+rename from livedisplay/aidl/vendor/lineage/livedisplay/Range.aidl
+rename to livedisplay/aidl/vendor/pixelos/livedisplay/Range.aidl
+index e64d6e8..071d9cb 100644
+--- a/livedisplay/aidl/vendor/lineage/livedisplay/Range.aidl
++++ b/livedisplay/aidl/vendor/pixelos/livedisplay/Range.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.livedisplay;
++package vendor.pixelos.livedisplay;
+ 
+ @JavaDerive(toString=true) @VintfStability
+ parcelable Range {
+diff --git a/power-libperfmgr/Android.bp b/power-libperfmgr/Android.bp
+index af0b373..84de279 100644
+--- a/power-libperfmgr/Android.bp
++++ b/power-libperfmgr/Android.bp
+@@ -12,11 +12,11 @@ soong_namespace {
+ }
+ 
+ cc_binary {
+-    name: "android.hardware.power-service.lineage-libperfmgr",
++    name: "android.hardware.power-service.pixelos-libperfmgr",
+     defaults: ["android.hardware.power-ndk_shared"],
+     relative_install_path: "hw",
+-    init_rc: ["aidl/android.hardware.power-service.lineage-libperfmgr.rc"],
+-    vintf_fragments: ["aidl/android.hardware.power-service.lineage.xml"],
++    init_rc: ["aidl/android.hardware.power-service.pixelos-libperfmgr.rc"],
++    vintf_fragments: ["aidl/android.hardware.power-service.pixelos.xml"],
+     vendor: true,
+     cflags: [
+         "-Wno-unused-variable",
+diff --git a/power-libperfmgr/aidl/PowerExt.cpp b/power-libperfmgr/aidl/PowerExt.cpp
+index 885a7f3..e43bb89 100644
+--- a/power-libperfmgr/aidl/PowerExt.cpp
++++ b/power-libperfmgr/aidl/PowerExt.cpp
+@@ -15,7 +15,7 @@
+  */
+ 
+ #define ATRACE_TAG (ATRACE_TAG_POWER | ATRACE_TAG_HAL)
+-#define LOG_TAG "android.hardware.power-service.lineage.ext-libperfmgr"
++#define LOG_TAG "android.hardware.power-service.pixelos.ext-libperfmgr"
+ 
+ #include "PowerExt.h"
+ 
+diff --git a/power-libperfmgr/aidl/android.hardware.power-service.lineage-libperfmgr.rc b/power-libperfmgr/aidl/android.hardware.power-service.pixelos-libperfmgr.rc
+similarity index 97%
+rename from power-libperfmgr/aidl/android.hardware.power-service.lineage-libperfmgr.rc
+rename to power-libperfmgr/aidl/android.hardware.power-service.pixelos-libperfmgr.rc
+index f227a67..61ab189 100644
+--- a/power-libperfmgr/aidl/android.hardware.power-service.lineage-libperfmgr.rc
++++ b/power-libperfmgr/aidl/android.hardware.power-service.pixelos-libperfmgr.rc
+@@ -1,4 +1,4 @@
+-service vendor.power-hal-aidl /vendor/bin/hw/android.hardware.power-service.lineage-libperfmgr
++service vendor.power-hal-aidl /vendor/bin/hw/android.hardware.power-service.pixelos-libperfmgr
+     class hal
+     user root
+     group system readproc
+diff --git a/power-libperfmgr/aidl/android.hardware.power-service.lineage.xml b/power-libperfmgr/aidl/android.hardware.power-service.pixelos.xml
+similarity index 100%
+rename from power-libperfmgr/aidl/android.hardware.power-service.lineage.xml
+rename to power-libperfmgr/aidl/android.hardware.power-service.pixelos.xml
+diff --git a/powershare/aidl/Android.bp b/powershare/aidl/Android.bp
+index 3d3e302..241d141 100644
+--- a/powershare/aidl/Android.bp
++++ b/powershare/aidl/Android.bp
+@@ -4,8 +4,8 @@
+ //
+ 
+ aidl_interface {
+-    name: "vendor.lineage.powershare",
+-    srcs: ["vendor/lineage/powershare/*.aidl"],
++    name: "vendor.pixelos.powershare",
++    srcs: ["vendor/pixelos/powershare/*.aidl"],
+     stability: "vintf",
+     vendor_available: true,
+ 
+diff --git a/powershare/aidl/aidl_api/vendor.lineage.powershare/1/.hash b/powershare/aidl/aidl_api/vendor.lineage.powershare/1/.hash
+deleted file mode 100644
+index 20690f3..0000000
+--- a/powershare/aidl/aidl_api/vendor.lineage.powershare/1/.hash
++++ /dev/null
+@@ -1 +0,0 @@
+-541fd2c007998d6584e9474f02dfe12c214d6701
+diff --git a/powershare/aidl/aidl_api/vendor.pixelos.powershare/1/.hash b/powershare/aidl/aidl_api/vendor.pixelos.powershare/1/.hash
+new file mode 100644
+index 0000000..b2ab14a
+--- /dev/null
++++ b/powershare/aidl/aidl_api/vendor.pixelos.powershare/1/.hash
+@@ -0,0 +1 @@
++b9e8086ce529e5cfe4d526bb8033c97a47566737
+diff --git a/powershare/aidl/aidl_api/vendor.lineage.powershare/1/vendor/lineage/powershare/IPowerShare.aidl b/powershare/aidl/aidl_api/vendor.pixelos.powershare/1/vendor/pixelos/powershare/IPowerShare.aidl
+similarity index 97%
+rename from powershare/aidl/aidl_api/vendor.lineage.powershare/1/vendor/lineage/powershare/IPowerShare.aidl
+rename to powershare/aidl/aidl_api/vendor.pixelos.powershare/1/vendor/pixelos/powershare/IPowerShare.aidl
+index af8c49c..a8d8aab 100644
+--- a/powershare/aidl/aidl_api/vendor.lineage.powershare/1/vendor/lineage/powershare/IPowerShare.aidl
++++ b/powershare/aidl/aidl_api/vendor.pixelos.powershare/1/vendor/pixelos/powershare/IPowerShare.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.powershare;
++package vendor.pixelos.powershare;
+ @VintfStability
+ interface IPowerShare {
+   int getMinBattery();
+diff --git a/powershare/aidl/aidl_api/vendor.lineage.powershare/current/vendor/lineage/powershare/IPowerShare.aidl b/powershare/aidl/aidl_api/vendor.pixelos.powershare/current/vendor/pixelos/powershare/IPowerShare.aidl
+similarity index 97%
+rename from powershare/aidl/aidl_api/vendor.lineage.powershare/current/vendor/lineage/powershare/IPowerShare.aidl
+rename to powershare/aidl/aidl_api/vendor.pixelos.powershare/current/vendor/pixelos/powershare/IPowerShare.aidl
+index af8c49c..a8d8aab 100644
+--- a/powershare/aidl/aidl_api/vendor.lineage.powershare/current/vendor/lineage/powershare/IPowerShare.aidl
++++ b/powershare/aidl/aidl_api/vendor.pixelos.powershare/current/vendor/pixelos/powershare/IPowerShare.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.powershare;
++package vendor.pixelos.powershare;
+ @VintfStability
+ interface IPowerShare {
+   int getMinBattery();
+diff --git a/powershare/aidl/default/Android.bp b/powershare/aidl/default/Android.bp
+index ea632c2..2ef1df0 100644
+--- a/powershare/aidl/default/Android.bp
++++ b/powershare/aidl/default/Android.bp
+@@ -4,9 +4,9 @@
+ //
+ 
+ cc_binary {
+-    name: "vendor.lineage.powershare-service.default",
+-    vintf_fragments: ["vendor.lineage.powershare-service.default.xml"],
+-    init_rc: ["vendor.lineage.powershare-service.default.rc"],
++    name: "vendor.pixelos.powershare-service.default",
++    vintf_fragments: ["vendor.pixelos.powershare-service.default.xml"],
++    init_rc: ["vendor.pixelos.powershare-service.default.rc"],
+     relative_install_path: "hw",
+     vendor: true,
+     cflags: select(soong_config_variable("lineage_powershare", "powershare_path"), {
+@@ -28,6 +28,6 @@ cc_binary {
+         "liblog",
+         "libbinder_ndk",
+         "libutils",
+-        "vendor.lineage.powershare-V1-ndk",
++        "vendor.pixelos.powershare-V1-ndk",
+     ],
+ }
+diff --git a/powershare/aidl/default/PowerShare.cpp b/powershare/aidl/default/PowerShare.cpp
+index 5807dbc..d32304a 100644
+--- a/powershare/aidl/default/PowerShare.cpp
++++ b/powershare/aidl/default/PowerShare.cpp
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#define LOG_TAG "vendor.lineage.powershare-service.default"
++#define LOG_TAG "vendor.pixelos.powershare-service.default"
+ 
+ #include "PowerShare.h"
+ 
+@@ -17,7 +17,7 @@ using ::android::base::WriteStringToFile;
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace powershare {
+ 
+ ndk::ScopedAStatus PowerShare::isEnabled(bool* _aidl_return) {
+@@ -52,6 +52,6 @@ ndk::ScopedAStatus PowerShare::setMinBattery(int32_t minBattery) {
+ }
+ 
+ }  // namespace powershare
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/powershare/aidl/default/PowerShare.h b/powershare/aidl/default/PowerShare.h
+index c69e7e0..509ca1e 100644
+--- a/powershare/aidl/default/PowerShare.h
++++ b/powershare/aidl/default/PowerShare.h
+@@ -5,11 +5,11 @@
+ 
+ #pragma once
+ 
+-#include <aidl/vendor/lineage/powershare/BnPowerShare.h>
++#include <aidl/vendor/pixelos/powershare/BnPowerShare.h>
+ 
+ namespace aidl {
+ namespace vendor {
+-namespace lineage {
++namespace pixelos {
+ namespace powershare {
+ 
+ class PowerShare : public BnPowerShare {
+@@ -23,6 +23,6 @@ class PowerShare : public BnPowerShare {
+ };
+ 
+ }  // namespace powershare
+-}  // namespace lineage
++}  // namespace pixelos
+ }  // namespace vendor
+ }  // namespace aidl
+diff --git a/powershare/aidl/default/service.cpp b/powershare/aidl/default/service.cpp
+index 72e974b..b617df7 100644
+--- a/powershare/aidl/default/service.cpp
++++ b/powershare/aidl/default/service.cpp
+@@ -9,7 +9,7 @@
+ #include <android/binder_manager.h>
+ #include <android/binder_process.h>
+ 
+-using aidl::vendor::lineage::powershare::PowerShare;
++using aidl::vendor::pixelos::powershare::PowerShare;
+ 
+ int main() {
+     ABinderProcess_setThreadPoolMaxThreadCount(0);
+diff --git a/powershare/aidl/default/vendor.lineage.powershare-service.default.rc b/powershare/aidl/default/vendor.pixelos.powershare-service.default.rc
+similarity index 53%
+rename from powershare/aidl/default/vendor.lineage.powershare-service.default.rc
+rename to powershare/aidl/default/vendor.pixelos.powershare-service.default.rc
+index 1c83dc7..c083c0a 100644
+--- a/powershare/aidl/default/vendor.lineage.powershare-service.default.rc
++++ b/powershare/aidl/default/vendor.pixelos.powershare-service.default.rc
+@@ -1,4 +1,4 @@
+-service vendor.powershare-default /vendor/bin/hw/vendor.lineage.powershare-service.default
++service vendor.powershare-default /vendor/bin/hw/vendor.pixelos.powershare-service.default
+     class hal
+     user system
+     group system
+diff --git a/powershare/aidl/default/vendor.lineage.powershare-service.default.xml b/powershare/aidl/default/vendor.pixelos.powershare-service.default.xml
+similarity index 77%
+rename from powershare/aidl/default/vendor.lineage.powershare-service.default.xml
+rename to powershare/aidl/default/vendor.pixelos.powershare-service.default.xml
+index d831b03..ea5e50a 100644
+--- a/powershare/aidl/default/vendor.lineage.powershare-service.default.xml
++++ b/powershare/aidl/default/vendor.pixelos.powershare-service.default.xml
+@@ -1,6 +1,6 @@
+ <manifest version="1.0" type="device">
+     <hal format="aidl">
+-        <name>vendor.lineage.powershare</name>
++        <name>vendor.pixelos.powershare</name>
+         <version>1</version>
+         <fqname>IPowerShare/default</fqname>
+     </hal>
+diff --git a/powershare/aidl/vendor/lineage/powershare/IPowerShare.aidl b/powershare/aidl/vendor/pixelos/powershare/IPowerShare.aidl
+similarity index 93%
+rename from powershare/aidl/vendor/lineage/powershare/IPowerShare.aidl
+rename to powershare/aidl/vendor/pixelos/powershare/IPowerShare.aidl
+index c256525..0265cde 100644
+--- a/powershare/aidl/vendor/lineage/powershare/IPowerShare.aidl
++++ b/powershare/aidl/vendor/pixelos/powershare/IPowerShare.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.powershare;
++package vendor.pixelos.powershare;
+ 
+ @VintfStability
+ interface IPowerShare {
+diff --git a/touch/aidl/Android.bp b/touch/aidl/Android.bp
+index ea24bf6..5cef8f7 100644
+--- a/touch/aidl/Android.bp
++++ b/touch/aidl/Android.bp
+@@ -4,9 +4,9 @@
+  */
+ 
+ aidl_interface {
+-    name: "vendor.lineage.touch",
++    name: "vendor.pixelos.touch",
+     vendor_available: true,
+-    srcs: ["vendor/lineage/touch/*.aidl"],
++    srcs: ["vendor/pixelos/touch/*.aidl"],
+     stability: "vintf",
+     owner: "lineage",
+ 
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/1/.hash b/touch/aidl/aidl_api/vendor.lineage.touch/1/.hash
+deleted file mode 100644
+index 53c0b05..0000000
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/1/.hash
++++ /dev/null
+@@ -1 +0,0 @@
+-b868107791478ef97bb468839375758fbc460e51
+diff --git a/touch/aidl/aidl_api/vendor.pixelos.touch/1/.hash b/touch/aidl/aidl_api/vendor.pixelos.touch/1/.hash
+new file mode 100644
+index 0000000..9187b3b
+--- /dev/null
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/1/.hash
+@@ -0,0 +1 @@
++54017fd9cab440088da35e13c1c4259b285f07a1
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/Gesture.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/Gesture.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/Gesture.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/Gesture.aidl
+index bf5aad0..61d4542 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/Gesture.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/Gesture.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ parcelable Gesture {
+   int id;
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IGloveMode.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IGloveMode.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IGloveMode.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IGloveMode.aidl
+index 6edee93..50c1276 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IGloveMode.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IGloveMode.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IGloveMode {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IHighTouchPollingRate.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IHighTouchPollingRate.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IHighTouchPollingRate.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IHighTouchPollingRate.aidl
+index da5db68..b0f4ff5 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IHighTouchPollingRate.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IHighTouchPollingRate.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IHighTouchPollingRate {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IKeyDisabler.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IKeyDisabler.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IKeyDisabler.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IKeyDisabler.aidl
+index feae00a..8bce570 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IKeyDisabler.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IKeyDisabler.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IKeyDisabler {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IKeySwapper.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IKeySwapper.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IKeySwapper.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IKeySwapper.aidl
+index 7b4d718..3bbcd18 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IKeySwapper.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IKeySwapper.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IKeySwapper {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IStylusMode.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IStylusMode.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IStylusMode.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IStylusMode.aidl
+index 28093be..7e2182b 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IStylusMode.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/IStylusMode.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IStylusMode {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/ITouchscreenGesture.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/ITouchscreenGesture.aidl
+similarity index 89%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/ITouchscreenGesture.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/ITouchscreenGesture.aidl
+index 14ef21a..5bab70f 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/ITouchscreenGesture.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/1/vendor/pixelos/touch/ITouchscreenGesture.aidl
+@@ -20,9 +20,9 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface ITouchscreenGesture {
+-  vendor.lineage.touch.Gesture[] getSupportedGestures();
+-  void setGestureEnabled(in vendor.lineage.touch.Gesture gesture, in boolean enabled);
++  vendor.pixelos.touch.Gesture[] getSupportedGestures();
++  void setGestureEnabled(in vendor.pixelos.touch.Gesture gesture, in boolean enabled);
+ }
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/Gesture.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/Gesture.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/Gesture.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/Gesture.aidl
+index bf5aad0..61d4542 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/Gesture.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/Gesture.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ parcelable Gesture {
+   int id;
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IGloveMode.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IGloveMode.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IGloveMode.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IGloveMode.aidl
+index 6edee93..50c1276 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IGloveMode.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IGloveMode.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IGloveMode {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IHighTouchPollingRate.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IHighTouchPollingRate.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IHighTouchPollingRate.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IHighTouchPollingRate.aidl
+index da5db68..b0f4ff5 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/IHighTouchPollingRate.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IHighTouchPollingRate.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IHighTouchPollingRate {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IKeyDisabler.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IKeyDisabler.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IKeyDisabler.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IKeyDisabler.aidl
+index feae00a..8bce570 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IKeyDisabler.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IKeyDisabler.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IKeyDisabler {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IKeySwapper.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IKeySwapper.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IKeySwapper.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IKeySwapper.aidl
+index 7b4d718..3bbcd18 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IKeySwapper.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IKeySwapper.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IKeySwapper {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IStylusMode.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IStylusMode.aidl
+similarity index 97%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IStylusMode.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IStylusMode.aidl
+index 28093be..7e2182b 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/1/vendor/lineage/touch/IStylusMode.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/IStylusMode.aidl
+@@ -20,7 +20,7 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface IStylusMode {
+   boolean getEnabled();
+diff --git a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/ITouchscreenGesture.aidl b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/ITouchscreenGesture.aidl
+similarity index 89%
+rename from touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/ITouchscreenGesture.aidl
+rename to touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/ITouchscreenGesture.aidl
+index 14ef21a..5bab70f 100644
+--- a/touch/aidl/aidl_api/vendor.lineage.touch/current/vendor/lineage/touch/ITouchscreenGesture.aidl
++++ b/touch/aidl/aidl_api/vendor.pixelos.touch/current/vendor/pixelos/touch/ITouchscreenGesture.aidl
+@@ -20,9 +20,9 @@
+ // with such a backward incompatible change, it has a high risk of breaking
+ // later when a module using the interface is updated, e.g., Mainline modules.
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ @VintfStability
+ interface ITouchscreenGesture {
+-  vendor.lineage.touch.Gesture[] getSupportedGestures();
+-  void setGestureEnabled(in vendor.lineage.touch.Gesture gesture, in boolean enabled);
++  vendor.pixelos.touch.Gesture[] getSupportedGestures();
++  void setGestureEnabled(in vendor.pixelos.touch.Gesture gesture, in boolean enabled);
+ }
+diff --git a/touch/aidl/vendor/lineage/touch/Gesture.aidl b/touch/aidl/vendor/pixelos/touch/Gesture.aidl
+similarity index 86%
+rename from touch/aidl/vendor/lineage/touch/Gesture.aidl
+rename to touch/aidl/vendor/pixelos/touch/Gesture.aidl
+index ef7887c..f6541c6 100644
+--- a/touch/aidl/vendor/lineage/touch/Gesture.aidl
++++ b/touch/aidl/vendor/pixelos/touch/Gesture.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ 
+ @VintfStability
+ parcelable Gesture {
+diff --git a/touch/aidl/vendor/lineage/touch/IGloveMode.aidl b/touch/aidl/vendor/pixelos/touch/IGloveMode.aidl
+similarity index 87%
+rename from touch/aidl/vendor/lineage/touch/IGloveMode.aidl
+rename to touch/aidl/vendor/pixelos/touch/IGloveMode.aidl
+index cb1d7f9..1ef8266 100644
+--- a/touch/aidl/vendor/lineage/touch/IGloveMode.aidl
++++ b/touch/aidl/vendor/pixelos/touch/IGloveMode.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ 
+ @VintfStability
+ interface IGloveMode {
+diff --git a/touch/aidl/vendor/lineage/touch/IHighTouchPollingRate.aidl b/touch/aidl/vendor/pixelos/touch/IHighTouchPollingRate.aidl
+similarity index 88%
+rename from touch/aidl/vendor/lineage/touch/IHighTouchPollingRate.aidl
+rename to touch/aidl/vendor/pixelos/touch/IHighTouchPollingRate.aidl
+index 41fe388..41d1c51 100644
+--- a/touch/aidl/vendor/lineage/touch/IHighTouchPollingRate.aidl
++++ b/touch/aidl/vendor/pixelos/touch/IHighTouchPollingRate.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ 
+ @VintfStability
+ interface IHighTouchPollingRate {
+diff --git a/touch/aidl/vendor/lineage/touch/IKeyDisabler.aidl b/touch/aidl/vendor/pixelos/touch/IKeyDisabler.aidl
+similarity index 87%
+rename from touch/aidl/vendor/lineage/touch/IKeyDisabler.aidl
+rename to touch/aidl/vendor/pixelos/touch/IKeyDisabler.aidl
+index 4a7cca2..c262117 100644
+--- a/touch/aidl/vendor/lineage/touch/IKeyDisabler.aidl
++++ b/touch/aidl/vendor/pixelos/touch/IKeyDisabler.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ 
+ @VintfStability
+ interface IKeyDisabler {
+diff --git a/touch/aidl/vendor/lineage/touch/IKeySwapper.aidl b/touch/aidl/vendor/pixelos/touch/IKeySwapper.aidl
+similarity index 87%
+rename from touch/aidl/vendor/lineage/touch/IKeySwapper.aidl
+rename to touch/aidl/vendor/pixelos/touch/IKeySwapper.aidl
+index f4d3c3f..ade0de5 100644
+--- a/touch/aidl/vendor/lineage/touch/IKeySwapper.aidl
++++ b/touch/aidl/vendor/pixelos/touch/IKeySwapper.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ 
+ @VintfStability
+ interface IKeySwapper {
+diff --git a/touch/aidl/vendor/lineage/touch/IStylusMode.aidl b/touch/aidl/vendor/pixelos/touch/IStylusMode.aidl
+similarity index 87%
+rename from touch/aidl/vendor/lineage/touch/IStylusMode.aidl
+rename to touch/aidl/vendor/pixelos/touch/IStylusMode.aidl
+index 788ccf2..2b4fd3b 100644
+--- a/touch/aidl/vendor/lineage/touch/IStylusMode.aidl
++++ b/touch/aidl/vendor/pixelos/touch/IStylusMode.aidl
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ 
+ @VintfStability
+ interface IStylusMode {
+diff --git a/touch/aidl/vendor/lineage/touch/ITouchscreenGesture.aidl b/touch/aidl/vendor/pixelos/touch/ITouchscreenGesture.aidl
+similarity index 79%
+rename from touch/aidl/vendor/lineage/touch/ITouchscreenGesture.aidl
+rename to touch/aidl/vendor/pixelos/touch/ITouchscreenGesture.aidl
+index e403dde..2455979 100644
+--- a/touch/aidl/vendor/lineage/touch/ITouchscreenGesture.aidl
++++ b/touch/aidl/vendor/pixelos/touch/ITouchscreenGesture.aidl
+@@ -3,9 +3,9 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-package vendor.lineage.touch;
++package vendor.pixelos.touch;
+ 
+-import vendor.lineage.touch.Gesture;
++import vendor.pixelos.touch.Gesture;
+ 
+ @VintfStability
+ interface ITouchscreenGesture {
